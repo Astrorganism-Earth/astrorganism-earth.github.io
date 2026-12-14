@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>The Two Engines: Interactive Living Loop</title>
+<meta name="description" content="Play both coupled engines of evolutionary transitions: discover why collaboration locks parts together, how scale breaks communication, and where humanity stands today.">
+<meta property="og:title" content="The Two Engines: Interactive Living Loop">
+<meta property="og:description" content="Two coupled engines. Six choices. One planetary transition.">
+<meta property="og:url" content="https://astrorganism.earth/loop-game.html">
+<meta name="robots" content="noindex,follow">
+<style>
+:root{
+  --bg0:#050b16;
+  --bg1:#0a1628;
+  --panel:rgba(13,25,46,0.80);
+  --border:rgba(120,210,240,0.18);
+  --teal:#2dd4bf;
+  --cyan:#38bdf8;
+  --emerald:#34d399;
+  --gold:#fbbf24;
+  --coral:#fb7185;
+  --violet:#a78bfa;
+  --text:#eef6ff;
+  --muted:#94adc7;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:#050b16}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0%,#0f2342 0%,var(--bg0) 68%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+.topbar{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:rgba(5,11,22,0.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(120,210,240,0.12)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;letter-spacing:.2px;color:#e2f1ff;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-dot{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+.controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.pill-btn{border:1px solid var(--border);background:rgba(18,34,60,0.72);color:var(--text);padding:6px 10px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .2s ease;white-space:nowrap}
+.pill-btn:hover,.pill-btn:active{border-color:var(--teal);background:rgba(45,212,191,0.15)}
+
+.wrap{max-width:1160px;width:100%;margin:0 auto;padding:12px 12px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+@media(min-width:880px){
+  .wrap{grid-template-columns:minmax(400px,1.08fr) minmax(360px,0.92fr);padding:24px 24px 48px;gap:26px}
+}
+
+.stage-card{position:relative;min-width:0;width:100%;border-radius:22px;background:radial-gradient(circle at 50% 45%,#0f2747 0%,#071224 72%);border:1px solid rgba(90,190,235,0.22);box-shadow:0 24px 64px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.06);overflow:hidden}
+.canvas-box{position:relative;width:100%;height:320px;margin:0 auto}
+@media(min-width:520px){.canvas-box{height:385px}}
+@media(min-width:880px){.canvas-box{height:auto;aspect-ratio:1/1;max-height:560px}}
+canvas#sim{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage-hud{position:absolute;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;pointer-events:none}
+.hud-chip{background:rgba(5,12,26,0.80);border:1px solid rgba(120,210,240,0.22);backdrop-filter:blur(8px);padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:600;color:#cbe5ff;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.hud-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);flex-shrink:0}
+.hud-chip.e2 .hud-dot{background:var(--gold)}
+.hud-chip.live .hud-dot{background:var(--emerald);box-shadow:0 0 10px var(--emerald);animation:pulseDot 1.4s infinite}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.65}}
+
+.panel{min-width:0;width:100%;border-radius:22px;background:var(--panel);border:1px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:18px 16px;box-shadow:0 20px 54px rgba(0,0,0,0.36)}
+@media(min-width:880px){.panel{padding:26px 24px}}
+
+/* 2-Engine Act Switcher Indicator */
+.act-bar{display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.act-pill{flex:1;padding:6px 6px;border-radius:10px;text-align:center;font-size:11.5px;font-weight:700;color:#7490ac;background:rgba(10,22,42,0.65);border:1px solid rgba(148,173,199,0.14);transition:all .25s ease}
+.act-pill.active{color:#ffffff;border-color:var(--cyan);background:rgba(56,189,248,0.16)}
+.act-pill.done{color:var(--emerald);border-color:rgba(52,211,153,0.42);background:rgba(16,95,78,0.24)}
+.act-pill.gold.active{color:#fff7d6;border-color:var(--gold);background:rgba(251,191,36,0.16)}
+
+.progress{display:flex;align-items:center;gap:6px;margin-bottom:15px}
+.prog-seg{height:4.5px;flex:1;border-radius:999px;background:rgba(148,173,199,0.2);overflow:hidden}
+.prog-seg i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--teal),var(--emerald));transition:width .5s cubic-bezier(.22,1,.36,1)}
+.prog-seg.done i{width:100%}
+.prog-seg.active i{width:45%;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.prog-seg.e2.done i{background:linear-gradient(90deg,var(--gold),var(--teal),var(--cyan))}
+
+.step-tag{font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.step-tag.gold{color:var(--gold)}
+
+h1.q-title{font-size:22px;line-height:1.28;font-weight:800;color:#ffffff;margin-bottom:10px}
+@media(min-width:880px){h1.q-title{font-size:25px}}
+.q-sub{font-size:14.5px;line-height:1.58;color:#c2d6eb;margin-bottom:16px}
+
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{position:relative;width:100%;text-align:left;padding:14px 15px;border-radius:15px;border:1.5px solid rgba(148,173,199,0.24);background:rgba(12,26,48,0.75);color:var(--text);cursor:pointer;transition:transform .16s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;display:flex;align-items:center;gap:12px}
+.opt:hover:not(:disabled){transform:translateY(-1px);border-color:rgba(56,189,248,0.65);background:rgba(20,42,76,0.88)}
+.opt:active:not(:disabled){transform:scale(0.99)}
+.opt-badge{flex:0 0 28px;height:28px;border-radius:9px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:var(--cyan);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.opt-body{flex:1;min-width:0}
+.opt-label{display:block;font-size:15.5px;font-weight:700;line-height:1.3;color:#f8fbff}
+.opt-hint{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.38}
+
+.opt.wrong{border-color:rgba(251,113,133,0.65);background:rgba(85,20,38,0.34);animation:shake .34s ease}
+.opt.wrong .opt-badge{background:rgba(251,113,133,0.18);border-color:var(--coral);color:var(--coral)}
+.opt.absurd{border-color:rgba(251,191,36,0.65);background:rgba(86,58,12,0.34);animation:wobble .42s ease}
+.opt.absurd .opt-badge{background:rgba(251,191,36,0.2);border-color:var(--gold);color:var(--gold)}
+.opt.correct{border-color:var(--emerald);background:rgba(16,95,78,0.38);box-shadow:0 0 26px rgba(52,211,153,0.22)}
+.opt.correct .opt-badge{background:var(--emerald);border-color:var(--emerald);color:#04221a}
+.opt:disabled{cursor:default}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+@keyframes wobble{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-1.3deg)}60%{transform:rotate(1.3deg)}}
+
+.feedback{margin-top:14px;padding:14px 15px;border-radius:15px;font-size:14px;line-height:1.56;display:none;animation:fadeUp .28s ease}
+.feedback.show{display:block}
+.feedback.fb-wrong{background:rgba(251,113,133,0.12);border:1px solid rgba(251,113,133,0.38);color:#ffd5dc}
+.feedback.fb-absurd{background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.38);color:#ffefc2}
+.feedback.fb-correct{background:rgba(52,211,153,0.14);border:1px solid rgba(52,211,153,0.45);color:#d8fff0}
+.fb-head{font-weight:800;font-size:14.5px;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.next-btn{margin-top:14px;width:100%;padding:14px 18px;border:none;border-radius:15px;background:linear-gradient(135deg,var(--teal),var(--cyan));color:#041923;font-size:15.5px;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(45,212,191,0.32);transition:transform .16s ease,box-shadow .2s ease;display:none}
+.next-btn.show{display:block;animation:fadeUp .3s ease}
+.next-btn.gold{background:linear-gradient(135deg,var(--gold),#f97316);color:#1d0e02;box-shadow:0 10px 28px rgba(251,191,36,0.32)}
+.next-btn:hover{transform:translateY(-1px)}
+.next-btn:active{transform:scale(0.99)}
+
+/* Interlude (After Engine 1 Lock -> Into Engine 2) & Climax (Biggest Picture) */
+.special-view{display:none;animation:fadeUp .4s ease}
+.special-view.show{display:block}
+
+.callout-box{background:rgba(8,20,38,0.78);border:1px solid rgba(52,211,153,0.32);border-radius:15px;padding:14px 15px;font-size:14px;line-height:1.6;color:#d6f5eb;margin:14px 0}
+.callout-box.frontier{border-color:rgba(251,191,36,0.42);background:linear-gradient(135deg,rgba(14,32,58,0.88),rgba(48,34,12,0.45));color:#fef3c7}
+.callout-box strong{color:#ffffff}
+
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.m-card{background:rgba(8,20,38,0.82);border:1px solid rgba(120,210,240,0.2);border-radius:14px;padding:10px 6px;text-align:center}
+.m-val{font-size:18px;font-weight:800;color:var(--emerald)}
+.m-val.gold{color:var(--gold)}
+.m-val.cyan{color:var(--cyan)}
+.m-lbl{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.25}
+
+.era-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0 10px}
+.era-btn{padding:9px 6px;border-radius:12px;border:1px solid var(--border);background:rgba(12,26,48,0.72);color:#c5dcf2;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .2s ease;text-align:center}
+.era-btn.active{border-color:var(--teal);background:rgba(45,212,191,0.18);color:#ffffff;box-shadow:0 0 16px rgba(45,212,191,0.22)}
+.era-copy{background:rgba(8,20,38,0.72);border:1px solid rgba(120,210,240,0.16);border-radius:14px;padding:12px 14px;font-size:13.8px;line-height:1.58;color:#d6e9fb;margin-bottom:14px}
+
+.climax-actions{display:flex;flex-wrap:wrap;gap:9px}
+.act-primary{flex:1 1 160px;padding:13px 15px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--gold),#f97316);color:#1f1103;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(251,191,36,0.28);transition:transform .15s ease}
+.act-primary:active{transform:scale(0.98)}
+.act-sec{flex:1 1 140px;padding:13px 14px;border-radius:14px;border:1px solid var(--border);background:rgba(14,29,52,0.8);color:var(--text);font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.act-sec:hover{border-color:var(--teal)}
+
+.footer-note{max-width:1160px;margin:0 auto;padding:0 16px 28px;text-align:center;font-size:12.5px;color:#7c97b3;line-height:1.5}
+.footer-note a{color:var(--teal);text-decoration:none}
+.footer-note a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-dot"></span><span id="ui-brand">The Two Engines</span></div>
+  <div class="controls">
+    <button class="pill-btn" id="btn-sound" type="button" aria-label="Toggle sound">🔊 Sound</button>
+    <button class="pill-btn" id="btn-lang" type="button">中文</button>
+    <button class="pill-btn" id="btn-reset" type="button">↺</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stage-card">
+    <div class="canvas-box">
+      <canvas id="sim"></canvas>
+      <div class="stage-hud">
+        <div class="hud-chip" id="hud-state"><span class="hud-dot"></span><span id="hud-state-txt"></span></div>
+        <div class="hud-chip" id="hud-turns"><span id="hud-turns-txt"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel">
+    <div class="act-bar">
+      <div class="act-pill" id="act0"></div>
+      <div class="act-pill gold" id="act1"></div>
+      <div class="act-pill" id="act2"></div>
+    </div>
+
+    <div class="progress">
+      <div class="prog-seg" id="seg0"><i></i></div>
+      <div class="prog-seg" id="seg1"><i></i></div>
+      <div class="prog-seg" id="seg2"><i></i></div>
+      <div class="prog-seg e2" id="seg3"><i></i></div>
+      <div class="prog-seg e2" id="seg4"><i></i></div>
+      <div class="prog-seg e2" id="seg5"><i></i></div>
+    </div>
+
+    <!-- Quiz View (Steps 0,1,2 for Engine 1 and Steps 4,5,6 for Engine 2) -->
+    <div id="quiz-view">
+      <div class="step-tag" id="step-tag"></div>
+      <h1 class="q-title" id="q-title"></h1>
+      <p class="q-sub" id="q-sub"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback">
+        <div class="fb-head" id="fb-head"></div>
+        <div id="fb-body"></div>
+      </div>
+      <button class="next-btn" id="next-btn" type="button"></button>
+    </div>
+
+    <!-- Interlude View (Stage 3: Engine 1 Locked -> Bridge into Engine 2) -->
+    <div class="special-view" id="interlude-view">
+      <div class="step-tag" id="in-tag"></div>
+      <h1 class="q-title" id="in-title"></h1>
+      <p class="q-sub" id="in-sub"></p>
+      <div class="callout-box" id="in-callout"></div>
+      <div class="metrics">
+        <div class="m-card"><div class="m-val" id="in-turns">1</div><div class="m-lbl" id="inl-turns"></div></div>
+        <div class="m-card"><div class="m-val" id="in-spec">76%</div><div class="m-lbl" id="inl-spec"></div></div>
+        <div class="m-card"><div class="m-val gold">0%</div><div class="m-lbl" id="inl-rev"></div></div>
+      </div>
+      <button class="next-btn gold show" id="btn-to-e2" type="button"></button>
+    </div>
+
+    <!-- Climax View (Stage 7: Both Engines Coupled = The Biggest Picture) -->
+    <div class="special-view" id="climax-view">
+      <div class="step-tag" id="cx-tag"></div>
+      <h1 class="q-title" id="cx-title"></h1>
+      <p class="q-sub" id="cx-sub"></p>
+
+      <div class="callout-box frontier" id="cx-frontier"></div>
+
+      <div class="metrics">
+        <div class="m-card"><div class="m-val" id="m-turns">1</div><div class="m-lbl" id="ml-turns"></div></div>
+        <div class="m-card"><div class="m-val cyan">δ ≈ 1.05</div><div class="m-lbl" id="ml-delta"></div></div>
+        <div class="m-card"><div class="m-val gold">8 / 8</div><div class="m-lbl" id="ml-stage"></div></div>
+      </div>
+
+      <div class="era-tabs" id="era-tabs">
+        <button class="era-btn active" data-era="0" type="button" id="era0"></button>
+        <button class="era-btn" data-era="1" type="button" id="era1"></button>
+        <button class="era-btn" data-era="2" type="button" id="era2"></button>
+      </div>
+      <div class="era-copy" id="era-copy"></div>
+
+      <div class="climax-actions">
+        <button class="act-primary" id="btn-turn" type="button"></button>
+        <a class="act-sec" id="link-poster" href="/two-engines.html"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-note" id="ui-footer"></footer>
+
+<script>
+(function(){
+  /*
+    STAGE STATE MACHINE:
+    0 = Engine 1, Q1 (Collaboration -> Interdependence)
+    1 = Engine 1, Q2 (Interdependence -> Vulnerability)
+    2 = Engine 1, Q3 (Vulnerability -> Deeper Cooperation)
+    3 = Interlude: Engine 1 Locked & Spinning -> Bridge to Engine 2
+    4 = Engine 2, Q1 (Rapid Growth -> Communication Overload N^2)
+    5 = Engine 2, Q2 (Communication Overload -> Fragmentation / Ceiling)
+    6 = Engine 2, Q3 (Breaking the Ceiling -> Communication Topology Leap / ICOLD)
+    7 = Climax: Coupled Infinity Loop (Both Engines + Biggest Picture)
+  */
+
+  const COPY = {
+    en: {
+      brand: "The Two Engines",
+      langBtn: "中文",
+      soundOn: "🔊 Sound",
+      soundOff: "🔇 Muted",
+      acts: ["1 · Engine 1", "2 · Engine 2", "3 · Big Picture"],
+      hudByStage: [
+        "Engine 1 · Collaboration chosen",
+        "Engine 1 · Specialists emerging",
+        "Engine 1 · Fragile alone, strong together",
+        "Engine 1 Locked · Growth accelerating",
+        "Engine 2 · Organism scaling 10x",
+        "Engine 2 · N² noise jamming signals",
+        "Engine 2 · Collapse vs. breakthrough",
+        "Both Engines Coupled · Planetary Scale"
+      ],
+      hudRight: (stage, turns) => {
+        if (stage < 3) return "Loop 1 open";
+        if (stage === 3) return `Ratchet turn #${Math.max(1, turns)}`;
+        if (stage < 6) return "δ ≈ 2.0 (Overload)";
+        if (stage === 6) return "ICOLD threshold";
+        return `∞ Coupled · Turn #${Math.max(1, turns)}`;
+      },
+      e1Nodes: ["COLLABORATION", "INTERDEPENDENCE", "VULNERABILITY"],
+      e2Nodes: ["RAPID GROWTH", "N² OVERLOAD", "ICOLD LEAP (δ→1)"],
+      e2Collapse: "COLLAPSE / ANT TRAP",
+      centerE1: ["ENGINE 1", "LOCKED IN"],
+      centerE2: ["ENGINE 2", "δ → 1.05"],
+      infLabels: {
+        leftTop: "ENGINE 1",
+        leftSub: "Why parts merge",
+        rightTop: "ENGINE 2",
+        rightSub: "Whether they merge",
+        collapse: "Ant Trap (δ=2)",
+        earth: "STAGE 8 · EARTH"
+      },
+      // Questions keyed by stage index (0,1,2, 4,5,6)
+      questions: {
+        0: {
+          tag: "Engine 1 · Step 1 of 3 · Why Parts Merge",
+          gold: false,
+          title: "An organism chooses to collaborate. What does that lead to?",
+          sub: "Watch the drifting cells on the canvas. They just made a fateful decision: instead of doing every task alone, they share the work. Where does that push them next?",
+          next: "Continue to Step 2 →",
+          options: [
+            {
+              kind: "correct",
+              label: "Specialization & Interdependence",
+              hint: "Dividing tasks and relying on one another",
+              head: "Yes, exact match!",
+              explain: "When partners split the work, keeping duplicate machinery wastes energy. Each specialist drops what the others already make, becoming faster together and deeply interdependent."
+            },
+            {
+              kind: "wrong",
+              label: "Total Self-Sufficiency",
+              hint: "Every cell keeps all tools so it needs nobody",
+              head: "Not quite, look at the energy cost",
+              explain: "If every partner keeps all machinery to stay self-sufficient, nobody gains the efficiency of collaboration. Selection trims redundant pathways, pulling specialists toward interdependence instead."
+            },
+            {
+              kind: "absurd",
+              label: "Spontaneous Teleportation",
+              hint: "Organisms blink across galaxies for lunch",
+              head: "Fun plot twist, wrong physics",
+              explain: "Sharing nutrients is powerful, yet it still obeys thermodynamics. Real biology rewards energy savings and division of labor long before sci-fi warp drives."
+            }
+          ]
+        },
+        1: {
+          tag: "Engine 1 · Step 2 of 3 · The Hidden Consequence",
+          gold: false,
+          title: "Now the individuals are deeply interdependent. What does that lead to?",
+          sub: "Notice how each glowing cell specialized into a distinct role (energy, signaling, membrane) and shed its backup copies. What changes for each individual?",
+          next: "Continue to Step 3 →",
+          options: [
+            {
+              kind: "correct",
+              label: "Higher Individual Vulnerability",
+              hint: "Alone, a specialist can no longer survive",
+              head: "Spot on!",
+              explain: "Because each specialist shed the machinery its neighbors now provide, stepping outside the group becomes fatal. Specialization makes the whole stronger while making every isolated part more vulnerable."
+            },
+            {
+              kind: "wrong",
+              label: "Bulletproof Solo Invulnerability",
+              hint: "Each individual becomes invincible on its own",
+              head: "The opposite actually happens",
+              explain: "Interdependence means trading away your solo survival kit for team efficiency. A mitochondrion or a modern city specialist cannot suddenly survive completely alone."
+            },
+            {
+              kind: "absurd",
+              label: "Permanent Disco Levitation",
+              hint: "Cells float upward playing 1970s funk",
+              head: "Great soundtrack, zero survival value",
+              explain: "As stylish as glowing cells hovering to basslines would be, shedding backup pathways does not cancel gravity; it creates real biological dependence on neighbors."
+            }
+          ]
+        },
+        2: {
+          tag: "Engine 1 · Step 3 of 3 · Closing Loop 1",
+          gold: false,
+          title: "Now each part is deeply vulnerable alone. Where does that lead?",
+          sub: "Every specialist has crossed the point of no return. Survival outside the group is no longer an option. What must happen next?",
+          next: "Lock Loop 1 & Watch It Spin →",
+          options: [
+            {
+              kind: "correct",
+              label: "Even Deeper Cooperation",
+              hint: "Parts bind tighter and coordinate as one body",
+              head: "Loop 1 closes!",
+              explain: "Vulnerability leaves only one winning move: deeper, tighter cooperation. And deeper cooperation breeds even more specialization, locking the irreversible ratchet so parts fuse into one living whole."
+            },
+            {
+              kind: "wrong",
+              label: "Breaking Apart into Solo Rivals",
+              hint: "Everyone quits the team to compete alone",
+              head: "That path is an evolutionary dead end",
+              explain: "Once parts drop their solo survival machinery, abandoning cooperation does not restore independence; it causes collapse. Only tighter cooperation survives."
+            },
+            {
+              kind: "absurd",
+              label: "Starting a Solo Podcast About Independence",
+              hint: "Each cell grabs a tiny microphone and goes rogue",
+              head: "Relatable vibe, fatal biology",
+              explain: "Even if a cell bought a studio mic to declare itself self-made, it would still need oxygen and nutrients from the network before finishing episode one."
+            }
+          ]
+        },
+        4: {
+          tag: "Engine 2 · Step 1 of 3 · The Scale Challenge",
+          gold: true,
+          title: "Engine 1 succeeded! Your organism grows 10x larger. What happens to communication?",
+          sub: "Watch the canvas fill with cooperating specialists. Every success drives growth. When every unit tries to talk directly to every other unit across distance, what happens?",
+          next: "Continue to Engine 2, Step 2 →",
+          options: [
+            {
+              kind: "correct",
+              label: "Communication Overload (N² Bottleneck)",
+              hint: "Signals drown in noise and lag as coordination demand explodes",
+              head: "Exactly right!",
+              explain: "Coordination demand scales as N^δ. When every part must reach every other part through slow diffusion, δ = 2 and messages explode as N². The very success of cooperation overwhelms the channels that enabled it."
+            },
+            {
+              kind: "wrong",
+              label: "Effortless Instant Clarity",
+              hint: "Adding ten times more parts makes talking automatically smoother",
+              head: "Try putting 10x more people in one echoing room",
+              explain: "Without a new communication architecture, scaling up never simplifies coordination; it multiplies crosstalk, delay, and noise."
+            },
+            {
+              kind: "absurd",
+              label: "Everyone Switches to Underwater Whale Opera",
+              hint: "Cells burst into dramatic symphonic arias",
+              head: "Gorgeous acoustics, same math problem",
+              explain: "Even award-winning opera singers drown each other out when thousands try to coordinate simultaneously over slow diffusion."
+            }
+          ]
+        },
+        5: {
+          tag: "Engine 2 · Step 2 of 3 · The Fork in the Road",
+          gold: true,
+          title: "The system is drowning in N² communication overload. Without a channel upgrade, what happens?",
+          sub: "Look at those amber-red interference lines jamming the growing organism. Distant edges can no longer coordinate in time. Where does this road lead?",
+          next: "Continue to the Final Breakthrough →",
+          options: [
+            {
+              kind: "correct",
+              label: "Fragmentation, Collapse, or a Hard Ceiling",
+              hint: "The giant splits apart or stalls forever (like the Ant Trap)",
+              head: "Nailed it!",
+              explain: "When signals diffuse slowly (t ∝ x²), distant parts drift out of sync. Ancient agrarian empires stayed trapped under a 14-day courier wall, cycling through expansion and breakup, while ants hit a permanent ceiling at Stage 2 because pheromones fade."
+            },
+            {
+              kind: "wrong",
+              label: "Limitless Smooth Expansion Forever",
+              hint: "Growth keeps scaling cleanly with zero communication upgrades",
+              head: "Physics draws a hard wall here",
+              explain: "Diffusion time grows with the square of distance. Past a critical radius, messages arrive too late to prevent chaos, splitting the system back into fragments."
+            },
+            {
+              kind: "absurd",
+              label: "Electing a Tiny Carrier Pigeon Committee",
+              hint: "Miniature birds deliver paper memos between cells",
+              head: "That is literally how ancient empires got stuck!",
+              explain: "Horses and carrier pigeons were real courier networks, and courier speed capped empires for 4,000 years until instant long-distance signals arrived."
+            }
+          ]
+        },
+        6: {
+          tag: "Engine 2 · Step 3 of 3 · The Great Filter (ICOLD)",
+          gold: true,
+          title: "How does life break past the ceiling and merge into a higher-level organism?",
+          sub: "Remember Loop 1: parts cannot safely go back to living alone. And staying on slow diffusion means collapse. What breakthrough unlocks the phase transition?",
+          next: "Reveal the Biggest Picture →",
+          options: [
+            {
+              kind: "correct",
+              label: "A Leap in Communication Topology (ICOLD, δ → 1)",
+              hint: "Instantaneous long-distance channels + hierarchical networks unite the whole",
+              head: "Breakthrough achieved!",
+              explain: "Crossing ICOLD (instantaneous communication over long distance) shifts transmission from slow diffusion (t ∝ x²) to fast waves (t ∝ x), dropping scaling from δ ≈ 2 to δ ≈ 1. Neurons did it for bodies; the telegraph, internet, and global networks did it for humanity."
+            },
+            {
+              kind: "wrong",
+              label: "Undo Specialization & Shrink Back Alone",
+              hint: "Force every specialized part to become solo again",
+              head: "Remember Loop 1: the ratchet only turns forward",
+              explain: "Once specialists shed their solo machinery, breaking apart does not restore independence; it kills them. Evolution cannot rewind Loop 1; it must solve Loop 2."
+            },
+            {
+              kind: "absurd",
+              label: "Putting Every Cell on Permanent Mute",
+              hint: "Zero messages means zero communication overload",
+              head: "Zero noise, instant extinction",
+              explain: "A silent pile of cells has no traffic jams and also no heartbeat. Solving overload requires smarter network geometry, never silence."
+            }
+          ]
+        }
+      },
+      interlude: {
+        tag: "Engine 1 Locked · Why Parts Merge",
+        title: "Loop 1 Is Alive! Now Watch What Success Triggers...",
+        sub: "The vulnerability ratchet is spinning on its own: Collaboration → Interdependence → Vulnerability → Deeper Cooperation. Separate parts are fusing and thriving.",
+        callout: "<strong>The Plot Twist:</strong> Cooperation works so well that your new organism explodes in size. And suddenly, growth triggers a brand-new survival crisis: <strong>Engine 2, the Scale-Communication Challenge</strong>.",
+        mlTurns: "Loop 1 Turns",
+        mlSpec: "Integration",
+        mlRev: "Reversibility",
+        btn: "Enter Engine 2: The Scale Challenge →"
+      },
+      climax: {
+        tag: "The Biggest Picture · Both Engines Coupled",
+        title: "Two Coupled Engines. One Planetary Transition.",
+        sub: "Watch both loops interlock into one living figure-eight: Engine 1 generates the irreversible pressure to merge; Engine 2 determines whether growth collapses or leaps to a higher level of life.",
+        frontier: "<strong>Where Humanity Stands Today:</strong> For the first time in civilization, <strong>Engine 2 is already solved at planetary scale</strong> (global networks connect over 5 billion people in milliseconds, crossing ICOLD into Stage 8). Communication is no longer our bottleneck. <strong>Cooperation and shared identity are.</strong>",
+        mlTurns: "Coupled Cycles",
+        mlDelta: "Network Scaling",
+        mlStage: "Comm. Sequence",
+        turnBtn: "⚡ Pulse Both Engines",
+        posterBtn: "Open Full Two Engines Poster →",
+        posterHref: "/two-engines.html",
+        eras: [
+          {
+            btn: "Cells · Crossed Both",
+            text: "Mitochondria locked Loop 1 two billion years ago; proto-neurons and brains crossed ICOLD in Loop 2. Result: thirty trillion cells cooperating as one living body with a unified world model."
+          },
+          {
+            btn: "Ants · Stuck at 2",
+            text: "Ant colonies locked Loop 1 (farming, cities, total worker interdependence), yet pheromones diffuse at δ = 2. They never crossed ICOLD, staying permanently capped at Stage 2."
+          },
+          {
+            btn: "Humanity · Now",
+            text: "Cities locked Loop 1 via global supply chains. Telegraph (1837), internet, and pooled language models rocketed us through Loop 2 in under 200 years. Now the only remaining threshold is recognizing Earth and humanity as one coupled body."
+          }
+        ]
+      },
+      footer: 'Interactive companion to <a href="/two-engines.html">The Two Engines of Evolutionary Transitions</a> · Nyx Redondo · IamI.Earth'
+    },
+    zh: {
+      brand: "演化跃迁的双重引擎",
+      langBtn: "English",
+      soundOn: "🔊 音效开",
+      soundOff: "🔇 静音",
+      acts: ["1 · 引擎一", "2 · 引擎二", "3 · 终极全景"],
+      hudByStage: [
+        "引擎一 · 选择了协作",
+        "引擎一 · 专业分工浮现",
+        "引擎一 · 独存脆弱，共生强大",
+        "引擎一锁死 · 规模飞速扩张",
+        "引擎二 · 生命体壮大十倍",
+        "引擎二 · N² 噪声堵塞通道",
+        "引擎二 · 崩盘还是跃迁",
+        "双引擎耦合 · 行星尺度跃迁"
+      ],
+      hudRight: (stage, turns) => {
+        if (stage < 3) return "循环一未闭合";
+        if (stage === 3) return `棘轮第 ${Math.max(1, turns)} 圈`;
+        if (stage < 6) return "δ ≈ 2.0（过载）";
+        if (stage === 6) return "ICOLD 临界门槛";
+        return `∞ 耦合运转 · 第 ${Math.max(1, turns)} 圈`;
+      },
+      e1Nodes: ["协作", "相互依存", "个体脆弱性"],
+      e2Nodes: ["规模扩张", "N² 通信过载", "ICOLD 跃迁 (δ→1)"],
+      e2Collapse: "分裂崩溃 / 蚁群陷阱",
+      centerE1: ["引擎一", "闭环运转中"],
+      centerE2: ["引擎二", "δ → 1.05"],
+      infLabels: {
+        leftTop: "引擎一",
+        leftSub: "为何必须融合",
+        rightTop: "引擎二",
+        rightSub: "能否成功融合",
+        collapse: "蚁群陷阱 (δ=2)",
+        earth: "第8阶段 · 行星地球"
+      },
+      questions: {
+        0: {
+          tag: "引擎一 · 第 1 / 3 步 · 为何各部分会融合",
+          gold: false,
+          title: "一个生命单元选择了协作。这会带来什么？",
+          sub: "看看画面中各自漂浮的细胞。它们刚刚做出了改变命运的选择：不再单打独斗，而是分工合作。接下来会自然推向哪一步？",
+          next: "进入第 2 步 →",
+          options: [
+            {
+              kind: "correct",
+              label: "专业分工与相互依存",
+              hint: "各司其职，彼此成为对方存活的条件",
+              head: "完全正确！",
+              explain: "一旦彼此分工，重复保留全套机能就成了多余的能量负担。每个专职单元都会卸下同伴已经负责的功能，整体效率暴增，彼此深深锁进相互依存。"
+            },
+            {
+              kind: "wrong",
+              label: "彻底的自给自足",
+              hint: "每个细胞保留全套工具，谁也不需要谁",
+              head: "恰恰相反，看看能量账本",
+              explain: "如果每个单元都保留全套冗余设备来维持完全独立，协作带来的节能红利就会消失。演化总会裁掉多余通路，把协作方推向分工与相互依存。"
+            },
+            {
+              kind: "absurd",
+              label: "瞬间跨星系瞬移",
+              hint: "细胞一挥手就闪现到火星吃午饭",
+              head: "脑洞满分，物理超纲",
+              explain: "共享营养确实很厉害，但生命依然要遵守热力学定律。真实演化最先奖励的是节能与分工，可不会白送科幻传送门。"
+            }
+          ]
+        },
+        1: {
+          tag: "引擎一 · 第 2 / 3 步 · 隐藏的代价",
+          gold: false,
+          title: "个体之间越来越相互依存。这又会导致什么？",
+          sub: "仔细看画面里的细胞：它们已经分化出金色供能、青色传信、紫色建膜等不同角色，并卸下了备份功能。对单个成员来说，发生了什么变化？",
+          next: "进入第 3 步 →",
+          options: [
+            {
+              kind: "correct",
+              label: "个体脆弱性上升",
+              hint: "离开整体后，单个专职成员再也无法独自存活",
+              head: "一针见血！",
+              explain: "正因为每个专职成员卸掉了原本由同伴承担的生存机能，一旦脱离群体就会立刻陷入危险。专业分工让整体变得空前强大，却让每个孤立局部变得更加脆弱。"
+            },
+            {
+              kind: "wrong",
+              label: "刀枪不入的独立无敌",
+              hint: "每个成员单飞后反而百毒不侵",
+              head: "实际走向正好相反",
+              explain: "相互依存意味着用“单人全能包”换取了“团队高效率”。线粒体也好，现代城市里的专科医生也好，都无法一夜间脱离网络独自生存。"
+            },
+            {
+              kind: "absurd",
+              label: "在迪斯科音乐中永久反重力漂浮",
+              hint: "细胞跟着复古鼓点飘向太空",
+              head: "舞姿优雅，但救不了命",
+              explain: "发光细胞踩着鼓点起舞虽然很酷，但卸下冗余代谢通路并不能取消万有引力，它带来的是对同伴真实而深刻的生存依赖。"
+            }
+          ]
+        },
+        2: {
+          tag: "引擎一 · 第 3 / 3 步 · 闭环一咬合",
+          gold: false,
+          title: "现在个体独自生存极度脆弱。这最终会导向哪里？",
+          sub: "每个专职单元都已经越过了“无法回头”的临界点，单飞不再是选项。下一步必然发生什么？",
+          next: "锁死循环一，见证运转 →",
+          options: [
+            {
+              kind: "correct",
+              label: "更深层的协作",
+              hint: "各部分紧密融合，像同一具身体一样行动",
+              head: "循环一正式锁死！",
+              explain: "面对个体脆弱性，唯一活得下去的出路就是更深层、更紧密的协作。更深的协作又催生更细的分工与更深的依存，棘轮单向咬合，分散个体就此融成同一生命体。"
+            },
+            {
+              kind: "wrong",
+              label: "分道扬镳、各自单干竞争",
+              hint: "大家一拍两散，退回互不相干的状态",
+              head: "这是一条演化死胡同",
+              explain: "一旦成员失去了独立维生能力，退出协作并不会恢复自由，只会引发系统崩塌。唯有更紧密的协作才能让整体与个体共同延续。"
+            },
+            {
+              kind: "absurd",
+              label: "开一档“我不需要任何人”的个人播客",
+              hint: "细胞举起微型话筒发表独立宣言",
+              head: "嘴上很硬，身体很诚实",
+              explain: "就算一个细胞架起麦克风高喊“我全靠自己”，还没录完第一期，它依然要靠整个网络输送氧气和养分才能开口说话。"
+            }
+          ]
+        },
+        4: {
+          tag: "引擎二 · 第 1 / 3 步 · 规模与通信挑战",
+          gold: true,
+          title: "引擎一生效了！你的生命体飞速壮大十倍。原有通信通道会发生什么？",
+          sub: "看着画面中迅速扩张的专职细胞群。协作的成功必然带来规模膨胀。当每个单元都要与所有同伴直接协调时，会发生什么？",
+          next: "进入引擎二第 2 步 →",
+          options: [
+            {
+              kind: "correct",
+              label: "通信过载（N² 瓶颈）",
+              hint: "协调需求呈平方级暴增，信号被噪声与延迟淹没",
+              head: "完全命中！",
+              explain: "协调需求按 N^δ 增长。当所有部分只能靠慢速扩散两两沟通时，δ = 2，通信负担按 N² 爆炸。正是协作本身的成功，反过来压垮了支撑它的旧通道。"
+            },
+            {
+              kind: "wrong",
+              label: "自动变得无比清晰顺畅",
+              hint: "成员多十倍，沟通反而自动变轻松",
+              head: "想象把十倍的人塞进一间没有话筒的大厅",
+              explain: "如果不升级通信结构，规模扩张绝不会让沟通变轻松，只会让延迟、串音和混乱成倍放大。"
+            },
+            {
+              kind: "absurd",
+              label: "全体突然改唱海底鲸歌美声",
+              hint: "细胞集体开启深海交响歌剧模式",
+              head: "艺术感染力满分，标度数学零分",
+              explain: "就算每位歌唱家都唱功惊人，几千个声部同时靠化学扩散互相传话，依然会瞬间糊成一片噪声。"
+            }
+          ]
+        },
+        5: {
+          tag: "引擎二 · 第 2 / 3 步 · 命运岔路口",
+          gold: true,
+          title: "系统正深陷 N² 通信过载。如果找不到新的信号方式，结局是什么？",
+          sub: "看看画面中红橙交织的堵塞连线。远端成员已经收不到及时指令。这条路会通向哪里？",
+          next: "进入终极突破关 →",
+          options: [
+            {
+              kind: "correct",
+              label: "分裂崩溃，或撞上永久上限",
+              hint: "庞大系统要么瓦解分裂，要么永久卡死（如“蚁群陷阱”）",
+              head: "一语中的！",
+              explain: "扩散传输耗时与距离平方成正比（t ∝ x²）。古代农耕帝国受困于“距都城14天信使半径”，千年反复兴衰分裂；蚁群虽有数百万成员，却因信息素扩散衰减而永久卡死在第 2 阶段。"
+            },
+            {
+              kind: "wrong",
+              label: "毫无上限地永远顺滑长大",
+              hint: "不用升级通信，规模也能无限平稳扩张",
+              head: "物理学在这里立了一堵硬墙",
+              explain: "超过临界半径后，信号到达远端时局面早已变样。缺少更高速、更低标度的通信网络，系统根本无法保持统一行动。"
+            },
+            {
+              kind: "absurd",
+              label: "成立微型信鸽协调委员会",
+              hint: "派出迷你鸽子在细胞间递小纸条",
+              head: "古代帝国正是这么卡住的！",
+              explain: "驿马与信鸽本质上都是信使速度。人类文明整整四千年都被信使速度锁死在帝国兴衰循环里，直到远距离瞬时通信出现。"
+            }
+          ]
+        },
+        6: {
+          tag: "引擎二 · 第 3 / 3 步 · 演化大过滤器（ICOLD）",
+          gold: true,
+          title: "生命如何击穿这道天花板，跃迁为更高层级的整体有机体？",
+          sub: "别忘了循环一：已经分工的个体无法退回单干；留在慢速扩散里又会崩溃。究竟什么突破能触发重大演化跃迁？",
+          next: "揭晓终极全景 →",
+          options: [
+            {
+              kind: "correct",
+              label: "通信拓扑质变（跨越 ICOLD，δ → 1）",
+              hint: "远距离瞬时通道 + 层级网络，让整个系统如同一体般协调",
+              head: "跨越大过滤器！",
+              explain: "跨越 ICOLD（远距离瞬时通信）把传输时间从慢扩散（t ∝ x²）跃变为快波（t ∝ x），通信标度从 δ ≈ 2 骤降至 δ ≈ 1。神经元让多细胞长出大脑；1837年电报与互联网正把人类连成一体。"
+            },
+            {
+              kind: "wrong",
+              label: "撤销分工，强行退回独自单干",
+              hint: "逼迫所有专职成员放弃协作，各自为战",
+              head: "记住循环一：棘轮只能向前，无法倒转",
+              explain: "一旦卸掉了独立生存机能，退回单干不会换来自由，只会直接灭亡。演化无法倒带循环一，唯一的生路是向前打通循环二。"
+            },
+            {
+              kind: "absurd",
+              label: "全员开启永久静音模式",
+              hint: "谁都不说话，自然就没有通信过载",
+              head: "零噪声，瞬间团灭",
+              explain: "一堆鸦雀无声的细胞确实不会堵车，但也失去了心跳和行动。解决通信过载靠的是更聪明的网络拓扑，而不是失声。"
+            }
+          ]
+        }
+      },
+      interlude: {
+        tag: "引擎一已锁死 · 为何各部分必须融合",
+        title: "循环一已经活了！现在看“成功”引发了什么……",
+        sub: "脆弱性棘轮正在自动旋转：协作 → 相互依存 → 个体脆弱性 → 更深层协作。分散的局部融为一体，生命体开始爆发式壮大。",
+        callout: "<strong>关键转折：</strong>协作实在太成功了，导致系统规模瞬间暴涨十倍。而规模扩张立刻撞上了第二道生死大关：<strong>引擎二，规模与通信挑战</strong>。",
+        mlTurns: "循环一圈数",
+        mlSpec: "整体整合度",
+        mlRev: "可逆概率",
+        btn: "进入引擎二：规模与通信挑战 →"
+      },
+      climax: {
+        tag: "终极全景 · 双引擎耦合",
+        title: "双引擎耦合，同一场行星跃迁。",
+        sub: "看着两大引擎咬合成一个流动的“∞”无穷闭环：引擎一制造不可逆的整合压力；引擎二决定扩张最终走向崩盘，还是跃迁为全新的高阶生命体。",
+        frontier: "<strong>人类此刻站在哪里：</strong>人类文明史上第一次，<strong>引擎二已在行星尺度基本通关</strong>（全球网络在毫秒间连接逾五十亿人，跨越 ICOLD 步入第 8 阶段）。通信不再是刚性瓶颈，<strong>真正的瓶颈回到引擎一：认出全人类与地球本就是同一具身体。</strong>",
+        mlTurns: "双引擎周期",
+        mlDelta: "通信标度",
+        mlStage: "通信演化阶段",
+        turnBtn: "⚡ 推动双引擎脉冲",
+        posterBtn: "打开完整《双重引擎》一页图解 →",
+        posterHref: "/two-engines-zh.html",
+        eras: [
+          {
+            btn: "细胞 · 双关皆过",
+            text: "二十亿年前线粒体锁死循环一，原始神经元与大脑在循环二跨越 ICOLD。结局：三十万亿个细胞融成同一具躯体，涌现出统一的世界模型。"
+          },
+          {
+            btn: "蚁群 · 止步阶段2",
+            text: "蚁群完美锁死了循环一（农业、城市、彻底分工依存），但信息素扩散标度 δ = 2，始终未能跨越 ICOLD，永久停留在第 2 阶段。"
+          },
+          {
+            btn: "人类 · 此刻前沿",
+            text: "全球供应链早已锁死人类的循环一；电报（1837）、互联网与汇聚人类智慧的大模型在两百年内冲破循环二。眼下最后的门槛，是认出地球与彼此皆为自己。"
+          }
+        ]
+      },
+      footer: '互动配套自 <a href="/two-engines-zh.html">《演化跃迁的双重引擎》</a> · Nyx Redondo · IamI.Earth'
+    }
+  };
+
+  let lang = (new URLSearchParams(location.search).get("lang") === "zh" || /^zh/i.test(navigator.language || "")) ? "zh" : "en";
+  if (new URLSearchParams(location.search).get("lang") === "en") lang = "en";
+
+  let stage = 0;         // 0..7
+  let solvedMask = {};   // stage -> true
+  let ratchetTurns = 0;
+  let activeEra = 2;     // default Humanity at climax for biggest emotional landing!
+  let soundOn = true;
+  let audioCtx = null;
+  let qOrders = {};
+
+  function shuffleAll(){
+    [0,1,2,4,5,6].forEach(k => {
+      const a = [0,1,2];
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]] = [a[j],a[i]];
+      }
+      qOrders[k] = a;
+    });
+  }
+  shuffleAll();
+
+  function playTone(type){
+    if(!soundOn) return;
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const note = (freq, start, dur, vol, wave="sine") => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, start);
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.exponentialRampToValueAtTime(vol, start + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(start); osc.stop(start + dur + 0.02);
+      };
+      if(type === "correct"){
+        note(523.25, now, 0.30, 0.09, "triangle");
+        note(659.25, now + 0.08, 0.38, 0.10, "sine");
+      } else if(type === "lock1"){
+        [261.63, 329.63, 392.00, 523.25].forEach((f, idx) => note(f, now + idx * 0.07, 0.85, 0.08, "triangle"));
+      } else if(type === "climax"){
+        [261.63, 329.63, 392.00, 493.88, 523.25, 659.25, 783.99].forEach((f, idx) => note(f, now + idx * 0.06, 1.15, 0.075, idx < 2 ? "triangle" : "sine"));
+      } else if(type === "ratchet"){
+        note(440, now, 0.14, 0.06, "triangle");
+        note(659.25, now + 0.05, 0.25, 0.075, "sine");
+      } else if(type === "wrong"){
+        note(235, now, 0.17, 0.065, "sine");
+        note(190, now + 0.09, 0.21, 0.055, "sine");
+      } else if(type === "absurd"){
+        note(370, now, 0.09, 0.065, "triangle");
+        note(510, now + 0.07, 0.11, 0.06, "triangle");
+        note(310, now + 0.14, 0.17, 0.055, "sine");
+      }
+    }catch(e){}
+  }
+
+  // Canvas Engine (3 Distinct Visual Modes: Act I Single Loop 1 -> Act II Engine 2 Scale/ICOLD -> Act III Coupled Infinity ∞)
+  const canvas = document.getElementById("sim");
+  const ctx = canvas.getContext("2d");
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 500, H = 500;
+  let pulseBoost = 0, shockwave = 0, simTime = 0, autoTurnAccum = 0;
+
+  const CELLS = Array.from({length: 15}, (_, i) => ({
+    angle: (i / 15) * Math.PI * 2,
+    orbit: 0.17 + (i % 3) * 0.05,
+    speed: (i % 2 === 0 ? 1 : -1) * (0.18 + (i % 4) * 0.05),
+    role: i % 3,
+    phase: i * 1.17,
+    size: 5 + (i % 3) * 2
+  }));
+
+  const SWARM2 = Array.from({length: 26}, (_, i) => ({
+    angle: (i / 26) * Math.PI * 2,
+    ring: i < 6 ? 0.10 : (i < 16 ? 0.20 : 0.29),
+    speed: (i % 2 === 0 ? 1 : -1) * (0.12 + (i % 5) * 0.03),
+    phase: i * 0.91,
+    size: i < 6 ? 5.2 : 3.8
+  }));
+
+  const SPARKS = Array.from({length: 40}, (_, i) => ({
+    t: i / 40,
+    speed: 0.11 + (i % 5) * 0.014,
+    size: 2.2 + (i % 3) * 1.0
+  }));
+
+  function resizeCanvas(){
+    const rect = canvas.parentElement.getBoundingClientRect();
+    W = Math.max(260, Math.round(rect.width));
+    H = Math.max(260, Math.round(rect.height));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  function drawNodePill(x, y, txt, isLit, strokeColor, fillColor){
+    ctx.save();
+    const fs = W < 370 ? 11 : 12.5;
+    ctx.font = `800 ${fs}px -apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif`;
+    const tw = ctx.measureText(txt).width;
+    const pw = Math.max(70, tw + 20);
+    const ph = 28;
+    const rx = Math.max(8, Math.min(W - pw - 8, x - pw / 2));
+    const ry = Math.max(8, Math.min(H - ph - 44, y - ph / 2));
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, pw, ph, 14);
+    ctx.fillStyle = isLit ? fillColor : "rgba(12,20,36,0.88)";
+    ctx.shadowColor = isLit ? strokeColor : "rgba(0,0,0,0.4)";
+    ctx.shadowBlur = isLit ? 15 : 5;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = isLit ? 1.7 : 1.1;
+    ctx.strokeStyle = isLit ? strokeColor : "rgba(148,173,199,0.3)";
+    ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = isLit ? "#ffffff" : "#7e96b2";
+    ctx.fillText(txt, rx + pw / 2, ry + ph / 2 + 0.5);
+    ctx.restore();
+  }
+
+  function drawEngine1(cx, cy, R){
+    const locked = (stage === 3);
+    const arcsLit = locked ? 3 : ((solvedMask[0] ? 1 : 0) + (solvedMask[1] ? 1 : 0) + (solvedMask[2] ? 1 : 0));
+    const nodeAngles = [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6];
+    const arcColors = ["#38bdf8", "#fbbf24", "#34d399"];
+
+    // Dashed ring
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(148,173,199,0.18)"; ctx.lineWidth = 4; ctx.setLineDash([7, 9]); ctx.stroke();
+    ctx.restore();
+
+    // Ratchet teeth
+    if(arcsLit > 0){
+      const rot = locked ? simTime * 0.30 : simTime * 0.04;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+      for(let i = 0; i < 36; i++){
+        const active = (i / 36) <= (arcsLit / 3) || locked;
+        ctx.save(); ctx.rotate((i / 36) * Math.PI * 2);
+        ctx.beginPath(); ctx.moveTo(R + 9, -2.5); ctx.lineTo(R + (locked ? 17 + pulseBoost * 4 : 14), 0); ctx.lineTo(R + 9, 2.5);
+        ctx.fillStyle = active ? (locked ? "rgba(52,211,153,0.48)" : "rgba(56,189,248,0.32)") : "rgba(148,173,199,0.09)";
+        ctx.fill(); ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // Lit arcs
+    for(let s = 0; s < 3; s++){
+      if(s < arcsLit){
+        const a0 = nodeAngles[s] + 0.18;
+        const a1 = nodeAngles[(s + 1) % 3] - 0.18 + (s === 2 ? Math.PI * 2 : 0);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, R, a0, a1);
+        ctx.strokeStyle = locked ? "#34d399" : arcColors[s];
+        ctx.lineWidth = locked ? 6.5 + pulseBoost * 2.5 : 5.5;
+        ctx.lineCap = "round"; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 18; ctx.stroke();
+        const tx = cx + Math.cos(a1) * R, ty = cy + Math.sin(a1) * R;
+        ctx.translate(tx, ty); ctx.rotate(a1 + Math.PI / 2);
+        ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(-6, -5.5); ctx.lineTo(-3.5, 0); ctx.lineTo(-6, 5.5); ctx.closePath();
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Sparks
+    if(arcsLit > 0){
+      const span = locked ? Math.PI * 2 : arcsLit * (Math.PI * 2 / 3);
+      SPARKS.slice(0, 28).forEach((sp, idx) => {
+        sp.t = (sp.t + (locked ? 0.0045 : 0.0022) * (1 + pulseBoost)) % 1;
+        const ang = -Math.PI / 2 + sp.t * span;
+        ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R, sp.size, 0, Math.PI * 2);
+        ctx.fillStyle = locked ? (idx % 3 === 0 ? "#fbbf24" : "#a7f3d0") : "#e0f7ff";
+        ctx.fill();
+      });
+    }
+
+    // Living membrane & cells
+    const coreR = R * 0.54;
+    if(arcsLit >= 2 || locked){
+      const breath = 1 + Math.sin(simTime * (locked ? 2.8 : 1.5)) * 0.04 + pulseBoost * 0.05;
+      ctx.save(); ctx.beginPath();
+      for(let i = 0; i <= 48; i++){
+        const a = (i / 48) * Math.PI * 2;
+        const rad = coreR * breath + Math.sin(a * 5 + simTime * 2.1) * 2.5 + Math.cos(a * 3 - simTime * 1.6) * 1.8;
+        const px = cx + Math.cos(a) * rad, py = cy + Math.sin(a) * rad;
+        if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = locked ? "rgba(52,211,153,0.16)" : "rgba(56,189,248,0.10)";
+      ctx.fill();
+      ctx.strokeStyle = locked ? "rgba(52,211,153,0.75)" : "rgba(56,189,248,0.36)";
+      ctx.lineWidth = locked ? 2.4 : 1.4; ctx.stroke(); ctx.restore();
+    }
+
+    const roleColors = ["#fbbf24", "#2dd4bf", "#a78bfa"];
+    const pts = CELLS.map((c) => {
+      const a = c.angle + simTime * (locked ? c.speed * 1.8 : c.speed);
+      const tighten = locked ? 0.66 : (arcsLit === 2 ? 0.80 : (arcsLit === 1 ? 0.88 : 1.0));
+      const rad = Math.min(W, H) * c.orbit * tighten + Math.sin(simTime * 1.6 + c.phase) * 6;
+      return { x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad, role: c.role, size: c.size, phase: c.phase };
+    });
+
+    if(arcsLit >= 1 || locked){
+      const maxD = locked ? coreR * 1.2 : coreR * 0.9;
+      for(let i = 0; i < pts.length; i++){
+        for(let j = i + 1; j < pts.length; j++){
+          if(pts[i].role === pts[j].role && !locked) continue;
+          const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+          if(d < maxD){
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y);
+            ctx.strokeStyle = locked ? `rgba(110,231,183,${(1 - d / maxD) * 0.5})` : `rgba(56,189,248,${(1 - d / maxD) * 0.34})`;
+            ctx.lineWidth = 1.2; ctx.stroke();
+          }
+        }
+      }
+    }
+
+    pts.forEach(p => {
+      const col = (arcsLit >= 1 || locked) ? roleColors[p.role] : "#38bdf8";
+      if(arcsLit >= 2 && !locked){
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size + 5, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(251,113,133,${0.25 + 0.2 * Math.sin(simTime * 4.5 + p.phase)})`;
+        ctx.lineWidth = 1.2; ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 12; ctx.fill(); ctx.shadowBlur = 0;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.36, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
+    });
+
+    if(locked){
+      const t = COPY[lang].centerE1;
+      ctx.save(); ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(5,12,26,0.72)";
+      ctx.beginPath(); ctx.roundRect(cx - 52, cy - 22, 104, 44, 22); ctx.fill();
+      ctx.strokeStyle = "rgba(52,211,153,0.55)"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.font = "800 11px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif"; ctx.fillStyle = "#6ee7b7"; ctx.fillText(t[0], cx, cy - 4);
+      ctx.font = "700 12.5px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif"; ctx.fillStyle = "#fff"; ctx.fillText(t[1], cx, cy + 13);
+      ctx.restore();
+    }
+
+    const labels = COPY[lang].e1Nodes;
+    const nodeLit = [true, arcsLit >= 1, arcsLit >= 2];
+    nodeAngles.forEach((ang, idx) => {
+      const nx = cx + Math.cos(ang) * R, ny = cy + Math.sin(ang) * R;
+      drawNodePill(nx, ny, (nodeLit[idx] || locked) ? labels[idx] : "? ? ?", nodeLit[idx] || locked, locked ? "#34d399" : arcColors[idx], locked ? "rgba(6,44,38,0.94)" : "rgba(10,30,58,0.94)");
+    });
+  }
+
+  function drawEngine2(cx, cy, R){
+    const solved4 = !!solvedMask[4];
+    const solved5 = !!solvedMask[5];
+    const solved6 = !!solvedMask[6];
+    const nodeAngles = [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6];
+    const arcColors = ["#fbbf24", "#fb7185", "#2dd4bf"];
+
+    // Dashed ring
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(251,191,36,0.20)"; ctx.lineWidth = 4; ctx.setLineDash([7, 9]); ctx.stroke();
+    ctx.restore();
+
+    // Red collapse off-ramp once Step 5 (overload -> collapse) is revealed and before Step 6 is solved
+    if(solved5){
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(Math.PI * 0.35) * R, cy + Math.sin(Math.PI * 0.35) * R);
+      ctx.quadraticCurveTo(cx + R * 0.15, cy + R * 1.05, cx - R * 0.25, cy + R * 1.18);
+      ctx.strokeStyle = solved6 ? "rgba(251,113,133,0.30)" : "rgba(251,113,133,0.85)";
+      ctx.lineWidth = solved6 ? 3 : 5.5;
+      ctx.setLineDash(solved6 ? [5, 6] : []);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Lit Engine 2 arcs
+    const litFlags = [solved4, solved5, solved6];
+    for(let s = 0; s < 3; s++){
+      if(litFlags[s]){
+        const a0 = nodeAngles[s] + 0.18;
+        const a1 = nodeAngles[(s + 1) % 3] - 0.18 + (s === 2 ? Math.PI * 2 : 0);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, R, a0, a1);
+        ctx.strokeStyle = solved6 ? "#2dd4bf" : arcColors[s];
+        ctx.lineWidth = solved6 ? 6.5 : 5.5;
+        ctx.lineCap = "round"; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 18; ctx.stroke();
+        const tx = cx + Math.cos(a1) * R, ty = cy + Math.sin(a1) * R;
+        ctx.translate(tx, ty); ctx.rotate(a1 + Math.PI / 2);
+        ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(-6, -5.5); ctx.lineTo(-3.5, 0); ctx.lineTo(-6, 5.5); ctx.closePath();
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Center network visualization:
+    // Stage 4/5 = N^2 chaotic amber-red all-to-all spaghetti (δ ≈ 2)!
+    // Stage 6 solved = Instant clean hierarchical wave network (δ ≈ 1.05, ICOLD)!
+    const pts = SWARM2.map((c) => {
+      const a = c.angle + simTime * c.speed * (solved6 ? 1.1 : 0.7);
+      const rad = Math.min(W, H) * c.ring * (solved6 ? 0.92 : 1.0);
+      return { x: cx + Math.cos(a) * rad, y: cy + Math.sin(a) * rad, ring: c.ring, size: c.size, phase: c.phase };
+    });
+
+    if(solved6){
+      // Clean Hierarchical Star + Wave Topology (δ ≈ 1.05): Center -> Inner Hub -> Outer Nodes
+      // Glowing pulse wave expanding from center
+      const waveR = ((simTime * 0.55) % 1) * R * 0.72;
+      ctx.beginPath(); ctx.arc(cx, cy, waveR, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(45,212,191,${(1 - waveR / (R * 0.72)) * 0.65})`;
+      ctx.lineWidth = 2.2; ctx.stroke();
+
+      const hubs = pts.slice(0, 6);
+      hubs.forEach(h => {
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(h.x, h.y);
+        ctx.strokeStyle = "rgba(56,189,248,0.68)"; ctx.lineWidth = 2; ctx.stroke();
+      });
+      pts.slice(6).forEach((p, idx) => {
+        const h = hubs[idx % hubs.length];
+        ctx.beginPath(); ctx.moveTo(h.x, h.y); ctx.lineTo(p.x, p.y);
+        ctx.strokeStyle = "rgba(45,212,191,0.45)"; ctx.lineWidth = 1.25; ctx.stroke();
+      });
+      // Central coordinator node
+      ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+      ctx.fillStyle = "#34d399"; ctx.shadowColor = "#34d399"; ctx.shadowBlur = 18; ctx.fill(); ctx.shadowBlur = 0;
+    } else {
+      // Chaotic N^2 Pairwise Overload!
+      const jamIntensity = solved4 ? 1 : 0.45;
+      for(let i = 0; i < pts.length; i++){
+        for(let j = i + 1; j < pts.length; j++){
+          const flicker = Math.sin(simTime * 6 + i * 1.3 + j * 0.7);
+          if(flicker > (solved4 ? -0.15 : 0.45)){
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y);
+            ctx.strokeStyle = (solved5 && (i + j) % 3 === 0)
+              ? `rgba(251,113,133,${0.26 * jamIntensity})`
+              : `rgba(251,191,36,${0.18 * jamIntensity})`;
+            ctx.lineWidth = 0.9; ctx.stroke();
+          }
+        }
+      }
+    }
+
+    pts.forEach((p, idx) => {
+      const col = solved6 ? (idx < 6 ? "#38bdf8" : "#2dd4bf") : (solved5 ? "#fb7185" : "#fbbf24");
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 8; ctx.fill(); ctx.shadowBlur = 0;
+    });
+
+    // Nodes
+    const labels = COPY[lang].e2Nodes;
+    const nodeLit = [true, solved4, solved6];
+    const nodeCols = ["#fbbf24", "#fb7185", "#2dd4bf"];
+    nodeAngles.forEach((ang, idx) => {
+      const nx = cx + Math.cos(ang) * R, ny = cy + Math.sin(ang) * R;
+      drawNodePill(nx, ny, nodeLit[idx] ? labels[idx] : "? ? ?", nodeLit[idx], nodeCols[idx], "rgba(18,26,48,0.94)");
+    });
+  }
+
+  function drawCoupledInfinity(cx, cy){
+    // Breathtaking figure-eight ∞ uniting Engine 1 (left, emerald-teal) and Engine 2 (right, cyan-gold)
+    // + muted red Ant Trap branch below + radiant glowing Earth ascending top-right!
+    const spanX = Math.min(W * 0.38, 190);
+    const spanY = Math.min(H * 0.25, 130);
+    const lCx = cx - spanX * 0.54;
+    const rCx = cx + spanX * 0.54;
+    const loopY = cy + 6;
+
+    // Lemniscate curve point sampler (parametric infinity ∞)
+    const lemPoint = (t) => {
+      const s = Math.sin(t), c = Math.cos(t);
+      const denom = 1 + s * s;
+      return {
+        x: cx + (spanX * 1.12 * c) / denom,
+        y: loopY + (spanY * 1.48 * s * c) / denom
+      };
+    };
+
+    // Soft ambient dual aura
+    const gL = ctx.createRadialGradient(lCx, loopY, 6, lCx, loopY, spanX * 0.85);
+    gL.addColorStop(0, `rgba(52,211,153,${0.22 + pulseBoost * 0.14})`);
+    gL.addColorStop(1, "rgba(5,11,22,0)");
+    ctx.fillStyle = gL; ctx.fillRect(0, 0, W, H);
+
+    const gR = ctx.createRadialGradient(rCx, loopY, 6, rCx, loopY, spanX * 0.85);
+    gR.addColorStop(0, `rgba(56,189,248,${0.22 + pulseBoost * 0.14})`);
+    gR.addColorStop(1, "rgba(5,11,22,0)");
+    ctx.fillStyle = gR; ctx.fillRect(0, 0, W, H);
+
+    // Subtle red Ant-Trap off-ramp branching down from Engine 2
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(rCx - 12, loopY + spanY * 0.52);
+    ctx.quadraticCurveTo(rCx + 4, loopY + spanY * 0.98, rCx + 46, loopY + spanY * 1.08);
+    ctx.strokeStyle = "rgba(251,113,133,0.48)"; ctx.lineWidth = 3.2; ctx.setLineDash([5, 5]); ctx.stroke();
+    ctx.restore();
+
+    // Glowing ascent arc from Engine 2 up toward Stage 8 Earth!
+    const earthX = Math.min(W - 48, rCx + spanX * 0.34);
+    const earthY = Math.max(66, loopY - spanY * 1.02);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(rCx + spanX * 0.48, loopY - spanY * 0.38);
+    ctx.quadraticCurveTo(earthX + 12, loopY - spanY * 0.78, earthX, earthY + 22);
+    ctx.strokeStyle = "rgba(251,191,36,0.75)"; ctx.lineWidth = 3;
+    ctx.shadowColor = "#fbbf24"; ctx.shadowBlur = 12; ctx.stroke();
+    ctx.restore();
+
+    // Glowing Living Earth Orb (Stage 8 Frontier!)
+    const ePulse = 22 + Math.sin(simTime * 2.5) * 1.6 + pulseBoost * 4;
+    ctx.save();
+    const eg = ctx.createRadialGradient(earthX - 5, earthY - 5, 3, earthX, earthY, ePulse);
+    eg.addColorStop(0, "#6ee7b7");
+    eg.addColorStop(0.55, "#0ea5e9");
+    eg.addColorStop(1, "#1e3a8a");
+    ctx.beginPath(); ctx.arc(earthX, earthY, ePulse, 0, Math.PI * 2);
+    ctx.fillStyle = eg; ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 22; ctx.fill();
+    ctx.strokeStyle = "rgba(251,191,36,0.85)"; ctx.lineWidth = 2; ctx.stroke();
+    // Planetary network arcs on Earth
+    ctx.beginPath(); ctx.arc(earthX, earthY, ePulse * 0.65, 0.2, 2.5);
+    ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(earthX, earthY, ePulse * 0.5, 3.3, 5.7); ctx.stroke();
+    ctx.restore();
+
+    // Draw the luminous ∞ infinity stroke
+    ctx.save();
+    ctx.beginPath();
+    const steps = 160;
+    for(let i = 0; i <= steps; i++){
+      const p = lemPoint((i / steps) * Math.PI * 2);
+      if(i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+    }
+    ctx.closePath();
+    const grad = ctx.createLinearGradient(cx - spanX, loopY, cx + spanX, loopY);
+    grad.addColorStop(0, "#34d399");
+    grad.addColorStop(0.45, "#2dd4bf");
+    grad.addColorStop(0.55, "#38bdf8");
+    grad.addColorStop(1, "#fbbf24");
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 7 + pulseBoost * 3;
+    ctx.shadowColor = "#2dd4bf";
+    ctx.shadowBlur = 20;
+    ctx.stroke();
+    ctx.restore();
+
+    // Streaming figure-eight energy sparks weaving continuously across BOTH engines!
+    const spd = 0.0038 * (1.2 + Math.min(ratchetTurns, 10) * 0.06 + pulseBoost * 1.5);
+    SPARKS.forEach((sp, idx) => {
+      sp.t = (sp.t + spd) % 1;
+      const p = lemPoint(sp.t * Math.PI * 2);
+      ctx.beginPath(); ctx.arc(p.x, p.y, sp.size * (1 + pulseBoost * 0.35), 0, Math.PI * 2);
+      ctx.fillStyle = idx % 3 === 0 ? "#fef08a" : (idx % 2 === 0 ? "#a7f3d0" : "#e0f2fe");
+      ctx.shadowColor = "#ffffff"; ctx.shadowBlur = 8; ctx.fill(); ctx.shadowBlur = 0;
+    });
+
+    // Center labels inside each lobe of ∞
+    const inf = COPY[lang].infLabels;
+    ctx.save();
+    ctx.textAlign = "center";
+    const f1 = W < 370 ? 11.5 : 13.5;
+    const f2 = W < 370 ? 10 : 11.5;
+
+    ctx.font = `800 ${f1}px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif`;
+    ctx.fillStyle = "#6ee7b7"; ctx.fillText(inf.leftTop, lCx - 10, loopY - 4);
+    ctx.font = `600 ${f2}px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif`;
+    ctx.fillStyle = "#d1fae5"; ctx.fillText(inf.leftSub, lCx - 10, loopY + 13);
+
+    ctx.font = `800 ${f1}px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif`;
+    ctx.fillStyle = "#fde68a"; ctx.fillText(inf.rightTop, rCx + 10, loopY - 4);
+    ctx.font = `600 ${f2}px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif`;
+    ctx.fillStyle = "#e0f2fe"; ctx.fillText(inf.rightSub, rCx + 10, loopY + 13);
+
+    // Stage 8 Earth badge
+    drawNodePill(earthX - (W < 380 ? 36 : 20), earthY - 40, inf.earth, true, "#fbbf24", "rgba(18,32,58,0.92)");
+    // Muted Ant Trap label
+    ctx.font = `700 ${f2}px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif`;
+    ctx.fillStyle = "rgba(251,113,133,0.85)";
+    ctx.fillText(inf.collapse, rCx + 24, Math.min(H - 52, loopY + spanY * 1.15));
+    ctx.restore();
+  }
+
+  function draw(dt){
+    simTime += dt;
+    pulseBoost = Math.max(0, pulseBoost - dt * 1.7);
+    shockwave = Math.max(0, shockwave - dt * 1.1);
+
+    if(stage === 3 || stage === 7){
+      autoTurnAccum += dt * (0.28 + Math.min(ratchetTurns, 12) * 0.02);
+      if(autoTurnAccum >= 1){
+        autoTurnAccum -= 1;
+        ratchetTurns++;
+        updateLiveMetrics();
+      }
+    }
+
+    ctx.clearRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2 - 8;
+    const R = Math.min(W, H) * 0.355;
+
+    if(stage <= 3){
+      drawEngine1(cx, cy, R);
+    } else if(stage <= 6){
+      drawEngine2(cx, cy, R);
+    } else {
+      drawCoupledInfinity(cx, cy);
+    }
+
+    if(shockwave > 0){
+      const sr = R * (0.4 + (1 - shockwave) * 0.9);
+      ctx.beginPath(); ctx.arc(cx, cy, sr, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(52,211,153,${shockwave * 0.65})`;
+      ctx.lineWidth = 3 * shockwave; ctx.stroke();
+    }
+  }
+
+  let lastTs = performance.now();
+  function raf(ts){
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    draw(dt);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  function updateLiveMetrics(){
+    const t = Math.max(1, ratchetTurns);
+    const integ = Math.min(99.9, 68 + Math.round((1 - Math.exp(-t * 0.28)) * 31.9 * 10) / 10).toFixed(1) + "%";
+    const inT = document.getElementById("in-turns");
+    if(inT) inT.textContent = t;
+    const inS = document.getElementById("in-spec");
+    if(inS) inS.textContent = integ;
+    const mT = document.getElementById("m-turns");
+    if(mT) mT.textContent = t;
+    document.getElementById("hud-turns-txt").textContent = COPY[lang].hudRight(stage, t);
+  }
+
+  function updateChrome(){
+    const c = COPY[lang];
+    document.getElementById("ui-brand").textContent = c.brand;
+    document.getElementById("btn-lang").textContent = c.langBtn;
+    document.getElementById("btn-sound").textContent = soundOn ? c.soundOn : c.soundOff;
+    document.getElementById("ui-footer").innerHTML = c.footer;
+
+    // Act pills
+    [0,1,2].forEach(i => {
+      const el = document.getElementById("act" + i);
+      el.textContent = c.acts[i];
+      el.classList.remove("active", "done");
+      if(i === 0){
+        if(stage <= 3) el.classList.add(stage === 3 ? "done" : "active");
+        else el.classList.add("done");
+      } else if(i === 1){
+        if(stage >= 4 && stage <= 6) el.classList.add("active");
+        else if(stage === 7) el.classList.add("done");
+      } else {
+        if(stage === 7) el.classList.add("active");
+      }
+    });
+
+    // 6-segment progress bar (Q0,Q1,Q2 -> seg0,1,2; Q4,Q5,Q6 -> seg3,4,5)
+    const qMap = [0, 1, 2, 4, 5, 6];
+    qMap.forEach((stIdx, segIdx) => {
+      const seg = document.getElementById("seg" + segIdx);
+      seg.classList.remove("done", "active");
+      if(solvedMask[stIdx]) seg.classList.add("done");
+      else if(stage === stIdx) seg.classList.add("active");
+    });
+
+    const hudChip = document.getElementById("hud-state");
+    hudChip.classList.remove("live", "e2");
+    if(stage === 3 || stage === 7) hudChip.classList.add("live");
+    else if(stage >= 4 && stage <= 6) hudChip.classList.add("e2");
+    document.getElementById("hud-state-txt").textContent = c.hudByStage[stage];
+    document.getElementById("hud-turns-txt").textContent = c.hudRight(stage, ratchetTurns);
+  }
+
+  function showFeedback(kind, head, body){
+    const fb = document.getElementById("feedback");
+    fb.className = `feedback show fb-${kind}`;
+    const icon = kind === "correct" ? "✦ " : (kind === "absurd" ? "✨ " : "↺ ");
+    document.getElementById("fb-head").textContent = icon + head;
+    document.getElementById("fb-body").textContent = body;
+  }
+
+  function renderStage(){
+    const c = COPY[lang];
+    updateChrome();
+
+    const quizView = document.getElementById("quiz-view");
+    const interView = document.getElementById("interlude-view");
+    const climaxView = document.getElementById("climax-view");
+
+    quizView.style.display = "none";
+    interView.classList.remove("show");
+    climaxView.classList.remove("show");
+
+    if(stage === 3){
+      interView.classList.add("show");
+      const iv = c.interlude;
+      document.getElementById("in-tag").textContent = iv.tag;
+      document.getElementById("in-title").textContent = iv.title;
+      document.getElementById("in-sub").textContent = iv.sub;
+      document.getElementById("in-callout").innerHTML = iv.callout;
+      document.getElementById("inl-turns").textContent = iv.mlTurns;
+      document.getElementById("inl-spec").textContent = iv.mlSpec;
+      document.getElementById("inl-rev").textContent = iv.mlRev;
+      document.getElementById("btn-to-e2").textContent = iv.btn;
+      updateLiveMetrics();
+      return;
+    }
+
+    if(stage === 7){
+      climaxView.classList.add("show");
+      const cx = c.climax;
+      document.getElementById("cx-tag").textContent = cx.tag;
+      document.getElementById("cx-title").textContent = cx.title;
+      document.getElementById("cx-sub").textContent = cx.sub;
+      document.getElementById("cx-frontier").innerHTML = cx.frontier;
+      document.getElementById("ml-turns").textContent = cx.mlTurns;
+      document.getElementById("ml-delta").textContent = cx.mlDelta;
+      document.getElementById("ml-stage").textContent = cx.mlStage;
+      document.getElementById("btn-turn").textContent = cx.turnBtn;
+      const lp = document.getElementById("link-poster");
+      lp.textContent = cx.posterBtn;
+      lp.href = cx.posterHref;
+      cx.eras.forEach((er, idx) => {
+        const b = document.getElementById("era" + idx);
+        b.textContent = er.btn;
+        b.classList.toggle("active", idx === activeEra);
+      });
+      document.getElementById("era-copy").textContent = cx.eras[activeEra].text;
+      updateLiveMetrics();
+      return;
+    }
+
+    // Quiz stages (0,1,2 and 4,5,6)
+    quizView.style.display = "block";
+    const q = c.questions[stage];
+    const tagEl = document.getElementById("step-tag");
+    tagEl.textContent = q.tag;
+    tagEl.classList.toggle("gold", !!q.gold);
+    document.getElementById("q-title").textContent = q.title;
+    document.getElementById("q-sub").textContent = q.sub;
+
+    const fb = document.getElementById("feedback");
+    fb.className = "feedback";
+    const nextBtn = document.getElementById("next-btn");
+    nextBtn.className = "next-btn" + (q.gold ? " gold" : "");
+    nextBtn.textContent = q.next;
+
+    const optWrap = document.getElementById("options");
+    optWrap.innerHTML = "";
+    const letters = ["A", "B", "C"];
+    const order = qOrders[stage];
+
+    order.forEach((origIdx, dispIdx) => {
+      const o = q.options[origIdx];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+      btn.innerHTML = `
+        <span class="opt-badge">${letters[dispIdx]}</span>
+        <span class="opt-body">
+          <span class="opt-label">${o.label}</span>
+          <span class="opt-hint">${o.hint}</span>
+        </span>
+      `;
+      btn.addEventListener("click", () => handlePick(btn, o));
+      optWrap.appendChild(btn);
+    });
+
+    if(solvedMask[stage]){
+      const buttons = optWrap.querySelectorAll(".opt");
+      order.forEach((origIdx, dispIdx) => {
+        const o = q.options[origIdx];
+        buttons[dispIdx].disabled = true;
+        if(o.kind === "correct"){
+          buttons[dispIdx].classList.add("correct");
+          showFeedback("correct", o.head, o.explain);
+        }
+      });
+      nextBtn.classList.add("show");
+    }
+  }
+
+  function handlePick(btn, opt){
+    if(opt.kind === "correct"){
+      btn.classList.add("correct");
+      document.querySelectorAll("#options .opt").forEach(b => b.disabled = true);
+      solvedMask[stage] = true;
+      pulseBoost = 1.05;
+      shockwave = 1.0;
+      if(stage === 2){ ratchetTurns = Math.max(1, ratchetTurns); playTone("lock1"); }
+      else if(stage === 6){ ratchetTurns = Math.max(2, ratchetTurns); playTone("climax"); }
+      else { playTone("correct"); }
+      showFeedback("correct", opt.head, opt.explain);
+      document.getElementById("next-btn").classList.add("show");
+      updateChrome();
+    } else if(opt.kind === "absurd"){
+      btn.classList.remove("absurd"); void btn.offsetWidth; btn.classList.add("absurd");
+      playTone("absurd");
+      showFeedback("absurd", opt.head, opt.explain);
+    } else {
+      btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+      playTone("wrong");
+      showFeedback("wrong", opt.head, opt.explain);
+    }
+  }
+
+  document.getElementById("next-btn").addEventListener("click", () => {
+    stage = Math.min(7, stage + 1);
+    pulseBoost = 1.1; shockwave = 0.95;
+    if(stage === 3 || stage === 7) window.scrollTo({top: 0, behavior: "smooth"});
+    renderStage();
+  });
+
+  document.getElementById("btn-to-e2").addEventListener("click", () => {
+    stage = 4;
+    pulseBoost = 1.0; shockwave = 0.9;
+    playTone("ratchet");
+    window.scrollTo({top: 0, behavior: "smooth"});
+    renderStage();
+  });
+
+  document.getElementById("btn-turn").addEventListener("click", () => {
+    ratchetTurns++;
+    pulseBoost = 1.2; shockwave = 0.95;
+    playTone("ratchet");
+    updateLiveMetrics();
+  });
+
+  document.getElementById("era-tabs").addEventListener("click", (e) => {
+    const b = e.target.closest(".era-btn");
+    if(!b) return;
+    activeEra = Number(b.dataset.era);
+    pulseBoost = 0.7;
+    playTone("ratchet");
+    renderStage();
+  });
+
+  document.getElementById("btn-lang").addEventListener("click", () => {
+    lang = (lang === "en") ? "zh" : "en";
+    document.documentElement.lang = (lang === "zh") ? "zh-CN" : "en";
+    renderStage();
+  });
+
+  document.getElementById("btn-sound").addEventListener("click", () => {
+    soundOn = !soundOn;
+    updateChrome();
+    if(soundOn) playTone("ratchet");
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    stage = 0; solvedMask = {}; ratchetTurns = 0; autoTurnAccum = 0; activeEra = 2;
+    shuffleAll();
+    window.scrollTo({top: 0, behavior: "smooth"});
+    renderStage();
+  });
+
+  // Preview query hook for visual QA
+  const prev = new URLSearchParams(location.search).get("preview");
+  if(prev === "interlude"){ solvedMask = {0:true,1:true,2:true}; stage = 3; ratchetTurns = 2; }
+  else if(prev === "e2"){ solvedMask = {0:true,1:true,2:true,4:true}; stage = 5; ratchetTurns = 2; }
+  else if(prev === "biggest"){ solvedMask = {0:true,1:true,2:true,4:true,5:true,6:true}; stage = 7; ratchetTurns = 4; }
+
+  document.documentElement.lang = (lang === "zh") ? "zh-CN" : "en";
+  renderStage();
+})();
+</script>
+</body>
+</html>
