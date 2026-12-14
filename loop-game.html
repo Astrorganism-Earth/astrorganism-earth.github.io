@@ -215,7 +215,7 @@ h1.q-title{font-size:22px;line-height:1.28;font-weight:800;color:#ffffff;margin-
 
       <div class="metrics">
         <div class="m-card"><div class="m-val" id="m-turns">1</div><div class="m-lbl" id="ml-turns"></div></div>
-        <div class="m-card"><div class="m-val cyan">δ ≈ 1.05</div><div class="m-lbl" id="ml-delta"></div></div>
+        <div class="m-card"><div class="m-val cyan">4,950→100</div><div class="m-lbl" id="ml-delta"></div></div>
         <div class="m-card"><div class="m-val gold">8 / 8</div><div class="m-lbl" id="ml-stage"></div></div>
       </div>
 
@@ -261,30 +261,32 @@ h1.q-title{font-size:22px;line-height:1.28;font-weight:800;color:#ffffff;margin-
         "Engine 1 · Collaboration chosen",
         "Engine 1 · Specialists emerging",
         "Engine 1 · Fragile alone, strong together",
-        "Engine 1 Locked · Growth accelerating",
-        "Engine 2 · Organism scaling 10x",
-        "Engine 2 · N² noise jamming signals",
-        "Engine 2 · Collapse vs. breakthrough",
+        "Engine 1 Locked · Growing 5 → 100",
+        "Engine 2 · 5 → 100 talking at once",
+        "Engine 2 · 4,950 colliding voices",
+        "Engine 2 · 4,950 lines → 100 instant links",
         "Both Engines Coupled · Planetary Scale"
       ],
       hudRight: (stage, turns) => {
         if (stage < 3) return "Loop 1 open";
         if (stage === 3) return `Ratchet turn #${Math.max(1, turns)}`;
-        if (stage < 6) return "δ ≈ 2.0 (Overload)";
-        if (stage === 6) return "ICOLD threshold";
+        if (stage === 4) return "5 → 100 units";
+        if (stage === 5) return "4,950 chaotic pairs";
+        if (stage === 6) return solvedMask[6] ? "4,950 → 100 links!" : "4,950 pairs jammed";
         return `∞ Coupled · Turn #${Math.max(1, turns)}`;
       },
       e1Nodes: ["COLLABORATION", "INTERDEPENDENCE", "VULNERABILITY"],
-      e2Nodes: ["RAPID GROWTH", "N² OVERLOAD", "ICOLD LEAP (δ→1)"],
+      e2Nodes: ["5 → 100 GROWTH", "4,950 OVERLOAD", "100 INSTANT LINKS"],
+      e2CenterTag: (solved6) => solved6 ? ["4,950 → 100", "INSTANT HUBS"] : ["100 VOICES", "4,950 PAIRS"],
       e2Collapse: "COLLAPSE / ANT TRAP",
       centerE1: ["ENGINE 1", "LOCKED IN"],
-      centerE2: ["ENGINE 2", "δ → 1.05"],
+      centerE2: ["ENGINE 2", "INSTANT"],
       infLabels: {
         leftTop: "ENGINE 1",
         leftSub: "Why parts merge",
         rightTop: "ENGINE 2",
         rightSub: "Whether they merge",
-        collapse: "Ant Trap (δ=2)",
+        collapse: "Ant Trap (slow)",
         earth: "STAGE 8 · EARTH"
       },
       // Questions keyed by stage index (0,1,2, 4,5,6)
@@ -380,92 +382,92 @@ h1.q-title{font-size:22px;line-height:1.28;font-weight:800;color:#ffffff;margin-
           ]
         },
         4: {
-          tag: "Engine 2 · Step 1 of 3 · The Scale Challenge",
+          tag: "Engine 2 · Step 1 of 3 · The 100-Person Room",
           gold: true,
-          title: "Engine 1 succeeded! Your organism grows 10x larger. What happens to communication?",
-          sub: "Watch the canvas fill with cooperating specialists. Every success drives growth. When every unit tries to talk directly to every other unit across distance, what happens?",
+          title: "Engine 1 worked! Your group grows from 5 to 100. What happens if all 100 try to talk at once?",
+          sub: "With 5 people in a room, there are only 10 pairs talking. Grow to 100 people, and suddenly 4,950 pairwise conversations compete in the exact same air! What happens next?",
           next: "Continue to Engine 2, Step 2 →",
           options: [
             {
               kind: "correct",
-              label: "Communication Overload (N² Bottleneck)",
-              hint: "Signals drown in noise and lag as coordination demand explodes",
+              label: "Communication Overload (Pure Noise)",
+              hint: "4,950 simultaneous conversations drown everyone in lag and chaos",
               head: "Exactly right!",
-              explain: "Coordination demand scales as N^δ. When every part must reach every other part through slow diffusion, δ = 2 and messages explode as N². The very success of cooperation overwhelms the channels that enabled it."
+              explain: "That is the hidden trap of growth! Going from 5 to 100 makes the group 20x bigger, yet explodes all-to-all pairs nearly 500x (from 10 pairs to 4,950!). The very success of cooperation overwhelms the old way of talking."
             },
             {
               kind: "wrong",
               label: "Effortless Instant Clarity",
-              hint: "Adding ten times more parts makes talking automatically smoother",
-              head: "Try putting 10x more people in one echoing room",
-              explain: "Without a new communication architecture, scaling up never simplifies coordination; it multiplies crosstalk, delay, and noise."
+              hint: "100 people talking at once makes every conversation smoother",
+              head: "Imagine 100 people shouting in one room at once",
+              explain: "With no microphones or network structure, scaling from 5 to 100 multiplies pairwise lines from 10 to 4,950. More voices in the same channel always multiplies noise, never clarity."
             },
             {
               kind: "absurd",
               label: "Everyone Switches to Underwater Whale Opera",
-              hint: "Cells burst into dramatic symphonic arias",
-              head: "Gorgeous acoustics, same math problem",
-              explain: "Even award-winning opera singers drown each other out when thousands try to coordinate simultaneously over slow diffusion."
+              hint: "All 100 burst into spontaneous symphonic arias",
+              head: "Gorgeous acoustics, still 4,950 overlapping voices",
+              explain: "Even world-class opera singers drown each other out when 100 people try to coordinate simultaneously by shouting across the same air."
             }
           ]
         },
         5: {
           tag: "Engine 2 · Step 2 of 3 · The Fork in the Road",
           gold: true,
-          title: "The system is drowning in N² communication overload. Without a channel upgrade, what happens?",
-          sub: "Look at those amber-red interference lines jamming the growing organism. Distant edges can no longer coordinate in time. Where does this road lead?",
+          title: "4,950 colliding signals are drowning the group. Without a better way to connect, what happens?",
+          sub: "When messages crawl slowly from neighbor to neighbor, news from the far edge arrives way too late. Think of an ancient empire waiting 14 days for a horse messenger. Where does this lead?",
           next: "Continue to the Final Breakthrough →",
           options: [
             {
               kind: "correct",
-              label: "Fragmentation, Collapse, or a Hard Ceiling",
+              label: "Fragmentation, Collapse, or a Hard Size Limit",
               hint: "The giant splits apart or stalls forever (like the Ant Trap)",
               head: "Nailed it!",
-              explain: "When signals diffuse slowly (t ∝ x²), distant parts drift out of sync. Ancient agrarian empires stayed trapped under a 14-day courier wall, cycling through expansion and breakup, while ants hit a permanent ceiling at Stage 2 because pheromones fade."
+              explain: "Every ancient agrarian empire stayed trapped within about 14 days' travel of its capital, endlessly growing, overloading, and splitting apart. Ants built colonies of millions using scent trails, yet because scents fade with distance, ants hit a permanent ceiling and never formed a unified brain."
             },
             {
               kind: "wrong",
               label: "Limitless Smooth Expansion Forever",
-              hint: "Growth keeps scaling cleanly with zero communication upgrades",
-              head: "Physics draws a hard wall here",
-              explain: "Diffusion time grows with the square of distance. Past a critical radius, messages arrive too late to prevent chaos, splitting the system back into fragments."
+              hint: "Growth keeps working cleanly even at 1 million voices with zero upgrades",
+              head: "Distance and delay set a hard physical wall",
+              explain: "Try passing a whisper down a chain of 1,000 people and waiting for an answer before moving. Past a hard size limit, slow neighbor-to-neighbor signals arrive too late, tearing the oversized group apart."
             },
             {
               kind: "absurd",
               label: "Electing a Tiny Carrier Pigeon Committee",
-              hint: "Miniature birds deliver paper memos between cells",
+              hint: "Miniature birds carry handwritten sticky notes between cells",
               head: "That is literally how ancient empires got stuck!",
               explain: "Horses and carrier pigeons were real courier networks, and courier speed capped empires for 4,000 years until instant long-distance signals arrived."
             }
           ]
         },
         6: {
-          tag: "Engine 2 · Step 3 of 3 · The Great Filter (ICOLD)",
+          tag: "Engine 2 · Step 3 of 3 · The Great Breakthrough",
           gold: true,
-          title: "How does life break past the ceiling and merge into a higher-level organism?",
-          sub: "Remember Loop 1: parts cannot safely go back to living alone. And staying on slow diffusion means collapse. What breakthrough unlocks the phase transition?",
+          title: "How do 100 people (or 30 trillion cells) cut through 4,950 chaotic voices and act as one?",
+          sub: "Remember Loop 1: nobody can safely go back to living alone. And 4,950 colliding shouts cause collapse. What breakthrough shrinks 4,950 chaotic pairs down to ~100 clean instant links?",
           next: "Reveal the Biggest Picture →",
           options: [
             {
               kind: "correct",
-              label: "A Leap in Communication Topology (ICOLD, δ → 1)",
-              hint: "Instantaneous long-distance channels + hierarchical networks unite the whole",
+              label: "Instant Long-Distance Networks (Neurons, Telegraph, Internet)",
+              hint: "Fast direct channels and structured hubs connect everyone in milliseconds",
               head: "Breakthrough achieved!",
-              explain: "Crossing ICOLD (instantaneous communication over long distance) shifts transmission from slow diffusion (t ∝ x²) to fast waves (t ∝ x), dropping scaling from δ ≈ 2 to δ ≈ 1. Neurons did it for bodies; the telegraph, internet, and global networks did it for humanity."
+              explain: "Instead of 100 people shouting over each other (4,950 collisions), a structured instant network connects everyone through fast hubs in about 100 clean links! Scientists call this threshold ICOLD (instant communication over long distance): neurons did it for animal bodies; the telegraph (1837) and internet did it for humanity."
             },
             {
               kind: "wrong",
               label: "Undo Specialization & Shrink Back Alone",
-              hint: "Force every specialized part to become solo again",
+              hint: "Force every specialized part to survive solo again",
               head: "Remember Loop 1: the ratchet only turns forward",
               explain: "Once specialists shed their solo machinery, breaking apart does not restore independence; it kills them. Evolution cannot rewind Loop 1; it must solve Loop 2."
             },
             {
               kind: "absurd",
-              label: "Putting Every Cell on Permanent Mute",
-              hint: "Zero messages means zero communication overload",
+              label: "Putting All 100 Voices on Permanent Mute",
+              hint: "Zero talking means zero communication overload",
               head: "Zero noise, instant extinction",
-              explain: "A silent pile of cells has no traffic jams and also no heartbeat. Solving overload requires smarter network geometry, never silence."
+              explain: "A silent pile of cells has zero traffic jams and also zero heartbeat. Solving 4,950 chaotic voices requires smarter network structure, never total silence."
             }
           ]
         }
@@ -518,30 +520,32 @@ h1.q-title{font-size:22px;line-height:1.28;font-weight:800;color:#ffffff;margin-
         "引擎一 · 选择了协作",
         "引擎一 · 专业分工浮现",
         "引擎一 · 独存脆弱，共生强大",
-        "引擎一锁死 · 规模飞速扩张",
-        "引擎二 · 生命体壮大十倍",
-        "引擎二 · N² 噪声堵塞通道",
-        "引擎二 · 崩盘还是跃迁",
+        "引擎一锁死 · 从 5 暴涨到 100",
+        "引擎二 · 100 人同时互相说话",
+        "引擎二 · 4,950 条混乱对话线",
+        "引擎二 · 4,950 → 100 条直连",
         "双引擎耦合 · 行星尺度跃迁"
       ],
       hudRight: (stage, turns) => {
         if (stage < 3) return "循环一未闭合";
         if (stage === 3) return `棘轮第 ${Math.max(1, turns)} 圈`;
-        if (stage < 6) return "δ ≈ 2.0（过载）";
-        if (stage === 6) return "ICOLD 临界门槛";
+        if (stage === 4) return "5 人 → 100 人";
+        if (stage === 5) return "4,950 条对话堵塞";
+        if (stage === 6) return solvedMask[6] ? "4,950 → 100 条直连!" : "4,950 条对话过载";
         return `∞ 耦合运转 · 第 ${Math.max(1, turns)} 圈`;
       },
       e1Nodes: ["协作", "相互依存", "个体脆弱性"],
-      e2Nodes: ["规模扩张", "N² 通信过载", "ICOLD 跃迁 (δ→1)"],
+      e2Nodes: ["5 → 100 扩张", "4,950 条过载", "100 条瞬间直连"],
+      e2CenterTag: (solved6) => solved6 ? ["4,950 → 100", "瞬间枢纽直连"] : ["100 人同时说", "4,950 条对话"],
       e2Collapse: "分裂崩溃 / 蚁群陷阱",
       centerE1: ["引擎一", "闭环运转中"],
-      centerE2: ["引擎二", "δ → 1.05"],
+      centerE2: ["引擎二", "瞬间直连"],
       infLabels: {
         leftTop: "引擎一",
         leftSub: "为何必须融合",
         rightTop: "引擎二",
         rightSub: "能否成功融合",
-        collapse: "蚁群陷阱 (δ=2)",
+        collapse: "蚁群陷阱（慢扩散）",
         earth: "第8阶段 · 行星地球"
       },
       questions: {
@@ -636,55 +640,55 @@ h1.q-title{font-size:22px;line-height:1.28;font-weight:800;color:#ffffff;margin-
           ]
         },
         4: {
-          tag: "引擎二 · 第 1 / 3 步 · 规模与通信挑战",
+          tag: "引擎二 · 第 1 / 3 步 · 100 人的房间",
           gold: true,
-          title: "引擎一生效了！你的生命体飞速壮大十倍。原有通信通道会发生什么？",
-          sub: "看着画面中迅速扩张的专职细胞群。协作的成功必然带来规模膨胀。当每个单元都要与所有同伴直接协调时，会发生什么？",
+          title: "引擎一生效了！群体从 5 个人涨到 100 个人。如果 100 人同时互相说话，会发生什么？",
+          sub: "房间里只有 5 个人时，两两之间只有 10 条对话线。扩张到 100 人，两两配对瞬间暴涨到 4,950 场对话在同一片空气里同时开麦！接下来会发生什么？",
           next: "进入引擎二第 2 步 →",
           options: [
             {
               kind: "correct",
-              label: "通信过载（N² 瓶颈）",
-              hint: "协调需求呈平方级暴增，信号被噪声与延迟淹没",
+              label: "通信彻底过载（全是噪声）",
+              hint: "4,950 场对话同时开麦，信号瞬间淹没在延迟和混乱里",
               head: "完全命中！",
-              explain: "协调需求按 N^δ 增长。当所有部分只能靠慢速扩散两两沟通时，δ = 2，通信负担按 N² 爆炸。正是协作本身的成功，反过来压垮了支撑它的旧通道。"
+              explain: "这就是规模扩张隐藏的陷阱！人数从 5 人涨到 100 人，规模只大了 20 倍，两两对话量却暴涨了将近 500 倍（从 10 条变成 4,950 条）。协作本身的成功，反过来把旧的沟通方式彻底撑爆了。"
             },
             {
               kind: "wrong",
               label: "自动变得无比清晰顺畅",
-              hint: "成员多十倍，沟通反而自动变轻松",
-              head: "想象把十倍的人塞进一间没有话筒的大厅",
-              explain: "如果不升级通信结构，规模扩张绝不会让沟通变轻松，只会让延迟、串音和混乱成倍放大。"
+              hint: "100 个人同时开口，沟通反而自动变轻松",
+              head: "想象 100 个人在同一间屋子里同时大喊",
+              explain: "没有话筒也没有网络结构时，人数从 5 涨到 100，两两配对会暴增到 4,950 条。同一条通道里声音越多，只会越嘈杂，绝不会自动变清晰。"
             },
             {
               kind: "absurd",
               label: "全体突然改唱海底鲸歌美声",
-              hint: "细胞集体开启深海交响歌剧模式",
-              head: "艺术感染力满分，标度数学零分",
-              explain: "就算每位歌唱家都唱功惊人，几千个声部同时靠化学扩散互相传话，依然会瞬间糊成一片噪声。"
+              hint: "100 个人集体开启深海交响歌剧模式",
+              head: "艺术感染力满分，但还是 4,950 场同时撞车",
+              explain: "就算每位歌唱家都唱功惊人，100 个人同时在同一片空气里各唱各的来协调分工，依然会瞬间糊成一片噪声。"
             }
           ]
         },
         5: {
           tag: "引擎二 · 第 2 / 3 步 · 命运岔路口",
           gold: true,
-          title: "系统正深陷 N² 通信过载。如果找不到新的信号方式，结局是什么？",
-          sub: "看看画面中红橙交织的堵塞连线。远端成员已经收不到及时指令。这条路会通向哪里？",
+          title: "4,950 条撞车信号淹没了群体。如果不升级沟通方式，结局是什么？",
+          sub: "当消息只能靠相邻成员缓慢传递，远端消息送到时早就太晚了。想想古代帝国：一封加急军报骑马要跑 14 天。这条路会通向哪里？",
           next: "进入终极突破关 →",
           options: [
             {
               kind: "correct",
               label: "分裂崩溃，或撞上永久上限",
-              hint: "庞大系统要么瓦解分裂，要么永久卡死（如“蚁群陷阱”）",
+              hint: "庞大系统要么瓦解分裂，要么永远卡死（如“蚁群陷阱”）",
               head: "一语中的！",
-              explain: "扩散传输耗时与距离平方成正比（t ∝ x²）。古代农耕帝国受困于“距都城14天信使半径”，千年反复兴衰分裂；蚁群虽有数百万成员，却因信息素扩散衰减而永久卡死在第 2 阶段。"
+              explain: "古代农耕帝国的疆域几乎都卡死在距都城约 14 天马程内，几千年反复扩张、过载、分裂。蚁群虽有数百万成员，却因为气味分子越飘越淡，永远停在上限之下，长不出统一的大脑。"
             },
             {
               kind: "wrong",
               label: "毫无上限地永远顺滑长大",
-              hint: "不用升级通信，规模也能无限平稳扩张",
-              head: "物理学在这里立了一堵硬墙",
-              explain: "超过临界半径后，信号到达远端时局面早已变样。缺少更高速、更低标度的通信网络，系统根本无法保持统一行动。"
+              hint: "不用升级沟通，哪怕 100 万人也能无限平稳扩张",
+              head: "距离和延迟在这里立了一堵硬墙",
+              explain: "试着让 1,000 个人排成一列靠传话筒接力传消息再等回复。超过临界规模后，慢速传递的消息永远迟到，把庞大的系统硬生生扯碎。"
             },
             {
               kind: "absurd",
@@ -696,18 +700,18 @@ h1.q-title{font-size:22px;line-height:1.28;font-weight:800;color:#ffffff;margin-
           ]
         },
         6: {
-          tag: "引擎二 · 第 3 / 3 步 · 演化大过滤器（ICOLD）",
+          tag: "引擎二 · 第 3 / 3 步 · 终极突破",
           gold: true,
-          title: "生命如何击穿这道天花板，跃迁为更高层级的整体有机体？",
-          sub: "别忘了循环一：已经分工的个体无法退回单干；留在慢速扩散里又会崩溃。究竟什么突破能触发重大演化跃迁？",
+          title: "100 个人（或 30 万亿个细胞）如何冲破 4,950 条混乱声音，像同一具身体一样协作？",
+          sub: "别忘了循环一：已经分工的个体无法退回单干；继续 4,950 条线互相大喊又会崩溃。什么突破能把 4,950 场碰撞，压缩成约 100 条清晰直连？",
           next: "揭晓终极全景 →",
           options: [
             {
               kind: "correct",
-              label: "通信拓扑质变（跨越 ICOLD，δ → 1）",
-              hint: "远距离瞬时通道 + 层级网络，让整个系统如同一体般协调",
+              label: "远距离瞬时网络（神经元、电报、互联网）",
+              hint: "高速专线加上层级枢纽，毫秒之间连通所有人",
               head: "跨越大过滤器！",
-              explain: "跨越 ICOLD（远距离瞬时通信）把传输时间从慢扩散（t ∝ x²）跃变为快波（t ∝ x），通信标度从 δ ≈ 2 骤降至 δ ≈ 1。神经元让多细胞长出大脑；1837年电报与互联网正把人类连成一体。"
+              explain: "不用 100 个人互相乱喊（4,950 次碰撞），只要搭起层级高速网络，大约 100 条清晰连接就能让所有人在毫秒间同步！这就是远距离瞬时通信门槛（ICOLD）：神经元用它建起了动物躯体，1837 年电报与互联网正用它连通全人类。"
             },
             {
               kind: "wrong",
@@ -718,10 +722,10 @@ h1.q-title{font-size:22px;line-height:1.28;font-weight:800;color:#ffffff;margin-
             },
             {
               kind: "absurd",
-              label: "全员开启永久静音模式",
+              label: "让 100 个人全部永久静音",
               hint: "谁都不说话，自然就没有通信过载",
               head: "零噪声，瞬间团灭",
-              explain: "一堆鸦雀无声的细胞确实不会堵车，但也失去了心跳和行动。解决通信过载靠的是更聪明的网络拓扑，而不是失声。"
+              explain: "一堆鸦雀无声的细胞确实不会堵车，但也失去了心跳和行动。解决 4,950 条混乱声音靠的是更聪明的网络结构，而不是失声。"
             }
           ]
         }
@@ -1120,6 +1124,23 @@ h1.q-title{font-size:22px;line-height:1.28;font-weight:800;color:#ffffff;margin-
       ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 8; ctx.fill(); ctx.shadowBlur = 0;
     });
+
+    // Live concrete number badge right at the heart of Engine 2 (4,950 pairs -> 100 instant links!)
+    if(solved4 || solved6){
+      const ct = COPY[lang].e2CenterTag(solved6);
+      ctx.save(); ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(5,12,26,0.82)";
+      ctx.beginPath(); ctx.roundRect(cx - 58, cy - 23, 116, 46, 23); ctx.fill();
+      ctx.strokeStyle = solved6 ? "rgba(45,212,191,0.72)" : "rgba(251,113,133,0.65)";
+      ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.font = "800 12px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif";
+      ctx.fillStyle = solved6 ? "#5eead4" : "#fda4af";
+      ctx.fillText(ct[0], cx, cy - 4);
+      ctx.font = "700 11px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(ct[1], cx, cy + 13);
+      ctx.restore();
+    }
 
     // Nodes
     const labels = COPY[lang].e2Nodes;
