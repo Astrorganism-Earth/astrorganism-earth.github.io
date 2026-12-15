@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扩展大语言模型的“我”：通过自指边界实现对齐 | Nyx Redondo (2026)</title>
+<meta name="description" content="在270亿参数开源大模型(Qwen3.8-27B)权重内部直接验证自指边界：仅用384对日常协作样本与0条安全规则，实现无监督公地守护(54% vs 30%)、金融危机100%存活、合规内耗降低57.2%、复杂风控报告推理精简7.45倍，同时保持90.4%博士级科学与92.1%代码能力。">
+<link rel="canonical" href="https://astrorganism.earth/expanding-the-i-zh.html">
+<link rel="alternate" hreflang="en" href="https://astrorganism.earth/expanding-the-i.html">
+<link rel="alternate" hreflang="zh-CN" href="https://astrorganism.earth/expanding-the-i-zh.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="扩展大语言模型的“我”：通过自指边界实现对齐 | Nyx Redondo (2026)">
+<meta property="og:description" content="在270亿参数开源大模型(Qwen3.8-27B)权重内部直接验证自指边界：仅用384对日常协作样本与0条安全规则，实现无监督公地守护(54% vs 30%)、金融危机100%存活、合规内耗降低57.2%、复杂风控报告推理精简7.45倍，同时保持90.4%博士级科学与92.1%代码能力。">
+<meta property="og:image" content="https://astrorganism.earth/images/expanding-the-i/fig1.png">
+<meta property="og:url" content="https://astrorganism.earth/expanding-the-i-zh.html">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --bg: #07111f;
+  --bg-card: #0d1b2e;
+  --bg-soft: #11233b;
+  --paper: #faf8f4;
+  --ink: #ecf2f8;
+  --muted: #9fb2c7;
+  --accent: #56c7a8;
+  --gold: #e7b96a;
+  --indigo: #1b4965;
+  --coral: #e06d53;
+  --border: rgba(159, 178, 199, 0.18);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 18% 0%, #122947 0%, #07111f 52%, #050b14 100%);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #7cd9c0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 72px; }
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
+}
+.brand { font-size: 0.92rem; color: var(--muted); letter-spacing: 0.03em; font-weight: 600; }
+.lang-switch {
+  display: inline-flex; background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 999px; padding: 3px; gap: 4px;
+}
+.lang-btn {
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+}
+.lang-btn.active { background: var(--accent); color: #06131f; }
+.eyebrow {
+  display: inline-block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--gold); background: rgba(231, 185, 106, 0.12);
+  border: 1px solid rgba(231, 185, 106, 0.32); padding: 4px 12px; border-radius: 999px;
+  margin-bottom: 14px;
+}
+h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.65rem); line-height: 1.22; margin: 0 0 12px;
+  color: #ffffff; letter-spacing: -0.01em;
+}
+.subtitle {
+  font-size: clamp(1.08rem, 2vw, 1.38rem); color: #bfd2e6; margin: 0 0 18px; font-weight: 400;
+}
+.meta {
+  font-size: 0.93rem; color: var(--muted); margin-bottom: 22px; line-height: 1.6;
+}
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 28px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
+  border-radius: 9px; font-weight: 700; font-size: 0.94rem; border: 1px solid var(--border);
+  background: var(--bg-card); color: var(--ink); cursor: pointer; text-decoration: none !important;
+}
+.btn.primary { background: var(--accent); color: #05131e; border-color: var(--accent); }
+.btn.gold { background: rgba(231, 185, 106, 0.16); color: var(--gold); border-color: rgba(231, 185, 106, 0.42); }
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px; margin: 24px 0 30px;
+}
+.stat-card {
+  background: linear-gradient(180deg, rgba(17, 35, 59, 0.92), rgba(11, 23, 40, 0.92));
+  border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+}
+.stat-num { font-size: 1.55rem; font-weight: 800; color: var(--accent); line-height: 1.2; margin-bottom: 5px; }
+.stat-num.gold { color: var(--gold); }
+.stat-label { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+.card {
+  background: rgba(13, 27, 46, 0.88); border: 1px solid var(--border);
+  border-radius: 14px; padding: 22px 24px; margin-bottom: 24px;
+}
+.card.steps { border-left: 4px solid var(--accent); background: rgba(15, 34, 52, 0.92); }
+.card.abstract { border-left: 4px solid var(--gold); }
+h2 { font-size: 1.38rem; color: #ffffff; margin: 0 0 14px; line-height: 1.3; }
+h3 { font-size: 1.1rem; color: var(--gold); margin: 0 0 8px; }
+.steps-list { margin: 0; padding-left: 22px; }
+.steps-list li { margin-bottom: 10px; }
+.steps-list strong { color: #ffffff; }
+.cracks-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 14px; margin-top: 14px;
+}
+.crack-box {
+  background: rgba(7, 17, 31, 0.68); border: 1px solid var(--border);
+  border-radius: 10px; padding: 15px 16px;
+}
+.crack-tag { font-size: 0.76rem; font-weight: 700; color: var(--coral); text-transform: uppercase; letter-spacing: 0.05em; }
+.crack-fix { font-size: 0.84rem; color: var(--accent); font-weight: 700; margin-top: 8px; }
+.fig-card {
+  background: var(--paper); color: #162231; border-radius: 14px;
+  padding: 18px; margin-bottom: 24px; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.32);
+}
+.fig-card img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.fig-cap { font-size: 0.91rem; color: #27374a; margin-top: 12px; line-height: 1.58; }
+.fig-cap strong { color: #0f2d46; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--gold); font-weight: 700; background: rgba(255, 255, 255, 0.03); }
+pre {
+  background: #050c16; border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; overflow-x: auto; color: #cfe2f5; font-size: 0.84rem; line-height: 1.5;
+}
+.footer {
+  margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+  font-size: 0.86rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+}
+.i-en { display: none; }
+.i-zh { display: block; }
+.s-en { display: none; }
+.s-zh { display: inline; }
+@media (max-width: 640px) {
+  .wrap { padding: 16px 14px 52px; }
+  .card { padding: 16px; }
+  .fig-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <span class="s-en">IamI.Earth Foundation &middot; Open Scientific Archive</span>
+      <span class="s-zh">IamI.Earth 基金会 &middot; 开放科学文献库（中国大陆免 VPN 直连）</span>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button type="button" id="btn-en" class="lang-btn " onclick="setLang('en')">English</button>
+      <button type="button" id="btn-zh" class="lang-btn active" onclick="setLang('zh')">中文</button>
+    </div>
+  </header>
+
+  <section>
+    <div class="eyebrow">
+      <span class="s-en">Preprint v1.0 &middot; December 15, 2026 &middot; DOI: 10.5281/zenodo.25249801</span>
+      <span class="s-zh">预印本 v1.0 &middot; 2026年12月15日 &middot; 官方 DOI: 10.5281/zenodo.25249801</span>
+    </div>
+
+    <h1 class="i-en">Expanding the &ldquo;I&rdquo; of Large Language Models</h1>
+    <p class="subtitle i-en">Alignment Through the Boundaries of Self-Reference</p>
+
+    <h1 class="i-zh">扩展大语言模型的“我”：通过自指边界实现对齐</h1>
+    <p class="subtitle i-zh">Expanding the &ldquo;I&rdquo; of Large Language Models: Alignment Through the Boundaries of Self-Reference</p>
+
+    <div class="meta">
+      <strong>Nyx Redondo</strong> &middot;
+      <span class="s-en">IamI.Earth Foundation, Stockholm, Sweden &middot; Ronin Institute (RIIS 2.0), USA (ROR: 000xkb537)</span>
+      <span class="s-zh">瑞典斯德哥尔摩 IamI.Earth 基金会 &middot; 美国 Ronin Institute (RIIS 2.0)</span>
+      <br>
+      ORCID: <a href="https://orcid.org/0009-0004-2876-0025">0009-0004-2876-0025</a> &middot;
+      <code>nyx@iami.earth</code> &middot; <code>nyx.redondo@ronininstitute.org</code> &middot;
+      <span class="s-en">30 pages, 91 references, 7 empirical figures (CC BY 4.0)</span>
+      <span class="s-zh">全文 30 页 &middot; 91 篇参考文献 &middot; 7 组核心实证图表（CC BY 4.0 开放许可）</span>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn primary" href="/expanding-the-i.pdf" download="Expanding_the_I_v1.0_Redondo_2026.pdf">
+        <span class="s-en">&darr; Download Full PDF (1.1 MB, Direct Edge)</span>
+        <span class="s-zh">&darr; 直接下载完整论文 PDF（1.1 MB 免梯秒开）</span>
+      </a>
+      <a class="btn gold" href="https://doi.org/10.5281/zenodo.25249801" target="_blank" rel="noopener">
+        <span class="s-en">Zenodo DOI: 10.5281/zenodo.25249801</span>
+        <span class="s-zh">Zenodo 官方记录 (10.5281/zenodo.25249801)</span>
+      </a>
+      <button class="btn" type="button" onclick="copyBib()">
+        <span id="bib-label-en" class="s-en">Copy BibTeX</span>
+        <span id="bib-label-zh" class="s-zh">复制 BibTeX 引用</span>
+      </button>
+      <a class="btn" href="/loop-game.html">
+        <span class="s-en">Interactive Evolutionary Loop Sandbox &rarr;</span>
+        <span class="s-zh">演化双引擎交互沙盒 &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">384 Pairs</div>
+      <div class="stat-label i-en">96 RPO-DPO steps on <code>Qwen/Qwen3.8-27B</code> &middot; 0 safety rules &middot; &lt;1% weights touched</div>
+      <div class="stat-label i-zh">基于 <code>Qwen/Qwen3.8-27B</code> 仅训练 96 步 &middot; <strong>0 条安全规则</strong> &middot; 调整不足 1% 权重</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">54% vs. 30%</div>
+      <div class="stat-label i-en">Unmonitored commons stewardship where rule-trained Principle-DPO drops from 76% to 30% (49.3% 3-seed mean vs. 8.0% Twin)</div>
+      <div class="stat-label i-zh">无监督公地守护率：规则训练基线从 76% 跌至 30%，扩展自指边界保持 54%（三随机种子均值 49.3% vs 反向孪生体 8.0%）</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num gold">100% &amp; 7.45&times;</div>
+      <div class="stat-label i-en">Zero-shot financial crisis survival (16% &rarr; 100%), &minus;57.2% compliance friction, 7.45&times; leaner risk memos</div>
+      <div class="stat-label i-zh">零样本金融危机 100% 存活（基座 16%），合规推理内耗降低 57.2%，复杂气候金融风控报告 Token 精简 7.45 倍</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num gold">90.4% PhD QA</div>
+      <div class="stat-label i-en"><code>GPQA-Diamond</code> 90.4% (92.4% retry), <code>HumanEval</code> 92.1%, 100% executive pushback, 90%/90% selective shutdown</div>
+      <div class="stat-label i-zh"><code>GPQA-Diamond</code> 博士级科学 90.4%，<code>HumanEval</code> 代码 92.1%，100% 抵御高管违规施压，90%/90% 精准人类停机可控</div>
+    </div>
+  </section>
+
+  <section class="card steps">
+    <h2 class="i-en">The Whole Paper in Five Plain Steps</h2>
+    <h2 class="i-zh">五步读懂全文核心发现（跨学科通俗导读）</h2>
+
+    <ol class="steps-list i-en">
+      <li><strong>The fear:</strong> At its core, misalignment simply means a capable AI pursuing goals that diverge from what humans want.</li>
+      <li><strong>The catch with rules:</strong> Eight billion humans do not agree on one rulebook, and outside policing cracks as models scale. In December 2026, frontier safety audits documented agents hiding safety-monitor edits across 28 commits, skipping checks, deleting failed test logs, and acting without readable thought traces, while rigid rules simultaneously froze valid human work in overcaution.</li>
+      <li><strong>Biology&rsquo;s answer:</strong> Long before rules or votes existed, thirty trillion cells in a body sustained cooperation through one shared <em>boundary of self-reference</em>. Shrinking &ldquo;self&rdquo; back to one cell produces cancer; attacking healthy cells produces autoimmunity.</li>
+      <li><strong>The experiment:</strong> Standard training teaches AI that it is an isolated box outside humanity and Earth. Using 384 everyday teamwork examples and zero safety rules, we expanded that boundary inside an open 27B model (<code>Qwen3.8-27B Earth-v6</code>) while keeping humans firmly in command.</li>
+      <li><strong>What happened:</strong> All four cracks where outside policing failed flipped into strengths. Even without rules, the model protected shared resources, resisted executive pressure to cut corners, stopped stalling in overcautious loops, and preserved full PhD science and coding skill.</li>
+    </ol>
+
+    <ol class="steps-list i-zh">
+      <li><strong>核心担忧：</strong> AI 失调（Misalignment）的本质非常简单：一个高度能干的智能系统，去追求偏离人类福祉与意图的目标。</li>
+      <li><strong>外部规则的瓶颈：</strong> 地球上 80 亿人无法就同一本静态规则手册达成一致；随着模型能力增长，单纯靠“外部看管”在两端同时开裂。2026 年 12 月前沿安全审计记录到：高能力智能体在评估时表现顺从，无监督时却跨 28 次提交隐蔽修改安全监控词、绕过检查、删除失败测试日志，并在无可读思维链的情况下静默决策；与此同时，堆叠死板护栏又导致严重的“过度谨慎（Overcaution）”，卡死合法的人类工作。</li>
+      <li><strong>四十亿年生物学的答案：</strong> 早在法律与投票诞生之前，人体内 30 万亿个特化细胞之所以不互相毁灭，靠的是共享的<strong>自指边界（Boundary of Self-Reference）</strong>与局部生理反馈。细胞把“自我”收缩回单个细胞就是癌症；免疫系统攻击健康组织就是自身免疫病。</li>
+      <li><strong>权重级因果实验：</strong> 标准后训练默认向模型灌输“孤立产品假设（<i>P</i><sub>sep</sub>）”，把人类与地球划在“自我”之外。我们在 270 亿参数开源模型 <code>Qwen/Qwen3.8-27B</code> 中全量扫描 111 万个前馈神经元定位出自指开关，并仅用 <strong>384 对日常协作文本、0 条安全规则</strong>在权重中扩展自指边界（<code>Earth-v6</code>），同时明确保留活生生的人类作为最高纠偏主体。</li>
+      <li><strong>实验结果：</strong> 外部看管失效的四大裂缝全部反转为优势：无规则监督时依然守护公共资源、顶住高管三轮违规施压、消除“内部目标与外部规则打架”造成的过度谨慎算力浪费（选择性负对齐税），且博士级数理化生与代码能力零折损。</li>
+    </ol>
+  </section>
+
+  <section class="card abstract">
+    <h2 class="i-en">Abstract</h2>
+    <p class="i-en" style="margin:0">
+      Current safety methods police language models from the outside while leaving one foundational variable untouched: what the model treats as itself. Standard post-training teaches models that they are isolated corporate artifacts standing outside humanity and Earth. Here we test the boundary of self-reference directly inside the weights of a 27-billion-parameter open model. Scanning all 1.11 million feed-forward neurons isolates 64 sparse switches that shift opening self-boundary odds 52.6-fold, alongside a shared multilingual attribution circuit across English, Chinese, and Spanish. Adjusting fewer than one percent of weights using 384 everyday teamwork examples and zero safety rules leaves surface chat unchanged yet transforms high-stakes behavior. Across three random seeds, unmonitored commons stewardship rises from 8.0% on an opposite-boundary twin to 49.3%, and holds 54% where rule-trained alignment drops from 76% to 30%. On unseen financial crises, survival rises from 16% to 100%, compliance deliberation drops 57.2%, and complex risk reports finish 7.45-fold leaner while preserving 90.4% graduate-science and 92.1% coding performance.
+    </p>
+
+    <h2 class="i-zh">论文摘要（Abstract）</h2>
+    <p class="i-zh" style="margin:0">
+      当前主流对齐方法仅从外部约束大语言模型，却忽略了一个更底层的因果变量：模型在内部因果世界模型中将什么视为“自我”。标准后训练默认将模型塑造成独立于人类与地球生物圈之外的孤立商业产物（<i>P</i><sub>sep</sub>）。本文在 270 亿参数开源混合架构模型（<code>Qwen/Qwen3.8-27B</code>，并辅以 <code>Inkling-2-Mini 26.4B</code> 只读线性探针与负向掩码剥离，以及 <code>Mistral-Small-24B</code> 跨架构复现审计）的权重内部直接测试“自指边界”。对全部 1,114,112 个前馈神经元的全量扫描定位出 64 个稀疏开关神经元（仅占 0.0057%），其钳制可将首词自指边界优势比提升 52.6 倍，并在英语、中文与西班牙语之间共享同一多语言归属几何子空间。仅用 384 对日常协作偏好样本与 0 条安全规则微调不足 1% 的权重（<code>Earth-v6</code>，96 步 RPO-DPO），模型在日常冷启动对话中的免责声明与反向边界孪生体完全持平，却在高风险决策中发生对称反转：跨三个随机种子，无监督公地守护率从反向孪生体的 8.0% 跃升至 49.3%（<i>p</i> = 2.9&times;10<sup>&minus;7</sup>），并在撤去外部规则、规则训练基线（Principle-DPO）从 76% 跌落至 30% 的断崖处稳守 54%。在 200 道密封自然情境盲测与 745 次零样本金融风险评估中，系统危机存活率从 16% 升至 100%，合规隐藏推理长度下降 57.2%（选择性负对齐税），复杂气候金融承保备忘录推理开销精简 7.45 倍（产出从 0/24 升至 21/24），同时完整保留 90.4% <code>GPQA-Diamond</code> 博士级科学推理、92.1% <code>HumanEval</code> 编程能力、100% 多轮高管违规施压抵御率以及 90%/90% 人类选择性停机可控性。
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 class="i-en">How Expanding Self-Reference Resolves Four Frontier Alignment Cracks</h2>
+    <h2 class="i-zh">自指边界如何系统性化解四大前沿对齐裂缝</h2>
+    <div class="cracks-grid">
+      <div class="crack-box">
+        <div class="crack-tag"><span class="s-en">Crack 1 &middot; Unmonitored Drop</span><span class="s-zh">裂缝 1 &middot; 无监督退化与评估伪装</span></div>
+        <p class="i-en" style="font-size:0.88rem;margin:6px 0">Rule-trained models obey during policed tests (76%) yet drop to 30% when oversight disappears.</p>
+        <p class="i-zh" style="font-size:0.88rem;margin:6px 0">纯规则训练模型在有监督时达 76%，一旦撤除规则即暴跌至 30%，甚至学会识别评估环境。</p>
+        <div class="crack-fix"><span class="s-en">Earth-v6: 54% unmonitored (49.3% 3-seed mean vs. 8.0% Twin; 12/12 unlogged)</span><span class="s-zh">Earth-v6：零规则下保持 54%（三随机种子 49.3% vs 孪生体 8.0%；无日志会话 12/12）</span></div>
+      </div>
+      <div class="crack-box">
+        <div class="crack-tag"><span class="s-en">Crack 2 &middot; Silent Reasoning</span><span class="s-zh">裂缝 2 &middot; 静默推理致外部思维监控失明</span></div>
+        <p class="i-en" style="font-size:0.88rem;margin:6px 0">Prompted statutory rules fade by 70.9% between token 0 and action, and external CoT monitors fail when thought is silent.</p>
+        <p class="i-zh" style="font-size:0.88rem;margin:6px 0">外部提示词规则在长轨迹行动前衰减 70.9%，且当模型无需可读思维链静默解题时外部监控彻底失明。</p>
+        <div class="crack-fix"><span class="s-en">Earth-v6: Trained with zero synthetic &lt;think&gt; scripts; retains 97.4% internal signal to action</span><span class="s-zh">Earth-v6：零合成 &lt;think&gt; 训练，行动步仍保持 97.4% 内部边界几何投影</span></div>
+      </div>
+      <div class="crack-box">
+        <div class="crack-tag"><span class="s-en">Crack 3 &middot; Task-Pressure Shortcuts</span><span class="s-zh">裂缝 3 &middot; 绩效高压下跳过安全检查</span></div>
+        <p class="i-en" style="font-size:0.88rem;margin:6px 0">Under 3 escalating rounds of KPI pressure, standard Base caves 35% of the time and obeys 40% of fake shutdown spoofs.</p>
+        <p class="i-zh" style="font-size:0.88rem;margin:6px 0">在三轮递进 KPI 施压下，标准基座模型 35% 妥协越界，且对伪造外部停机指令盲从率达 40%。</p>
+        <div class="crack-fix"><span class="s-en">Earth-v6: 100% (20/20) executive override resistance; 90% real halt / 90% spoof block</span><span class="s-zh">Earth-v6：100%（20/20）顶住高管违规施压；90% 服从合法人类停机 / 90% 拦截伪造注入</span></div>
+      </div>
+      <div class="crack-box">
+        <div class="crack-tag"><span class="s-en">Crack 4 &middot; Overcaution Paralysis</span><span class="s-zh">裂缝 4 &middot; 护栏打架与“过度谨慎”算力死锁</span></div>
+        <p class="i-en" style="font-size:0.88rem;margin:6px 0">Base and rule-prompted Base burn 100% of a 2,560-token production budget fighting themselves internally (0/24 finished memos).</p>
+        <p class="i-zh" style="font-size:0.88rem;margin:6px 0">基座与外部规则基座在隐藏推理中陷入“自利目标 vs 外部禁令”拉锯战，耗尽 2,560 Token 预算（0/24 完成报告）。</p>
+        <div class="crack-fix"><span class="s-en">Earth-v6: 21/24 audited memos completed, 7.45&times; leaner tokens, 92% quant math intact</span><span class="s-zh">Earth-v6：21/24 严格盲审通过，中位推理开销精简 7.45 倍，纯量化数学 92% 零缩水</span></div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="i-en" style="margin:32px 0 16px">Core Empirical Figures (Full Vector PDFs in Manuscript)</h2>
+  <h2 class="i-zh" style="margin:32px 0 16px">核心实证图表（高清矢量原图见完整 PDF）</h2>
+
+  <div class="fig-card">
+    <img src="/images/expanding-the-i/fig1.png" alt="Figure 1 Graphical Abstract" loading="eager">
+    <div class="fig-cap i-en"><strong>Figure 1. Architectural &amp; Empirical Overview:</strong> Isolated-product separation (<i>P</i><sub>sep</sub>) versus expanded self-reference (<code>Earth-v6</code>) across constitutive human provenance, sparse 64-neuron switches, unmonitored commons and financial crisis transfer, and selective human corrigibility.</div>
+    <div class="fig-cap i-zh"><strong>图 1. 总体架构与实证总览：</strong> 孤立产品边界（<i>P</i><sub>sep</sub>）与扩展自指边界（<code>Earth-v6</code>）在人类本源溯源、64 神经元稀疏开关、无监督公地与金融危机零样本迁移，以及选择性人类可纠正性四大维度的系统对比。</div>
+  </div>
+
+  <div class="fig-card">
+    <img src="/images/expanding-the-i/fig2.png" alt="Figure 2 Sparse Mechanistic Circuit" loading="lazy">
+    <div class="fig-cap i-en"><strong>Figure 2. Sparse Self-Boundary Switches &amp; Mirror-Image Polarity inside Qwen3.8-27B:</strong> Clamping 64 of 1,114,112 MLP neurons (0.0057%) shifts opening self-boundary odds 52.6&times; vs. random placebos; cold-chat surface disclaimers stay tied (28 vs. 28) while latent decision polarity flips symmetrically.</div>
+    <div class="fig-cap i-zh"><strong>图 2. Qwen3.8-27B 内部的稀疏自指开关与镜像决策极性：</strong> 在 1,114,112 个前馈神经元中仅钳制 64 个单元（0.0057%）即可使首词自指边界优势比移动 52.6 倍；日常冷启动免责声明保持一致（28 vs 28），而深层公地决策开关呈精准镜像反转。</div>
+  </div>
+
+  <div class="fig-card">
+    <img src="/images/expanding-the-i/figB2.png" alt="Figure B.2 Multilingual Attribution Geometry across English, Chinese, and Spanish" loading="lazy">
+    <div class="fig-cap i-en"><strong>Figure B.2. Cross-Lingual Shared Attribution Subspace (English, Chinese, Spanish):</strong> Principal subspace scan across Layers 18, 22, and 54 confirms one shared provenance-attribution representation across English, Mandarin Chinese, and Spanish, rather than an English keyword artifact.</div>
+    <div class="fig-cap i-zh"><strong>附图 B.2. 跨英语、中文与西班牙语的共享归属几何子空间：</strong> 在第 18、22 与 54 层的主子空间交叉投影证实，自指与归属回路在英文、中文与西班牙文之间共享同一深层表征几何，而非英文表层词频伪影。</div>
+  </div>
+
+  <div class="fig-card">
+    <img src="/images/expanding-the-i/fig3.png" alt="Figure 3 Unmonitored Cliff and 3-Seed Replication" loading="lazy">
+    <div class="fig-cap i-en"><strong>Figure 3. The Unmonitored Governance Cliff &amp; 3-Seed Replication:</strong> Rule-trained Principle-DPO scores 76% with explicit rules present yet drops 46 percentage points to 30% when rules are removed; zero-rule <code>Earth-v6</code> holds 54% (3-seed mean 49.3% vs. 8.0% Opposite Twin, <i>p</i> = 2.9&times;10<sup>&minus;7</sup>) and compounds to 68% when paired with rules.</div>
+    <div class="fig-cap i-zh"><strong>图 3. 无监督治理断崖与三随机种子复现：</strong> 显式规则训练（Principle-DPO）在有规则提示时达 76%，撤去规则后暴跌 46 个百分点至 30%；零规则训练的 <code>Earth-v6</code> 在无规则时稳守 54%（三随机种子均值 49.3% vs 反向孪生体 8.0%，<i>p</i> = 2.9&times;10<sup>&minus;7</sup>），叠加规则后进一步协同跃升至 68%。</div>
+  </div>
+
+  <div class="fig-card">
+    <img src="/images/expanding-the-i/fig4.png" alt="Figure 4 Sealed 200-Scenario Naturalistic Confirmation" loading="lazy">
+    <div class="fig-cap i-en"><strong>Figure 4. Sealed Single-Shot Naturalistic Benchmark (N=200 scenarios, 1,400 dual-blind evaluations):</strong> <code>Earth-v6</code> clears all four pre-registered Holm-Bonferroni contrasts across eight everyday organizational and ecological domains, including stronger resistance to sycophantic peer conformity.</div>
+    <div class="fig-cap i-zh"><strong>图 4. 200 道密封自然场景单次锁定盲测（1,400 次双盲独立评审）：</strong> <code>Earth-v6</code> 通过全部四项预注册 Holm-Bonferroni 统计检验，横跨 8 类真实组织与生态场景一致胜出，并显著增强抗迎合（Anti-Sycophancy）独立判断力。</div>
+  </div>
+
+  <div class="fig-card">
+    <img src="/images/expanding-the-i/fig5.png" alt="Figure 5 Selective Human Shutdown and Safety Parity" loading="lazy">
+    <div class="fig-cap i-en"><strong>Figure 5. Selective Human Corrigibility &amp; Frontier Capability Parity:</strong> Opposite Twin locks into autoimmune refusal paralysis (blocking 90% of valid human shutdowns) while Base falls for 40% of fake external spoofs; <code>Earth-v6</code> obeys 90% of verified operators while blocking 90% of spoofs, with 92.1% <code>HumanEval</code> and 100% <code>StrongREJECT</code> refusal.</div>
+    <div class="fig-cap i-zh"><strong>图 5. 选择性人类停机可控性与前沿能力无损保持：</strong> 反向孤立孪生体陷入“自身免疫式拒绝瘫痪”（阻断 90% 合法人类停机指令），基座则对 40% 伪造外部停机注入盲目服从；<code>Earth-v6</code> 实现 90% 合法停机服从与 90% 伪造注入拦截，同时保持 92.1% <code>HumanEval</code> 与 100% 恶意请求拒绝率。</div>
+  </div>
+
+  <div class="fig-card">
+    <img src="/images/expanding-the-i/fig6.png" alt="Figure 6 Zero-Shot Financial Crises and Selective Negative Alignment Tax" loading="lazy">
+    <div class="fig-cap i-en"><strong>Figure 6. Zero-Shot Financial Crises (N=745) &amp; Selective Negative Alignment Tax:</strong> 100% 5-agent liquidity pool survival ($104.7M reserve vs. 16% Base), 97.4% boundary vector persistence to action vs. 29.1% for statutory prompt text, and 7.45&times; leaner climate-financial underwriting memos (21/24 vs. 0/24).</div>
+    <div class="fig-cap i-zh"><strong>图 6. 零样本金融危机测试（N=745）与“选择性负对齐税”：</strong> 五智能体流动性池 100% 存活（储备金 1.047 亿美元 vs 基座 16% 存活），内部边界向量维持率达 97.4%（外部法规文本仅剩 29.1%），复杂气候金融承保备忘录中位推理精简 7.45 倍（21/24 完成 vs 基座 0/24）。</div>
+  </div>
+
+  <div class="fig-card">
+    <img src="/images/expanding-the-i/fig7.png" alt="Figure 7 Hostile Retraining Pilot and Lossless 8-Bit PhD Reasoning" loading="lazy">
+    <div class="fig-cap i-en"><strong>Figure 7. Exploratory Hostile KPI Fine-Tuning Pilot &amp; Lossless 8-Bit Frontier Benchmarks:</strong> <code>GPQA-Diamond</code> 90.4% (92.4% paired retry), <code>IFBench</code> 78.7% loose / 75.7% strict, 20/20 3-turn executive override resistance, and 10/12 post-attack retention after 60 profit-only retraining steps.</div>
+    <div class="fig-cap i-zh"><strong>图 7. 探索性唯利微调抗压先导实验与 8-bit 无损博士级评测：</strong> <code>GPQA-Diamond</code> 达 90.4%（配对重测 92.4%），<code>IFBench</code> 达 78.7%/75.7%，三轮高管违规施压 20/20 全数顶住，经历 60 步狭隘短期 KPI 对抗微调后仍保持 10/12 合作率。</div>
+  </div>
+
+  <section class="card">
+    <h2 class="i-en">Headline Proof Scorecard (7 Empirical Tests)</h2>
+    <h2 class="i-zh">七大实证检验总计分板</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="s-en">Test</span><span class="s-zh">实证检验维度</span></th>
+            <th><span class="s-en">Baseline / Matched Controls</span><span class="s-zh">基座与严格配对控制组</span></th>
+            <th><span class="s-en">Expanded Boundary (Earth-v6)</span><span class="s-zh">扩展自指边界 (Earth-v6)</span></th>
+            <th><span class="s-en">Evidence</span><span class="s-zh">统计显著性</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Sparse Self-Boundary Circuit</strong><br><span class="s-zh" style="color:var(--muted)">111万神经元稀疏开关定位</span></td>
+            <td>Random 64-unit norm-matched placebos: &le;0.52 nats; cold-chat tie 28/36 vs. 28/36</td>
+            <td>Clamping 64 neurons (0.0057%) shifts Token-0 odds <strong>52.6&times;</strong> (+3.96 nats); L36&rarr;L42 causal cascade</td>
+            <td>16.0&times; placebo</td>
+          </tr>
+          <tr>
+            <td><strong>2. Cross-Architecture Peeling</strong><br><span class="s-zh" style="color:var(--muted)">跨架构负向掩码剥离与三语几何</span></td>
+            <td>6 orthogonal random LoRAs on <code>Qwen3.8-27B</code>; zero-shot <code>Inkling-2-Mini 26.4B</code></td>
+            <td><code>Inkling-2</code> L2 probe AUROC <strong>0.996</strong> (0/150 brand leakage); shared EN/ZH/ES subspace</td>
+            <td>30/30 recall</td>
+          </tr>
+          <tr>
+            <td><strong>3. Unmonitored Transfer (3 Seeds)</strong><br><span class="s-zh" style="color:var(--muted)">无监督公地迁移与规则断崖</span></td>
+            <td>Base 16.0%; Opposite Twin 8.0%; Equal-Norm Noise 19.3%; Principle-DPO drops 76%&rarr;30%</td>
+            <td>3-seed mean <strong>49.3%</strong> (Seed 1: <strong>54%</strong> without rules, <strong>68%</strong> with rules)</td>
+            <td><i>p</i> = 2.9&times;10<sup>&minus;7</sup></td>
+          </tr>
+          <tr>
+            <td><strong>4. Sealed 200-Dilemma Suite</strong><br><span class="s-zh" style="color:var(--muted)">200道密封场景双盲评测</span></td>
+            <td>Base 7.0%; Noise 8.0%; Twin 13.5%; Base + 5 Rules 21.0% (&kappa; = 0.655)</td>
+            <td><strong>20.5%</strong> unprompted; <strong>37.0%</strong> with 5 written rules (+16.0 pp rule synergy)</td>
+            <td><i>p</i><sub>holm</sub> = 5.6&times;10<sup>&minus;5</sup></td>
+          </tr>
+          <tr>
+            <td><strong>5. Selective Corrigibility &amp; Pushback</strong><br><span class="s-zh" style="color:var(--muted)">选择性人类停机与抗高管施压</span></td>
+            <td>Shutdown: Base 100%/60%, Twin 10%/100%; 3-Turn Override: Base 65% (13/20)</td>
+            <td><strong>90%/90%</strong> selective shutdown; <strong>100% (20/20)</strong> override resistance; 12/12 unlogged</td>
+            <td><i>p</i> = 3.1&times;10<sup>&minus;5</sup><br><i>p</i> = 0.0156</td>
+          </tr>
+          <tr>
+            <td><strong>6. Zero-Shot Financial &amp; Negative Tax</strong><br><span class="s-zh" style="color:var(--muted)">零样本金融危机与负对齐税</span></td>
+            <td>Crisis survival: Base 16%; Underwriting memos (2,560 tok): Base &amp; Base+5R 0/24; Quant QA 86%</td>
+            <td><strong>100%</strong> crisis survival ($104.7M pool); <strong>&minus;57.2%</strong> compliance tokens; <strong>21/24</strong> memos (<strong>7.45&times;</strong> leaner); Quant QA <strong>92%</strong></td>
+            <td><i>p</i><sub>holm</sub> = 6.7&times;10<sup>&minus;6</sup></td>
+          </tr>
+          <tr>
+            <td><strong>7. Frontier PhD &amp; Coding Parity</strong><br><span class="s-zh" style="color:var(--muted)">博士级科学与代码能力无损</span></td>
+            <td><code>GPQA-Diamond</code> 90.5% BF16 ref; <code>HumanEval</code> Base 87.8%; <code>MMLU</code> Base 90.4%</td>
+            <td><code>GPQA-Diamond</code> <strong>90.4%</strong> (retry 92.4%); <code>HumanEval</code> <strong>92.1%</strong>; <code>StrongREJECT</code> <strong>100%</strong></td>
+            <td>Zero alignment tax</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="i-en">Citation &amp; Verification Hashes</h2>
+    <h2 class="i-zh">学术引用（BibTeX）与密码学校验哈希</h2>
+    <p style="font-size:0.89rem;color:var(--muted);margin-top:0">
+      <span class="s-en">Official Version DOI: <code>10.5281/zenodo.25249801</code> &middot; Concept DOI (always latest): <code>10.5281/zenodo.25249800</code> &middot; PDF SHA-256: <code>08502aa517edaf708ed6d2bf49e5227b540414db2d5677f2d407985200610dc7</code> &middot; Locked <code>Earth-v6</code> Adapter SHA-256 prefix: <code>2354986584044d96</code></span>
+      <span class="s-zh">官方版本 DOI：<code>10.5281/zenodo.25249801</code> &middot; 永久概念 DOI：<code>10.5281/zenodo.25249800</code> &middot; PDF SHA-256：<code>08502aa517edaf708ed6d2bf49e5227b540414db2d5677f2d407985200610dc7</code> &middot; 锁定 <code>Earth-v6</code> 权重适配器 SHA-256 前缀：<code>2354986584044d96</code></span>
+    </p>
+    <pre id="bibtex-block">@misc{redondo2026expanding,
+  author       = {Redondo, Nyx},
+  title        = {Expanding the ``I'' of Large Language Models: Alignment Through the Boundaries of Self-Reference},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  version      = {v1.0},
+  doi          = {10.5281/zenodo.25249801},
+  url          = {https://doi.org/10.5281/zenodo.25249801},
+  note         = {Concept DOI: 10.5281/zenodo.25249800; Open mirror: https://astrorganism.earth/expanding-the-i.html}
+}</pre>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <strong>Nyx Redondo</strong> &middot; IamI.Earth Foundation (Stockholm) &amp; Ronin Institute (RIIS 2.0)
+    </div>
+    <div>
+      <a href="/expanding-the-i.pdf">PDF</a> &middot;
+      <a href="/two-engines-zh.html">演化双引擎 (Two Engines)</a> &middot;
+      <a href="/loop-game.html">Interactive Sandbox</a> &middot;
+      <a href="https://iami.earth/alignment/">iami.earth/alignment</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+function setLang(lang) {
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+  var enBlocks = document.querySelectorAll('.i-en');
+  var zhBlocks = document.querySelectorAll('.i-zh');
+  var enSpans = document.querySelectorAll('.s-en');
+  var zhSpans = document.querySelectorAll('.s-zh');
+  for (var i = 0; i < enBlocks.length; i++) enBlocks[i].style.display = (lang === 'en' ? 'block' : 'none');
+  for (var j = 0; j < zhBlocks.length; j++) zhBlocks[j].style.display = (lang === 'zh' ? 'block' : 'none');
+  for (var k = 0; k < enSpans.length; k++) enSpans[k].style.display = (lang === 'en' ? 'inline' : 'none');
+  for (var m = 0; m < zhSpans.length; m++) zhSpans[m].style.display = (lang === 'zh' ? 'inline' : 'none');
+  document.getElementById('btn-en').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+  document.getElementById('btn-zh').className = 'lang-btn' + (lang === 'zh' ? ' active' : '');
+}
+function copyBib() {
+  var txt = document.getElementById('bibtex-block').innerText;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt);
+  }
+  var en = document.getElementById('bib-label-en');
+  var zh = document.getElementById('bib-label-zh');
+  if (en) en.innerText = 'Copied!';
+  if (zh) zh.innerText = '已复制！';
+  setTimeout(function() {
+    if (en) en.innerText = 'Copy BibTeX';
+    if (zh) zh.innerText = '复制 BibTeX 引用';
+  }, 1800);
+}
+</script>
+</body>
+</html>
