@@ -4554,9 +4554,9 @@ input[type="range"].bio-slider::-moz-range-thumb{
 
   let lastTs = performance.now();
   function rafLoop(ts){
+    requestAnimationFrame(rafLoop);
     renderFrame((ts - lastTs) / 1000);
     lastTs = ts;
-    requestAnimationFrame(rafLoop);
   }
 
   /* ============================================================
@@ -4895,7 +4895,7 @@ input[type="range"].bio-slider::-moz-range-thumb{
       hudLTxt.textContent = isRescued ? c.hudLRescue : (isOut ? c.hudLOut : c.hudL);
       hudRTxt.textContent = isRescued ? "ATP 4.2× · 100%" : (isOut ? c.soloLbl(livePct) : "ATP 4.2×");
       hudCue.textContent = isRescued ? c.cueRescued : (isOut ? c.cueReturn : c.cueDrag);
-      tagEl.classList.add(isRescued ? "" : (isOut ? "coral" : "gold"));
+      if(!isRescued) tagEl.classList.add(isOut ? "coral" : "gold");
       tagEl.textContent = c.tag;
       titleEl.textContent = isRescued ? c.titleRescue : (isOut ? c.titleOut : c.title);
       subEl.textContent = isRescued ? c.subRescue : (isOut ? c.subOut : c.sub);
