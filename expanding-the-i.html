@@ -31,12 +31,14 @@
 * { box-sizing: border-box; }
 html, body {
   margin: 0; padding: 0;
+  overflow-x: hidden;
   background: radial-gradient(circle at 18% 0%, #122947 0%, #07111f 52%, #050b14 100%);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
 }
+code { overflow-wrap: anywhere; word-break: break-word; }
 a { color: #7cd9c0; text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 72px; }
@@ -55,9 +57,9 @@ a:hover { text-decoration: underline; }
 }
 .lang-btn.active { background: var(--accent); color: #06131f; }
 .eyebrow {
-  display: inline-block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--gold); background: rgba(231, 185, 106, 0.12);
-  border: 1px solid rgba(231, 185, 106, 0.32); padding: 4px 12px; border-radius: 999px;
+  display: inline-block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em;
+  color: var(--gold); background: rgba(231, 185, 106, 0.12);
+  border: 1px solid rgba(231, 185, 106, 0.32); padding: 5px 13px; border-radius: 10px;
   margin-bottom: 14px;
 }
 h1 {
@@ -145,7 +147,7 @@ pre {
   <header class="topbar">
     <div class="brand">
       <span class="s-en">IamI.Earth Foundation &middot; Open Scientific Archive</span>
-      <span class="s-zh">IamI.Earth 基金会 &middot; 开放科学文献库（中国大陆免 VPN 直连）</span>
+      <span class="s-zh">IamI.Earth 基金会 &middot; 开放科学文献库</span>
     </div>
     <div class="lang-switch" role="group" aria-label="Language switch">
       <button type="button" id="btn-en" class="lang-btn active" onclick="setLang('en')">English</button>
@@ -178,8 +180,8 @@ pre {
 
     <div class="cta-row">
       <a class="btn primary" href="/expanding-the-i.pdf" download="Expanding_the_I_v1.0_Redondo_2026.pdf">
-        <span class="s-en">&darr; Download Full PDF (1.1 MB, Direct Edge)</span>
-        <span class="s-zh">&darr; 直接下载完整论文 PDF（1.1 MB 免梯秒开）</span>
+        <span class="s-en">&darr; Download Full PDF (1.1 MB)</span>
+        <span class="s-zh">&darr; 下载完整论文 PDF (1.1 MB)</span>
       </a>
       <a class="btn gold" href="https://doi.org/10.5281/zenodo.25249801" target="_blank" rel="noopener">
         <span class="s-en">Zenodo DOI: 10.5281/zenodo.25249801</span>
