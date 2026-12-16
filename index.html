@@ -5,7 +5,123 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Astrorganism Framework: A Scientific Model for Planetary Homeostasis</title>
     <link rel="stylesheet" href="s.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+      html, body { overflow-x: hidden; }
+      .paper-spotlight {
+        background: radial-gradient(circle at 18% 0%, #122947 0%, #081426 65%, #050b14 100%);
+        color: #ecf2f8;
+        padding: 28px 0 32px;
+        border-bottom: 1px solid rgba(86, 199, 168, 0.32);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      }
+      .ps-card {
+        background: rgba(13, 27, 46, 0.88);
+        border: 1.5px solid rgba(86, 199, 168, 0.38);
+        border-radius: 18px;
+        padding: 24px 26px;
+        box-shadow: 0 16px 42px rgba(0, 0, 0, 0.35);
+      }
+      .ps-eyebrow {
+        display: inline-block;
+        background: rgba(86, 199, 168, 0.15);
+        border: 1px solid rgba(86, 199, 168, 0.45);
+        color: #7cd9c0;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+      .ps-title-en {
+        font-size: 1.5rem;
+        line-height: 1.26;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0 0 6px 0;
+      }
+      .ps-title-zh {
+        font-size: 1.18rem;
+        line-height: 1.38;
+        font-weight: 600;
+        color: #bae6fd;
+        margin: 0 0 10px 0;
+      }
+      .ps-desc {
+        font-size: 0.94rem;
+        line-height: 1.55;
+        color: #cbd5e1;
+        margin: 0 0 16px 0;
+      }
+      .ps-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .ps-btn {
+        display: inline-block;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-size: 0.93rem;
+        font-weight: 700;
+        text-decoration: none !important;
+        transition: transform 0.12s ease, opacity 0.12s ease;
+      }
+      .ps-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+      .ps-btn-zh {
+        background: #56c7a8;
+        color: #06131f !important;
+      }
+      .ps-btn-en {
+        background: #1b4965;
+        color: #ffffff !important;
+        border: 1px solid rgba(124, 217, 192, 0.4);
+      }
+      .ps-btn-pdf {
+        background: rgba(231, 185, 106, 0.16);
+        color: #f3d08a !important;
+        border: 1px solid rgba(231, 185, 106, 0.5);
+      }
+      .ps-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .ps-stat {
+        background: rgba(17, 35, 59, 0.9);
+        border: 1px solid rgba(159, 178, 199, 0.2);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+      .ps-stat strong {
+        display: block;
+        font-size: 1.12rem;
+        color: #56c7a8;
+        line-height: 1.2;
+      }
+      .ps-stat span {
+        font-size: 0.77rem;
+        color: #9fb2c7;
+      }
+      .ps-meta {
+        margin-top: 14px;
+        font-size: 0.81rem;
+        color: #9fb2c7;
+        line-height: 1.5;
+      }
+      .ps-meta a { color: #7cd9c0; text-decoration: none; }
+      .ps-meta code { overflow-wrap: anywhere; }
+      @media (max-width: 760px) {
+        .paper-spotlight { padding: 18px 0 22px; }
+        .ps-card { padding: 18px 16px; }
+        .ps-title-en { font-size: 1.22rem; }
+        .ps-title-zh { font-size: 1.04rem; }
+        .ps-stats { grid-template-columns: repeat(2, 1fr); }
+        .ps-btn { width: 100%; text-align: center; padding: 10px 14px; }
+      }
+    </style>
 </head>
 <body>
     <header>
@@ -25,6 +141,35 @@
     </header>
 
     <main>
+        <section class="paper-spotlight" aria-label="Featured Empirical Alignment Research">
+            <div class="container">
+                <div class="ps-card">
+                    <div class="ps-eyebrow">NEW EMPIRICAL STUDY · 最新开源大模型安全对齐实证研究 (DEC 15, 2026 · 免翻墙直达)</div>
+                    <h2 class="ps-title-en">Expanding the &ldquo;I&rdquo; of Large Language Models: Alignment Through the Boundaries of Self-Reference</h2>
+                    <div class="ps-title-zh">扩展大语言模型的“我”：通过自指边界实现内生安全对齐（Nyx Redondo, 2026）</div>
+                    <p class="ps-desc">
+                        Tested across <strong>5,500+ open-weight Qwen3.8-27B evaluations</strong> using 384 everyday teamwork examples and zero safety rules (&lt;1% weights adjusted).<br>
+                        在 270 亿参数开源大模型（Qwen3.8-27B）权重内部直接验证自指边界：仅用 384 对日常协作样本与 0 条外部安全规则，显著提升无监督稳健性并保留完整数理与代码能力。
+                    </p>
+                    <div class="ps-actions">
+                        <a class="ps-btn ps-btn-zh" href="/expanding-the-i-zh.html">阅读中文交互版论文 (中文 / EN) &rarr;</a>
+                        <a class="ps-btn ps-btn-en" href="/expanding-the-i.html">Read Interactive Paper (English) &rarr;</a>
+                        <a class="ps-btn ps-btn-pdf" href="/expanding-the-i.pdf">Download 30-Page PDF (1.1 MB)</a>
+                    </div>
+                    <div class="ps-stats">
+                        <div class="ps-stat"><strong>54% vs 30%</strong><span>无监督稳健性 · Unwatched vs Rule-DPO</span></div>
+                        <div class="ps-stat"><strong>97.4% vs 29.1%</strong><span>权重保持 vs 提示词衰减 · Retention</span></div>
+                        <div class="ps-stat"><strong>100% &amp; -57.2%</strong><span>危机存活 &amp; 降低合规内耗 · Leaner CoT</span></div>
+                        <div class="ps-stat"><strong>90.4% / 92.1%</strong><span>GPQA-Diamond / HumanEval 零能力折损</span></div>
+                    </div>
+                    <div class="ps-meta">
+                        Author: <strong>Nyx Redondo</strong> (Stockholm, Sweden · AAAI/ACM AIES 2026 Sole Author &amp; Programme Committee · Ronin Institute RIIS 2.0) ·
+                        Zenodo DOI: <code>10.5281/zenodo.25249801</code> · AIES 2026 DOI: <code>10.1609/aies.v9i3.43297</code> ·
+                        Companion Biology Paper: <a href="/two-engines-zh.html">两大演化引擎 / The Two Engines (中文 / EN)</a>
+                    </div>
+                </div>
+            </div>
+        </section>
         <section id="hero">
             <div class="container">
                 <h2>The Astrorganism Framework</h2>
