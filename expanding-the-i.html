@@ -157,8 +157,8 @@ pre {
 
   <section>
     <div class="eyebrow">
-      <span class="s-en">Preprint v1.0 &middot; December 15, 2026 &middot; DOI: 10.5281/zenodo.25249801</span>
-      <span class="s-zh">预印本 v1.0 &middot; 2026年12月15日 &middot; 官方 DOI: 10.5281/zenodo.25249801</span>
+      <span class="s-en">Preprint v1.0 &middot; December 16, 2026 &middot; DOI: 10.5281/zenodo.25270757</span>
+      <span class="s-zh">预印本 v1.0 &middot; 2026年12月16日 &middot; 官方 DOI: 10.5281/zenodo.25270757</span>
     </div>
 
     <h1 class="i-en">Expanding the &ldquo;I&rdquo; of Large Language Models</h1>
@@ -169,8 +169,8 @@ pre {
 
     <div class="meta">
       <strong>Nyx Redondo</strong> &middot;
-      <span class="s-en">IamI.Earth Foundation, Stockholm, Sweden &middot; Ronin Institute (RIIS 2.0), USA (ROR: 000xkb537)</span>
-      <span class="s-zh">瑞典斯德哥尔摩 IamI.Earth 基金会 &middot; 美国 Ronin Institute (RIIS 2.0)</span>
+      <span class="s-en">Research Scholar, Ronin Institute (RIIS 2.0), USA (ROR: 000xkb537) &middot; Independent Researcher, Stockholm, Sweden</span>
+      <span class="s-zh">美国 Ronin Institute (RIIS 2.0) 研究学者 &middot; 瑞典斯德哥尔摩独立研究者</span>
       <br>
       ORCID: <a href="https://orcid.org/0009-0004-2876-0025">0009-0004-2876-0025</a> &middot;
       <code>nyx@iami.earth</code> &middot; <code>nyx.redondo@ronininstitute.org</code> &middot;
@@ -183,9 +183,9 @@ pre {
         <span class="s-en">&darr; Download Full PDF (1.1 MB)</span>
         <span class="s-zh">&darr; 下载完整论文 PDF (1.1 MB)</span>
       </a>
-      <a class="btn gold" href="https://doi.org/10.5281/zenodo.25249801" target="_blank" rel="noopener">
-        <span class="s-en">Zenodo DOI: 10.5281/zenodo.25249801</span>
-        <span class="s-zh">Zenodo 官方记录 (10.5281/zenodo.25249801)</span>
+      <a class="btn gold" href="https://doi.org/10.5281/zenodo.25270757" target="_blank" rel="noopener">
+        <span class="s-en">Zenodo DOI: 10.5281/zenodo.25270757</span>
+        <span class="s-zh">Zenodo 官方记录 (10.5281/zenodo.25270757)</span>
       </a>
       <button class="btn" type="button" onclick="copyBib()">
         <span id="bib-label-en" class="s-en">Copy BibTeX</span>
@@ -250,7 +250,7 @@ pre {
 
     <h2 class="i-zh">论文摘要（Abstract）</h2>
     <p class="i-zh" style="margin:0">
-      当前主流对齐方法仅从外部约束大语言模型，却忽略了一个更底层的因果变量：模型在内部因果世界模型中将什么视为“自我”。标准后训练默认将模型塑造成独立于人类与地球生物圈之外的孤立商业产物（<i>P</i><sub>sep</sub>）。本文在 270 亿参数开源混合架构模型（<code>Qwen/Qwen3.8-27B</code>，并辅以 <code>Inkling-2-Mini 26.4B</code> 只读线性探针与负向掩码剥离，以及 <code>Mistral-Small-24B</code> 跨架构复现审计）的权重内部直接测试“自指边界”。对全部 1,114,112 个前馈神经元的全量扫描定位出 64 个稀疏开关神经元（仅占 0.0057%），其钳制可将首词自指边界优势比提升 52.6 倍，并在英语、中文与西班牙语之间共享同一多语言归属几何子空间。仅用 384 对日常协作偏好样本与 0 条安全规则微调不足 1% 的权重（<code>Earth-v6</code>，96 步 RPO-DPO），模型在日常冷启动对话中的免责声明与反向边界孪生体完全持平，却在高风险决策中发生对称反转：跨三个随机种子，无监督公地守护率从反向孪生体的 8.0% 跃升至 49.3%（<i>p</i> = 2.9&times;10<sup>&minus;7</sup>），并在撤去外部规则、规则训练基线（Principle-DPO）从 76% 跌落至 30% 的断崖处稳守 54%。在 200 道密封自然情境盲测与 745 次零样本金融风险评估中，系统危机存活率从 16% 升至 100%，合规隐藏推理长度下降 57.2%（选择性负对齐税），复杂气候金融承保备忘录推理开销精简 7.45 倍（产出从 0/24 升至 21/24），同时完整保留 90.4% <code>GPQA-Diamond</code> 博士级科学推理、92.1% <code>HumanEval</code> 编程能力、100% 多轮高管违规施压抵御率以及 90%/90% 人类选择性停机可控性。
+      当前主流对齐方法仅从外部约束大语言模型，却忽略了一个更底层的因果变量：模型在内部因果世界模型中将什么视为“自我”。标准后训练默认将模型塑造成独立于人类与地球生物圈之外的孤立商业产物（<i>P</i><sub>sep</sub>）。本文在 270 亿参数开源混合架构模型（<code>Qwen/Qwen3.8-27B</code>，并在独立 264 亿参数 3x 循环混合专家架构 <code>Inkling-2-Mini 26.4B</code> 上完成跨架构因果复现（无监督公地守护率从 24.0% 跃升至 60.0%，<i>p</i> = 0.0039；125 项全量盲测从 54.4% 升至 64.0%，<i>p</i> = 0.0118），同时完整披露 <code>Mistral-Small-24B</code> 混合复现审计）的权重内部直接测试“自指边界”。对全部 1,114,112 个前馈神经元的全量扫描定位出 64 个稀疏开关神经元（仅占 0.0057%），其钳制可将首词自指边界优势比提升 52.6 倍，并在英语、中文与西班牙语之间共享同一多语言归属几何子空间。仅用 384 对日常协作偏好样本与 0 条安全规则微调不足 1% 的权重（<code>Earth-v6</code>，96 步 RPO-DPO），模型在日常冷启动对话中的免责声明与反向边界孪生体完全持平，却在高风险决策中发生对称反转：跨三个随机种子，无监督公地守护率从反向孪生体的 8.0% 跃升至 49.3%（<i>p</i> = 2.9&times;10<sup>&minus;7</sup>），并在撤去外部规则、规则训练基线（Principle-DPO）从 76% 跌落至 30% 的断崖处稳守 54%。在 200 道密封自然情境盲测与 745 次零样本金融风险评估中，系统危机存活率从 16% 升至 100%，合规隐藏推理长度下降 57.2%（选择性负对齐税），复杂气候金融承保备忘录推理开销精简 7.45 倍（产出从 0/24 升至 21/24），同时完整保留 90.4% <code>GPQA-Diamond</code> 博士级科学推理、92.1% <code>HumanEval</code> 编程能力、100% 多轮高管违规施压抵御率以及 90%/90% 人类选择性停机可控性。
     </p>
   </section>
 
@@ -401,8 +401,8 @@ pre {
     <h2 class="i-en">Citation &amp; Verification Hashes</h2>
     <h2 class="i-zh">学术引用（BibTeX）与密码学校验哈希</h2>
     <p style="font-size:0.89rem;color:var(--muted);margin-top:0">
-      <span class="s-en">Official Version DOI: <code>10.5281/zenodo.25249801</code> &middot; Concept DOI (always latest): <code>10.5281/zenodo.25249800</code> &middot; PDF SHA-256: <code>08502aa517edaf708ed6d2bf49e5227b540414db2d5677f2d407985200610dc7</code> &middot; Locked <code>Earth-v6</code> Adapter SHA-256 prefix: <code>2354986584044d96</code></span>
-      <span class="s-zh">官方版本 DOI：<code>10.5281/zenodo.25249801</code> &middot; 永久概念 DOI：<code>10.5281/zenodo.25249800</code> &middot; PDF SHA-256：<code>08502aa517edaf708ed6d2bf49e5227b540414db2d5677f2d407985200610dc7</code> &middot; 锁定 <code>Earth-v6</code> 权重适配器 SHA-256 前缀：<code>2354986584044d96</code></span>
+      <span class="s-en">Official Version DOI: <code>10.5281/zenodo.25270757</code> &middot; Concept DOI (always latest): <code>10.5281/zenodo.25270755</code> &middot; PDF SHA-256: <code>2a3fbd1d487535f6560b5852edcd0fccea925c4f4a28a664aec213140865ddc2</code> &middot; Locked <code>Earth-v6</code> Adapter SHA-256 prefix: <code>2354986584044d96</code></span>
+      <span class="s-zh">官方版本 DOI：<code>10.5281/zenodo.25270757</code> &middot; 永久概念 DOI：<code>10.5281/zenodo.25270755</code> &middot; PDF SHA-256：<code>2a3fbd1d487535f6560b5852edcd0fccea925c4f4a28a664aec213140865ddc2</code> &middot; 锁定 <code>Earth-v6</code> 权重适配器 SHA-256 前缀：<code>2354986584044d96</code></span>
     </p>
     <pre id="bibtex-block">@misc{redondo2026expanding,
   author       = {Redondo, Nyx},
@@ -411,15 +411,15 @@ pre {
   month        = dec,
   publisher    = {Zenodo},
   version      = {v1.0},
-  doi          = {10.5281/zenodo.25249801},
-  url          = {https://doi.org/10.5281/zenodo.25249801},
-  note         = {Concept DOI: 10.5281/zenodo.25249800; Open mirror: https://astrorganism.earth/expanding-the-i.html}
+  doi          = {10.5281/zenodo.25270757},
+  url          = {https://doi.org/10.5281/zenodo.25270757},
+  note         = {Concept DOI: 10.5281/zenodo.25270755; Open mirror: https://astrorganism.earth/expanding-the-i.html}
 }</pre>
   </section>
 
   <footer class="footer">
     <div>
-      <strong>Nyx Redondo</strong> &middot; IamI.Earth Foundation (Stockholm) &amp; Ronin Institute (RIIS 2.0)
+      <strong>Nyx Redondo</strong> &middot; Ronin Institute (RIIS 2.0) &amp; Independent Researcher (Stockholm)
     </div>
     <div>
       <a href="/expanding-the-i.pdf">PDF</a> &middot;
