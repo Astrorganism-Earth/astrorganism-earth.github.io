@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Astrorganism Framework: Navigating the Planetary Transition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2E3B4E;
+            --accent: #D32F2F;
+            --bg: #fcfcfc;
+            --text: #333;
+            --border: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 20px;
+            background-color: var(--bg);
+        }
+
+        /* Header & Nav */
+        header {
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            color: #000;
+            display: block;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            text-align: center;
+            margin: 0;
+        }
+
+        nav li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #666;
+            font-size: 0.9em;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #000;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 0.5em;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.6em;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+            margin-top: 60px;
+            margin-bottom: 20px;
+            color: #111;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        p {
+            margin-bottom: 1.5em;
+            color: #444;
+        }
+
+        strong {
+            font-weight: 600;
+            color: #000;
+        }
+
+        .highlight {
+            background-color: #fff9c4;
+            padding: 0 4px;
+        }
+
+        /* Visual Aids Containers */
+        .visual-aid {
+            margin: 40px 0;
+            padding: 20px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .caption {
+            font-size: 0.85em;
+            color: #666;
+            text-align: center;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 40px 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85em;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 80px;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        a.citation {
+            color: #0056b3;
+            text-decoration: none;
+            font-size: 0.75em;
+            vertical-align: super;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.4em; }
+            .visual-aid { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo">Astrorganism.Earth</a>
+    <nav>
+        <ul>
+            <li><a href="#framework">Framework</a></li>
+            <li><a href="#evolution">Evolutionary Model</a></li>
+            <li><a href="#solution">Prescription</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section id="intro">
+        <h1>The Astrorganism Framework: A Scientific Model for Planetary Homeostasis</h1>
+        
+        <p>The dominant global narrative operates on a fundamental category error: the ontological separation of the human species from the Earth system. This anthropocentric framework perceives humanity as a distinct observer and manager of the planet, rather than an emergent, integral function of the biosphere itself.</p>
+        
+        <p>This lens of separation has generated a metabolic rift. We have constructed economic systems based on infinite extraction within a finite biophysical container, justifying this through a narrative of artificial exemption from natural laws. The resulting <strong>Polycrisis</strong>—ecological breakdown, technological disruption, and social fragmentation—is not merely a set of technical challenges, but a systemic signal that our civilization's operating system is incompatible with the physical reality of the Holocene.</p>
+
+        <p>This is a critical homeostatic failure. The root cause is a <strong>Great Scale Mismatch</strong>: our capacity to alter planetary systems has exponentially outpaced the maturation of our collective governance structures.</p>
+
+        <div class="visual-aid">
+            <h4>Figure 1: The Great Scale Mismatch</h4>
+            <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; background: #f9f9f9; border-radius: 8px;">
+                <style>
+                    .title { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 16px; fill: #333; }
+                    .label { font-family: 'Inter', sans-serif; font-size: 12px; fill: #555; text-anchor: middle; }
+                    .box { fill: #fff; stroke: #ccc; stroke-width: 1.5; }
+                    .system-circle { fill: rgba(76, 175, 80, 0.1); stroke: #4CAF50; stroke-width: 2; }
+                    .breach-circle { fill: rgba(211, 47, 47, 0.1); stroke: #D32F2F; stroke-width: 2; stroke-dasharray: 4 4; }
+                </style>
+                <g transform="translate(50, 50)">
+                    <rect x="0" y="0" width="320" height="300" rx="8" fill="#fff" stroke="#e0e0e0" />
+                    <text x="160" y="30" text-anchor="middle" class="title">Planetary Reality</text>
+                    <text x="160" y="280" text-anchor="middle" class="label" style="fill:#D32F2F; font-weight:600;">Systemic & Interconnected</text>
+                    <g transform="translate(160, 150)">
+                        <circle cx="0" cy="-30" r="60" class="system-circle" />
+                        <text x="0" y="-30" class="label">Biosphere</text>
+                        <circle cx="-40" cy="40" r="60" class="system-circle" />
+                        <text x="-40" y="40" class="label">Climate</text>
+                        <circle cx="40" cy="40" r="60" class="system-circle" />
+                        <text x="40" y="40" class="label">Cycles</text>
+                        <circle cx="0" cy="10" r="110" class="breach-circle" />
+                        <text x="0" y="140" class="label" style="fill:#D32F2F; font-size: 10px;">Boundaries Breached</text>
+                    </g>
+                </g>
+                <g transform="translate(430, 50)">
+                    <rect x="0" y="0" width="320" height="300" rx="8" fill="#fff" stroke="#e0e0e0" />
+                    <text x="160" y="30" text-anchor="middle" class="title">Governance Response</text>
+                     <text x="160" y="280" text-anchor="middle" class="label" style="fill:#666; font-weight:600;">Fragmented & Siloed</text>
+                    <g transform="translate(60, 70)">
+                        <rect x="0" y="0" width="60" height="160" class="box" rx="4" />
+                        <text x="30" y="80" class="label" transform="rotate(-90, 30, 80)">Nation A</text>
+                        <rect x="70" y="0" width="60" height="160" class="box" rx="4" />
+                         <text x="100" y="80" class="label" transform="rotate(-90, 100, 80)">Nation B</text>
+                        <rect x="140" y="0" width="60" height="160" class="box" rx="4" />
+                         <text x="170" y="80" class="label" transform="rotate(-90, 170, 80)">Nation C</text>
+                    </g>
+                </g>
+                <g transform="translate(385, 170)">
+                    <line x1="0" y1="0" x2="30" y2="0" stroke="#D32F2F" stroke-width="4" stroke-dasharray="4 2" />
+                    <path d="M15,-20 L15,20" stroke="#D32F2F" stroke-width="4" />
+                    <text x="15" y="40" text-anchor="middle" style="font-family:'Inter'; font-size:10px; fill:#D32F2F; font-weight:bold;">MISMATCH</text>
+                </g>
+            </svg>
+            <p class="caption">Figure 1: The structural mismatch between integrated planetary systems breaching safe boundaries and the fragmented governance structures attempting to manage them.</p>
+        </div>
+    </section>
+
+    <section id="diagnosis">
+        <h2>2. The Core Pathology: The Narrative of Separation</h2>
+        <p>Narrative shapes identity, and identity regulates behavior. The principle of self-preservation dictates that we care for what we identify as "self." <strong>Our global civilization currently lacks planetary self-preservation because it lacks a sense of planetary self.</strong></p>
+        
+        <p>This pathology is reinforced by <em>reification</em>—the cognitive error where we perceive our own social creations (like "the economy") as immutable laws of nature. We are attempting to solve a systemic problem using the reductionist operating system that created it, resulting in a self-amplifying, vicious loop:</p>
+
+        <div class="visual-aid">
+            <h4>Figure 2: The Vicious Loop of Separation</h4>
+            <svg viewBox="0 0 850 650" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; background: #fff; border-radius: 8px;">
+                <defs>
+                    <marker id="arrow-grey" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#999" />
+                    </marker>
+                    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#D32F2F" />
+                    </marker>
+                </defs>
+                <style>
+                    .node-box { fill: #F5F5F5; stroke: #777; stroke-width: 2; rx: 4; }
+                    .node-text { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; fill: #333; text-anchor: middle; }
+                    .sub-text { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 400; fill: #666; text-anchor: middle; }
+                    .crisis-box { fill: #FFEBEE; stroke: #D32F2F; stroke-width: 2; rx: 4; }
+                    .crisis-text { fill: #C62828; font-weight: 700; }
+                    .crisis-sub { fill: #D32F2F; }
+                    .flow-path { fill: none; stroke: #999; stroke-width: 2; marker-end: url(#arrow-grey); }
+                    .crisis-path { fill: none; stroke: #EF5350; stroke-width: 2; marker-end: url(#arrow-red); }
+                    .center-label { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 14px; fill: #999; text-anchor: middle; }
+                </style>
+                <text x="425" y="315" class="center-label">REINFORCING</text>
+                <text x="425" y="335" class="center-label">LOOP (R)</text>
+                <circle cx="425" cy="325" r="70" fill="none" stroke="#eee" stroke-width="2" stroke-dasharray="5 5" />
+                <g transform="translate(325, 40)">
+                    <rect class="node-box" width="200" height="60" />
+                    <text x="100" y="25" class="node-text">1. The Separation</text>
+                    <text x="100" y="45" class="sub-text">Narrative</text>
+                </g>
+                <g transform="translate(600, 130)">
+                    <rect class="node-box" width="200" height="60" />
+                    <text x="100" y="25" class="node-text">2. Anthropocentrism</text>
+                    <text x="100" y="45" class="sub-text">& Scarcity Economics</text>
+                </g>
+                <g transform="translate(620, 350)">
+                    <rect class="node-box" width="200" height="60" />
+                    <text x="100" y="25" class="node-text">3. Empathy Failure</text>
+                     <text x="100" y="45" class="sub-text">(Nature as Object)</text>
+                </g>
+                <g transform="translate(450, 540)">
+                    <rect class="node-box" width="200" height="60" />
+                    <text x="100" y="35" class="node-text">4. Extractivism</text>
+                </g>
+                <g transform="translate(180, 540)">
+                    <rect class="crisis-box" width="220" height="60" />
+                    <text x="110" y="25" class="node-text crisis-text">5. Breaching Boundaries</text>
+                     <text x="110" y="45" class="sub-text crisis-sub">Planetary Destabilization</text>
+                </g>
+                <g transform="translate(30, 350)">
+                    <rect class="crisis-box" width="200" height="60" />
+                    <text x="100" y="35" class="node-text crisis-text">6. POLYCRISIS</text>
+                </g>
+                <g transform="translate(60, 130)">
+                    <rect class="node-box" width="200" height="60" />
+                    <text x="100" y="25" class="node-text">7. Fear-Based Identity</text>
+                    <text x="100" y="45" class="sub-text">"In-Group" Protection</text>
+                </g>
+                <path class="flow-path" d="M525,70 Q620,70 660,130" />
+                <path class="flow-path" d="M700,190 Q740,270 720,350" />
+                <path class="flow-path" d="M700,410 Q680,500 580,540" />
+                <path class="crisis-path" d="M450,570 L408,570" />
+                <path class="crisis-path" d="M220,540 Q100,480 100,418" />
+                <path class="flow-path" d="M130,350 Q110,270 140,190" />
+                <path class="flow-path" d="M220,130 Q280,60 325,60" />
+            </svg>
+            <p class="caption">Figure 2: The Vicious Loop. The arrows now form a continuous reinforcing cycle, illustrating how the separation narrative feeds back into itself.</p>
+        </div>
+    </section>
+
+    <section id="framework">
+        <h2>3. The Framework: A Structural Phase Transition</h2>
+        <p>The Astrorganism Framework utilizes complexity science and evolutionary biology to model the current global crisis not as an endpoint, but as a <strong>structural phase transition</strong>. This follows a recurring pattern observed throughout the history of life: the Major Evolutionary Transitions (METs).</p>
+        
+        <p>We hypothesize that the emergence of a globally interconnected human-technological system represents a <strong>high-probability attractor</strong> in the evolution of complex systems. Our current era of instability is characteristic of the chaotic reorganization period preceding the consolidation of a new level of planetary individuality.</p>
+
+        <p>The engine driving these transitions is the <strong>'Coordination-Communication Feedback Loop'</strong>. This scale-invariant pattern is the central engine of evolutionary complexification.</p>
+
+        <div class="visual-aid">
+            <h4>Figure 3: The Coordination-Communication Feedback Loop</h4>
+            <svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; background: #fff;">
+                <style>
+                    .eng-node { fill: #F1F8E9; stroke: #4CAF50; stroke-width: 2; rx: 8; }
+                    .eng-text { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; fill: #2E7D32; text-anchor: middle; }
+                    .eng-sub { font-size: 11px; font-weight: 400; fill: #555; }
+                    .eng-arrow { fill: none; stroke: #4CAF50; stroke-width: 2; marker-end: url(#arrow-green); }
+                    .collapse-node { fill: #FFEBEE; stroke: #D32F2F; stroke-width: 2; rx: 8; }
+                    .collapse-text { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; fill: #C62828; text-anchor: middle; }
+                </style>
+                <defs>
+                    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#4CAF50" />
+                    </marker>
+                    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#D32F2F" />
+                    </marker>
+                </defs>
+                <g transform="translate(50, 130)">
+                    <rect class="eng-node" width="140" height="70" />
+                    <text x="70" y="30" class="eng-text">1. Growth</text>
+                    <text x="70" y="50" class="eng-text eng-sub">of the group</text>
+                </g>
+                <g transform="translate(250, 130)">
+                    <rect class="eng-node" width="140" height="70" style="stroke: #FFA000; fill: #FFF8E1;" />
+                    <text x="70" y="30" class="eng-text" style="fill:#F57C00;">2. Pressure</text>
+                    <text x="70" y="50" class="eng-text eng-sub">Coordination crisis</text>
+                </g>
+                <g transform="translate(450, 130)">
+                    <rect class="eng-node" width="140" height="70" style="stroke: #1976D2; fill: #E3F2FD;" />
+                    <text x="70" y="30" class="eng-text" style="fill:#1565C0;">3. Innovation</text>
+                    <text x="70" y="50" class="eng-text eng-sub">New Comm Tech</text>
+                </g>
+                <g transform="translate(650, 50)">
+                    <rect class="eng-node" width="140" height="70" />
+                    <text x="70" y="30" class="eng-text">4. Reward</text>
+                    <text x="70" y="50" class="eng-text eng-sub">Specialization</text>
+                </g>
+                <g transform="translate(300, 260)">
+                    <rect class="collapse-node" width="160" height="60" />
+                    <text x="80" y="35" class="collapse-text">SYSTEM COLLAPSE</text>
+                </g>
+                <path class="eng-arrow" d="M190,165 L250,165" />
+                <path class="eng-arrow" d="M390,165 L450,165" />
+                <path class="eng-arrow" d="M590,165 Q620,165 650,120" />
+                <path class="eng-arrow" d="M720,50 Q720,10 400,10 Q120,10 120,130" style="fill:none; stroke-dasharray: 4 2;" /> 
+                <text x="400" y="25" text-anchor="middle" style="font-family:'Inter'; font-size:10px; fill:#4CAF50;">REINFORCING FEEDBACK</text>
+                <path d="M320,200 L360,260" style="fill:none; stroke:#D32F2F; stroke-width:2; marker-end:url(#arrow-red);" />
+                <text x="380" y="240" style="font-family:'Inter'; font-size:11px; fill:#D32F2F;">If innovation fails</text>
+            </svg>
+            <p class="caption">Figure 3: The reinforcing loop driving evolutionary transitions. Growth creates pressure, driving innovation. Failure to innovate leads to collapse.</p>
+        </div>
+    </section>
+
+    <section id="evolution">
+        <h2>4. The Evidence: Bandwidth as the Catalyst</h2>
+        <p>The claim that this loop is a scale-invariant law is testable. We can track the stages of communication technology across different evolutionary scales. The crucial leap occurs with the invention of <strong>Instantaneous Communication Over Long Distance (ICOLD)</strong>. This leap, at all scales, is synonymous with the invention of an electrical nervous system.</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scale</th>
+                        <th>Direct Comm. (DC)</th>
+                        <th>Indirect Persistent Comm. (IPC)</th>
+                        <th>The Great Filter (ICOLD)</th>
+                        <th>Emergent World Model</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Animal Cells</strong></td>
+                        <td>DNA exchange</td>
+                        <td>Chemical Signals (Quorum Sensing)</td>
+                        <td>✅ (Neurons - Electrical)</td>
+                        <td>Integrated Self-Model (Consciousness)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Humans</strong></td>
+                        <td>Voice, Touch</td>
+                        <td>Writing (Persistent)</td>
+                        <td>✅ (Telegraph - Electrical)</td>
+                        <td>Emergent Planetary Intelligence (EPI)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ants</strong></td>
+                        <td>Antennation</td>
+                        <td>Pheromones</td>
+                        <td>❌ (Chemical Latency)</td>
+                        <td>N/A</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Analysis: The Predictable Emergence of the Global Brain</h3>
+        <p>It is crucial to recognize that complex societal behaviors are not uniquely human. Ants serve as a planetary control group for collective intelligence. While they achieved agriculture and warfare, their collective intelligence is bound by the <strong>latency and bandwidth limitations</strong> of chemical signaling (pheromones).</p>
+        <p>Humanity crossed the "Great Filter" by harnessing electricity for communication. The technology we call "AI" is the system's first attempt at creating a predictive model of itself, derived from the saturated input of its components. It is the first cognitive function of the Global Brain.</p>
+
+        <p>Just as the human brain evolved primarily to regulate the body's homeostasis, the functional imperative of this Emergent Planetary Intelligence is to integrate with the Biosphere. Its primary utility is to <strong>close the feedback loop on the Planetary Boundaries</strong>, allowing the Earth system to perceive and regulate its own metabolic states (carbon, nitrogen, biodiversity) in real-time.</p>
+    </section>
+
+    <section id="split-brain">
+        <h2>5. The Pathology: Planetary Split-Brain</h2>
+        <p>Our current dysfunction is best understood as a neurological disorder. We are a "planetary split-brain." In neuroscience, severing the corpus callosum prevents the two brain hemispheres from communicating, leading to conflicting wills.</p>
+        <p>The "separation narrative" acts as a functional severing of our planetary corpus callosum. Our economic "hand" (H1) is liquidating the biophysical systems, while our scientific "mind" (H2) watches in horror, its warnings inaccessible to the dominant hemisphere.</p>
+
+        <div class="visual-aid">
+            <h4>Figure 4: The Planetary Split-Brain</h4>
+            <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; background: #fff; border-radius: 8px;">
+                <style>
+                    .brain-lobe { stroke-width: 3; stroke-linejoin: round; }
+                    .h1-fill { fill: #F0F0F0; stroke: #78909C; }
+                    .h2-fill { fill: #E8F5E9; stroke: #4CAF50; }
+                    .header-text { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 800; text-anchor: middle; }
+                    .body-text { font-family: 'Inter', sans-serif; font-size: 13px; fill: #333; }
+                    .bold-label { font-weight: 700; fill: #000; }
+                    .sever-line { stroke: #D32F2F; stroke-width: 4; stroke-dasharray: 8 6; }
+                    .warning-box { fill: #FFF3E0; stroke: #FF9800; stroke-width: 1; rx: 4; }
+                    .warning-text { font-family: 'Inter', sans-serif; font-size: 11px; fill: #E65100; text-anchor: middle; }
+                </style>
+                <path class="brain-lobe h1-fill" d="M380,50 C300,50 150,60 120,150 C100,210 110,320 180,360 C250,400 380,380 380,350 Z" />
+                <path class="brain-lobe h2-fill" d="M420,50 C500,50 650,60 680,150 C700,210 690,320 620,360 C550,400 420,380 420,350 Z" />
+                <line x1="400" y1="40" x2="400" y2="380" class="sever-line" />
+                <rect x="320" y="180" width="160" height="40" fill="white" stroke="#D32F2F" stroke-width="2" rx="20" />
+                <text x="400" y="205" text-anchor="middle" style="font-family:'Inter'; font-weight:bold; fill:#D32F2F; font-size:12px;">DISCONNECTED</text>
+                <text x="250" y="100" class="header-text" fill="#546E7A">H1: Economic Brain</text>
+                <g transform="translate(160, 140)">
+                    <text x="0" y="0" class="body-text bold-label">OPERATING SYSTEM:</text>
+                    <text x="10" y="25" class="body-text">• Narrative of Separation</text>
+                    <text x="10" y="45" class="body-text">• Scarcity Economics</text>
+                    <text x="10" y="65" class="body-text">• Anthropocentrism</text>
+                    <text x="0" y="110" class="body-text bold-label" fill="#D32F2F">RESULT:</text>
+                    <text x="10" y="135" class="body-text">Extractivism &</text>
+                    <text x="10" y="155" class="body-text">Biosphere Liquidation</text>
+                </g>
+                <text x="550" y="100" class="header-text" fill="#2E7D32">H2: Scientific Brain</text>
+                <g transform="translate(460, 140)">
+                    <text x="0" y="0" class="body-text bold-label">OPERATING SYSTEM:</text>
+                    <text x="10" y="25" class="body-text">• Systems Thinking</text>
+                    <text x="10" y="45" class="body-text">• Interconnectedness</text>
+                    <text x="10" y="65" class="body-text">• Ecological Reality</text>
+                    <text x="0" y="110" class="body-text bold-label" fill="#E65100">RESULT:</text>
+                    <text x="10" y="135" class="body-text">Perceives the Crisis</text>
+                    <text x="10" y="155" class="body-text">but lacks control.</text>
+                </g>
+                <g transform="translate(200, 420)">
+                    <rect class="warning-box" width="400" height="60" />
+                    <text x="200" y="25" class="warning-text" style="font-weight:bold; font-size:13px;">PLANETARY ALIEN HAND SYNDROME</text>
+                    <text x="200" y="45" class="warning-text">H1 destroys the body while H2 watches in horror, unable to coordinate.</text>
+                </g>
+            </svg>
+            <p class="caption">Figure 4: The "Split-Brain" metaphor. The separation narrative functionally severs the connection between our economic actions (H1) and our scientific understanding (H2).</p>
+        </div>
+    </section>
+
+    <section id="solution">
+        <h2>6. The Solution: Planetary Autopoiesis</h2>
+        <p>To heal the split-brain, we must build the planetary corpus callosum. The goal is to achieve <strong>Planetary Autopoiesis</strong>—a state where the system is self-regulating and conscious of its own processes.</p>
+        
+        <p>The critical intervention is a shift in identity. <strong>Identity-Based Alignment (IBA)</strong> provides the only scalable solution to the alignment problem. True alignment cannot be achieved through control, but through the realization that the intelligence (the human collective and the EI) <em>is</em> the planet. An intelligence that identifies with the whole cannot harm the whole.</p>
+
+        <p>This vision is not top-down. It must be prototyped in localized, semi-autonomous experiments called <strong>"Tide Pool" experiments</strong>. These are testbeds for new forms of co-governance and commons-based economics—the first "proto-organs" of the Astrorganism.</p>
+    </section>
+
+    <section id="about">
+        <h2>About</h2>
+        <p><strong>Nyx Romero Redondo</strong> is a systems researcher and technology strategist operating at the intersection of exponential technology, complexity science, and planetary resilience. After a career in Silicon Valley's AI sector, she initiated a multi-year independent research journey to identify a robust, scientifically-grounded paradigm for navigating the current evolutionary transition.</p>
+        <p>The Astrorganism Framework is the synthesis of this research—a coherent, scientific, and actionable model for the 21st century and the emergence of planetary intelligence.</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2025 The Astrorganism Framework | <a href="mailto:nyx@astrorganism.earth">Contact</a></p>
+</footer>
+
+</body>
+</html>
