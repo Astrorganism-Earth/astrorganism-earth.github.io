@@ -1,0 +1,2 @@
+# Zero-VPN China-safe first-party telemetry relay to iami.earth (zero IP stored, honors DNT/GPC)
+/api/beacon  https://iami.earth/api/beacon  200!
