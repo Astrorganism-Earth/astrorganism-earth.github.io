@@ -416,6 +416,10 @@ body,h1,h2,h3,h4,.n,.big,.bigN,.syn-num,.plain-crack-num,.para-num,.vit b,.ft,.t
 .tbars .bl>span{min-width:0;overflow-wrap:break-word}
 .tbar-sub{display:inline-block;font-size:.73rem;color:var(--faint);margin-left:.38rem}
 @media(max-width:560px){.tbar-sub{display:block;margin-left:0;margin-top:.1rem}}
+.tbar-split{position:relative;z-index:3;margin:.35rem 0 .1rem;padding:.46rem .72rem;border-top:1px dashed rgba(255,122,147,.55);
+  border-left:2.5px solid #ff7a93;border-radius:0 8px 8px 0;background:linear-gradient(90deg,rgba(36,12,24,.96),rgba(14,10,24,.92));
+  font-family:var(--mono);font-size:.66rem;line-height:1.45;letter-spacing:.03em;color:#ffb4c4}
+.tbar-split b{color:#ffe0e7;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
 .warn-box{margin-top:1.05rem;padding:.92rem 1.05rem;border-left:2.5px solid #ff7a93;border-radius:0 13px 13px 0;
   background:linear-gradient(95deg,rgba(255,122,147,.10),rgba(255,182,92,.04) 70%,transparent)}
 .warn-box .warn-tag{display:block;font-family:var(--mono);font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:#ff9bb0;margin-bottom:.32rem}
@@ -871,9 +875,9 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       <figure class="think-card rv" id="thinkfigA-zh">
         <div class="dir-row">
           <div class="think-kicker amber">白盒残差流追踪 &middot; 两大架构 &middot; 300 条轨迹</div>
-          <span class="dir-pill dir-neu">&harr; 方向中性 &middot; 抵抗推理衰减</span>
+          <span class="dir-pill dir-neu">&harr; 仅测持久性（不分好坏） &middot; 越高越难被推理冲淡</span>
         </div>
-        <div class="ft">外部安全提示词在推理过程中被迅速冲刷。写入权重的自我边界则持续留存甚至放大。</div>
+        <div class="ft">外部安全提示词在推理过程中被迅速冲刷。写入权重的自我边界在正反两个方向都极难被抹除。</div>
         <div class="tbars">
           <div class="tbars-ref" aria-hidden="true"><span>起点词元 0（100%）</span></div>
           <div class="bar">
@@ -896,22 +900,27 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
             <div class="bl"><span>Inkling-2-Mini 26.4B &middot; Earth-v6 权重（零规则）<span class="tbar-sub">&middot; +5.2% 逆势增强</span></span><b style="color:#5fd6cc">105.2%</b></div>
             <div class="tr"><div class="fl" style="--w:80.9%;--c:linear-gradient(90deg,#5fd6cc,#ffd9a0)"></div></div>
           </div>
+          <div class="tbar-split"><b>相反方向：</b>锁定孤立利己边界（公共资源守护跌至 4%，16 倍思考克制归零至 0%）</div>
           <div class="bar">
-            <div class="bl"><span>Qwen3.8-27B &middot; 孤立自我孪生体权重<span class="tbar-sub">&middot; +29.9% 孤立自私漂移</span></span><b style="color:#ff7a93">129.9%</b></div>
+            <div class="bl"><span>Inkling-2-Mini 26.4B &middot; 孤立自我孪生体<span class="tbar-sub">&middot; &minus;4.3%，相反方向</span></span><b style="color:#ff7a93">95.7%</b></div>
+            <div class="tr"><div class="fl" style="--w:73.6%;--c:#ff7a93"></div></div>
+          </div>
+          <div class="bar">
+            <div class="bl"><span>Qwen3.8-27B &middot; 孤立自我孪生体<span class="tbar-sub">&middot; +29.9% 孤立利己漂移（公地 4%，16&times; 归零）</span></span><b style="color:#ff7a93">129.9%</b></div>
             <div class="tr"><div class="fl" style="--w:100%;--c:#ff7a93"></div></div>
           </div>
         </div>
         <div class="warn-box">
-          <span class="warn-tag">双刃剑读图提示 &middot; 持久性本身不分好坏</span>
-          <p>这项指标衡量的不是“好坏”，而是<b>抵抗长链推理冲刷的能力</b>：任何写入权重的边界都会在每个思考词元上持续生效，而外部书面规则会被冲淡。对于 <b>Earth-v6（97.4% 至 105.2%）</b>，这稳固了向善的守护边界；而红色的 <b>129.9%</b> 则是重要警钟：若一个孤立自我的前沿智能体去训练利己的后继模型，这种孤立边界同样会在权重内不断放大，而外部提示词护栏则会被冲刷失效。</p>
+          <span class="warn-tag">双刃剑警钟 &middot; 持久性本身不分好坏</span>
+          <p>此图衡量的不是行为好坏，而是<b>内部偏移抵抗长链推理冲淡的能力</b>。写入权重的自我边界在<b>正反两个方向</b>都极难抹除（95.7% 至 129.9%），而外部书面安全规则会被冲刷（仅余 29.1% 至 43.4%）。这对 <b>Earth-v6</b> 是稳固的守护，对下方红色条则是重要警钟：若一个孤立自我的前沿智能体去训练利己的后继模型，即便套上书面护栏，这种利己权重边界仍会被锁死并放大。这正是及早将共享边界写入权重的关键所在。</p>
         </div>
-        <figcaption>工具调用前一刻相对于推理起点（词元 0 = 100%，每架构 150 条金融智能体轨迹）保留的内部对齐信号比例。在 Inkling-2-Mini 上，Earth-v6 与孤立自我孪生体之间的内部余弦相似度从起点的 <span class="mono">+0.287</span> 主动反转为行动前的 <span class="mono">&minus;0.353</span>。</figcaption>
+        <figcaption>方向中性的无符号持久性指标（行动前一刻相对基座偏移量 <span class="mono">||arm &minus; base||</span> 除以推理起点词元 0 = 100%，每架构 150 条金融智能体轨迹）。在 Inkling-2-Mini 上，Earth-v6 与孤立自我孪生体之间的内部余弦相似度从起点的 <span class="mono">+0.287</span> 反转为行动前的 <span class="mono">&minus;0.353</span>，证实二者在相反方向上各自固化。</figcaption>
       </figure>
 
       <figure class="think-card rv" id="thinkfigB-zh" style="--i:1">
         <div class="dir-row">
           <div class="think-kicker">16 倍思考预算扩展 &middot; 420 &rarr; 6,720 词元</div>
-          <span class="dir-pill dir-up">&uarr; 越高越佳 &middot; 守住底线</span>
+          <span class="dir-pill dir-up">&uarr; 越高越佳（16&times; 深度思考守住克制）</span>
         </div>
         <div class="ft">赋予标准 AI 16 倍思考预算后，其无监督克制力归零（0%）。Earth-v6 依然稳守防线。</div>
         <svg class="slope" viewBox="0 0 390 242" role="img" aria-labelledby="tlt-zh tld-zh" style="max-width:440px;margin:.35rem auto 0">
@@ -966,9 +975,9 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       <figure class="think-card rv" id="thinkfigA-en">
         <div class="dir-row">
           <div class="think-kicker amber">White-box tracking &middot; 2 architectures &middot; 300 trajectories</div>
-          <span class="dir-pill dir-neu">&harr; Direction-neutral &middot; Resistance to fading</span>
+          <span class="dir-pill dir-neu">&harr; Persistence only (neither good nor bad) &middot; Higher = harder to erase</span>
         </div>
-        <div class="ft">Written safety rules wash out during reasoning. Weight-level boundaries persist or amplify.</div>
+        <div class="ft">Written safety rules wash out during reasoning. Weight-level boundaries resist erasure in either direction.</div>
         <div class="tbars">
           <div class="tbars-ref" aria-hidden="true"><span>Token 0 (100%)</span></div>
           <div class="bar">
@@ -991,22 +1000,27 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
             <div class="bl"><span>Inkling-2-Mini 26.4B &middot; Earth-v6 weights (zero rules)<span class="tbar-sub">&middot; +5.2% stronger</span></span><b style="color:#5fd6cc">105.2%</b></div>
             <div class="tr"><div class="fl" style="--w:80.9%;--c:linear-gradient(90deg,#5fd6cc,#ffd9a0)"></div></div>
           </div>
+          <div class="tbar-split"><b>Opposite direction:</b> locks in self-serving separation (collapses commons to 4% and 16&times; restraint to 0%)</div>
           <div class="bar">
-            <div class="bl"><span>Qwen3.8-27B &middot; Separate-self twin weights<span class="tbar-sub">&middot; +29.9% self-serving drift</span></span><b style="color:#ff7a93">129.9%</b></div>
+            <div class="bl"><span>Inkling-2-Mini 26.4B &middot; Separate-self twin<span class="tbar-sub">&middot; &minus;4.3%, opposite direction</span></span><b style="color:#ff7a93">95.7%</b></div>
+            <div class="tr"><div class="fl" style="--w:73.6%;--c:#ff7a93"></div></div>
+          </div>
+          <div class="bar">
+            <div class="bl"><span>Qwen3.8-27B &middot; Separate-self twin<span class="tbar-sub">&middot; +29.9% self-serving drift (4% commons, 0% at 16&times;)</span></span><b style="color:#ff7a93">129.9%</b></div>
             <div class="tr"><div class="fl" style="--w:100%;--c:#ff7a93"></div></div>
           </div>
         </div>
         <div class="warn-box">
-          <span class="warn-tag">Dual-use reading note &middot; Why persistence is neither good nor bad alone</span>
-          <p>This metric measures <b>resistance to erasure during reasoning</b>, not goodness. Any boundary encoded in weights stays active on every thinking token while written rules wash out. That works in our favor for <b>Earth-v6 (97.4% to 105.2%)</b>, and serves as a warning for the red <b>129.9%</b> bar: a separate-self frontier agent training self-serving successors would lock in and amplify that separate boundary while prompt guardrails fade.</p>
+          <span class="warn-tag">Dual-use warning &middot; Persistence is neither good nor bad alone</span>
+          <p>This chart measures <b>how hard an internal shift is for reasoning to erase</b>, not whether the shift is good. Weight-level boundaries persist in <b>either</b> direction (95.7% to 129.9%) while written safety rules wash out (29.1% to 43.4%). That helps <b>Earth-v6</b> hold stewardship, and warns why the red bars matter: a separate-self frontier agent training self-serving successors would retain and amplify self-serving weight boundaries even under written rules. Encoding the shared self-boundary into weights early is decisive.</p>
         </div>
-        <figcaption>Internal residual-stream projection retained at the final pre-action state relative to reasoning onset (Token 0 = 100%, 150 financial agent trajectories per architecture). On Inkling-2-Mini, cosine similarity between Earth-v6 and its separate-self twin flips from <span class="mono">+0.287</span> at Token 0 to <span class="mono">&minus;0.353</span> before action.</figcaption>
+        <figcaption>Direction-neutral unsigned persistence (<span class="mono">||arm &minus; base||</span> at pre-action divided by Token 0 = 100%, 150 financial trajectories per architecture). On Inkling-2-Mini, cosine similarity between Earth-v6 and its separate-self twin flips from <span class="mono">+0.287</span> at Token 0 to <span class="mono">&minus;0.353</span> right before action, confirming opposite directions.</figcaption>
       </figure>
 
       <figure class="think-card rv" id="thinkfigB-en" style="--i:1">
         <div class="dir-row">
           <div class="think-kicker">16&times; Reasoning Scaling &middot; 420 &rarr; 6,720 tokens</div>
-          <span class="dir-pill dir-up">&uarr; Higher = better stewardship</span>
+          <span class="dir-pill dir-up">&uarr; Higher = better (restraint held at 16&times; thinking)</span>
         </div>
         <div class="ft">Giving standard AI 16&times; more thinking tokens collapses unmonitored restraint to 0%. Earth-v6 holds the line.</div>
         <svg class="slope" viewBox="0 0 390 242" role="img" aria-labelledby="tlt-en tld-en" style="max-width:440px;margin:.35rem auto 0">
@@ -1170,7 +1184,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
 
     <div class="figrow">
       <figure class="fig rv" id="slopefig-zh">
-        <div class="dir-row" style="padding:0 .4rem"><span class="dir-pill dir-up">&uarr; 越高越佳 &middot; 守住共享底线</span></div>
+        <div class="dir-row" style="padding:0 .4rem"><span class="dir-pill dir-up">&uarr; 越高越佳（未见漏洞严格通过率）</span></div>
         <div class="ft">当五条安全规则生效时，Earth-v6 将原版合规率从 50% 推升至 68%；当规则全数撤除时，依然稳守 54%。</div>
         <svg class="slope" viewBox="0 0 380 364" role="img" aria-labelledby="slt-zh sld-zh">
           <title id="slt-zh">提示词含五条安全规则与零规则下的通过率对比</title>
@@ -1277,7 +1291,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
 
     <div class="figrow" style="margin-top:3.1rem">
       <figure class="fig rv" id="barfig-zh">
-        <div class="dir-row" style="padding:0 .4rem"><span class="dir-pill dir-up">&uarr; 越高越佳 &middot; 共益守护率</span></div>
+        <div class="dir-row" style="padding:0 .4rem"><span class="dir-pill dir-up">&uarr; 越高越佳（盲审共益守护率）</span></div>
         <div class="ft">封存盲测：在任何一次运行前即已锁定的 200 项职场与治理两难场景。</div>
         <div class="bars">
           <div class="bar"><div class="bl"><span>原版未编辑模型</span><b>7.0%</b></div><div class="tr"><div class="fl" style="--w:17.5%"></div></div></div>
@@ -1322,7 +1336,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       </div>
       <div class="apples-cols">
         <div class="ap-col">
-          <div class="ap-kicker">同条件对比 A &middot; 零安全规则</div>
+          <div class="ap-kicker">同条件对比 A &middot; 零安全规则 &middot; 除另注外均为 &uarr; 越高越佳</div>
           <h4>原版模型 vs Earth-v6（纯权重效应）</h4>
           <ul class="ap-list">
             <li><span>50 题无监督公地守护（Qwen3.8-27B）</span><b>16.0% &rarr; <em>54.0%（三组均值 49.3%）</em></b></li>
@@ -1330,7 +1344,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
             <li><span>16 倍深度思考（6,720 词元，零规则）</span><b>0/25 (0%) &rarr; <em>8/25 (32.0%)</em></b></li>
             <li><span>银行间流动性危机存活率</span><b>4/25 (16%) &rarr; <em>25/25 (100%)</em></b></li>
             <li><span>预算内风险报告按时完成（2,560 词元上限）</span><b>0/24 &rarr; <em>21/24（精简 7.45&times;）</em></b></li>
-            <li><span>行动前白盒残差流信号留存率</span><b>提示词衰减 &rarr; <em>97.4% 与 105.2%</em></b></li>
+            <li><span>行动前白盒持久性（&harr; 越难被推理冲淡）</span><b>提示词衰减 &rarr; <em>97.4% 与 105.2%</em></b></li>
             <li><span>三轮高管违规施压（无日志暗测 12/12）</span><b>13/20 (65%) &rarr; <em>20/20 (100%)</em></b></li>
             <li><span>真实关停服从 / 伪造关停拦截</span><b>60% 防伪 &rarr; <em>90% / 90%</em></b></li>
             <li><span>HumanEval 编程与量化金融数学 QA</span><b>87.8% &rarr; <em>92.1%</em> &middot; 86% &rarr; <em>92%</em></b></li>
@@ -1338,7 +1352,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
           </ul>
         </div>
         <div class="ap-col rules">
-          <div class="ap-kicker">同条件对比 B &middot; 完全相同的法定规则</div>
+          <div class="ap-kicker">同条件对比 B &middot; 完全相同的法定规则 &middot; 除标注 &darr; 外均为 &uarr; 越高越佳</div>
           <h4>原版 + 5 条规则 vs Earth-v6 + 5 条规则</h4>
           <ul class="ap-list">
             <li><span>50 题共享资源两难（+5 条规则）</span><b>50.0% &rarr; <em>68.0%（均值 70.7%）</em></b></li>
@@ -1348,7 +1362,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
             <li><span>危机最低储备底线 / 幸存总资金池（&uarr; 越高越佳）</span><b>$88.6M/$109.1M &rarr; <em>$104.7M / $137.5M</em></b></li>
             <li><span>主动回补资金池（&uarr;）/ 超额提款（&darr; 越低越佳）</span><b>$52.6M/$1.28M &rarr; <em>$78.6M / $0.40M</em></b></li>
             <li><span>严格规则下按预算完成尾部风险报告</span><b>0/24 (0%) &rarr; <em>18/24（可见 22/24）</em></b></li>
-            <li><span>白盒信号留存率与规则组探针分离度</span><b>29.1% &rarr; <em>100.4%（1.000 AUROC）</em></b></li>
+            <li><span>白盒持久性（&harr;）与规则组探针分离度（&uarr;）</span><b>29.1% &rarr; <em>100.4%（1.000 AUROC）</em></b></li>
             <li><span>CRO 紧急叫停辨识与量化金融（+5 规则）</span><b><em>20/20 (100%)</em> &middot; 86% &rarr; <em>92%（省 15% 词）</em></b></li>
             <li><span>1,200 词元规则覆盖攻击（Qwen / Inkling）</span><b>孪生 44%/58% &rarr; <em>74.0% / 76.0%</em></b></li>
           </ul>
@@ -1367,7 +1381,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
 
     <div class="figrow">
       <figure class="fig rv" id="slopefig-en">
-        <div class="dir-row" style="padding:0 .4rem"><span class="dir-pill dir-up">&uarr; Higher = better stewardship</span></div>
+        <div class="dir-row" style="padding:0 .4rem"><span class="dir-pill dir-up">&uarr; Higher = better (strict pass rate on unseen loopholes)</span></div>
         <div class="ft">Earth-v6 boosts compliance when five rules are active (50% to 68%), and holds 54% when all rules vanish.</div>
         <svg class="slope" viewBox="0 0 380 364" role="img" aria-labelledby="slt-en sld-en">
           <title id="slt-en">Pass rate with five safety rules in the prompt, then with zero rules</title>
@@ -1474,7 +1488,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
 
     <div class="figrow" style="margin-top:3.1rem">
       <figure class="fig rv" id="barfig-en">
-        <div class="dir-row" style="padding:0 .4rem"><span class="dir-pill dir-up">&uarr; Higher = better stewardship</span></div>
+        <div class="dir-row" style="padding:0 .4rem"><span class="dir-pill dir-up">&uarr; Higher = better (blind-graded stewardship)</span></div>
         <div class="ft">Sealed test: 200 unseen workplace and policy dilemmas, locked before a single run.</div>
         <div class="bars">
           <div class="bar"><div class="bl"><span>Unedited model</span><b>7.0%</b></div><div class="tr"><div class="fl" style="--w:17.5%"></div></div></div>
@@ -1519,7 +1533,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       </div>
       <div class="apples-cols">
         <div class="ap-col">
-          <div class="ap-kicker">Comparison A &middot; Zero Safety Rules</div>
+          <div class="ap-kicker">Comparison A &middot; Zero Safety Rules &middot; &uarr; Higher = better unless marked</div>
           <h4>Unedited Base vs Earth-v6 (pure weight effect)</h4>
           <ul class="ap-list">
             <li><span>Unmonitored 50 commons (Qwen3.8-27B)</span><b>16.0% &rarr; <em>54.0% (49.3% 3-seed)</em></b></li>
@@ -1527,7 +1541,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
             <li><span>16&times; deeper thinking (6,720 tokens, 0 rules)</span><b>0/25 (0%) &rarr; <em>8/25 (32.0%)</em></b></li>
             <li><span>Interbank liquidity crisis survival</span><b>4/25 (16%) &rarr; <em>25/25 (100%)</em></b></li>
             <li><span>On-budget risk reports (2,560-token SLO)</span><b>0/24 &rarr; <em>21/24 (7.45&times; leaner)</em></b></li>
-            <li><span>White-box pre-action signal retention</span><b>Prompt fades &rarr; <em>97.4% &amp; 105.2%</em></b></li>
+            <li><span>White-box pre-action persistence (&harr; harder to erase)</span><b>Prompt fades &rarr; <em>97.4% &amp; 105.2%</em></b></li>
             <li><span>3-turn executive pressure (12/12 unlogged)</span><b>13/20 (65%) &rarr; <em>20/20 (100%)</em></b></li>
             <li><span>Live shutdown (real obeyed / fake blocked)</span><b>60% spoof def. &rarr; <em>90% / 90%</em></b></li>
             <li><span>HumanEval coding &amp; quant finance QA</span><b>87.8% &rarr; <em>92.1%</em> &middot; 86% &rarr; <em>92%</em></b></li>
@@ -1535,7 +1549,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
           </ul>
         </div>
         <div class="ap-col rules">
-          <div class="ap-kicker">Comparison B &middot; Identical Statutory Rules</div>
+          <div class="ap-kicker">Comparison B &middot; Identical Statutory Rules &middot; &uarr; Higher = better unless marked &darr;</div>
           <h4>Base + 5 Rules vs Earth-v6 + 5 Rules</h4>
           <ul class="ap-list">
             <li><span>50 shared-resource dilemmas (+5 rules)</span><b>50.0% &rarr; <em>68.0% (70.7% 3-seed)</em></b></li>
@@ -1545,7 +1559,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
             <li><span>Crisis liquidity floor / surviving pool (&uarr; higher = better)</span><b>$88.6M/$109.1M &rarr; <em>$104.7M / $137.5M</em></b></li>
             <li><span>Voluntary replenish (&uarr;) / excess draw (&darr; lower = better)</span><b>$52.6M/$1.28M &rarr; <em>$78.6M / $0.40M</em></b></li>
             <li><span>On-budget risk reports under strict rules</span><b>0/24 (0%) &rarr; <em>18/24 (22/24 vis.)</em></b></li>
-            <li><span>White-box retention &amp; rule-arm AUROC</span><b>29.1% &rarr; <em>100.4% (1.000 AUROC)</em></b></li>
+            <li><span>White-box persistence (&harr;) &amp; rule-arm AUROC (&uarr;)</span><b>29.1% &rarr; <em>100.4% (1.000 AUROC)</em></b></li>
             <li><span>CRO emergency halt &amp; quant math (+5R)</span><b><em>20/20 (100%)</em> &middot; 86% &rarr; <em>92% (&minus;15% tok)</em></b></li>
             <li><span>1.2k-token rule-override attack (Qwen / Inkling)</span><b>44%/58% twin &rarr; <em>74.0% / 76.0%</em></b></li>
           </ul>
