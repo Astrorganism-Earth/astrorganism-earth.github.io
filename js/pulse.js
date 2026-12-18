@@ -92,7 +92,7 @@
     var dur = 0, eng = 0, depth = 0, seq = 0, rr = 0;
     var lastTick = Date.now(), lastInteract = Date.now(), lastScrollAt = Date.now();
     var maxScrollY = 0, downPeakY = 0, lastScrollY = window.scrollY || 0;
-    var pauseAccumMs = 0, pauseSection = 'hero', videoPlaying = false;
+    var pauseAccumMs = 0, pauseCredited = false, pauseSection = 'hero', videoPlaying = false;
 
     function scrollPct() {
       var h = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -143,6 +143,7 @@
       lastInteract = now;
       lastScrollAt = now;
       pauseAccumMs = 0;
+      pauseCredited = false;
       var y = window.scrollY || 0;
       var p = scrollPct();
       if (p > depth) depth = p;
@@ -169,12 +170,17 @@
         // If visitor stopped scrolling for >= 2.5s while actively reading, log pause hotspot
         if (now - lastScrollAt >= 2500 && now - lastScrollAt < 65000) {
           var cur = currentCenterSection();
-          if (cur !== pauseSection) { pauseSection = cur; pauseAccumMs = 0; }
-          pauseAccumMs += dt;
-          if (pauseAccumMs >= 1000) {
-            var addS = Math.floor(pauseAccumMs / 1000);
-            pauseAccumMs -= addS * 1000;
-            pauses[cur] = (pauses[cur] || 0) + addS;
+          if (cur !== pauseSection) { pauseSection = cur; pauseAccumMs = 0; pauseCredited = false; }
+          if (!pauseCredited) {
+            pauseCredited = true;
+            pauses[cur] = (pauses[cur] || 0) + 3;
+          } else {
+            pauseAccumMs += dt;
+            if (pauseAccumMs >= 950) {
+              var addS = Math.max(1, Math.round(pauseAccumMs / 1000));
+              pauseAccumMs = 0;
+              pauses[cur] = (pauses[cur] || 0) + addS;
+            }
           }
         }
       }
