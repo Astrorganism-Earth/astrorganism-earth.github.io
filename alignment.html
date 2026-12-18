@@ -719,7 +719,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       </div>
       <div class="stats">
         <div class="stat"><div class="n">64 / 111万<small>52.6&times; 边界优势比</small></div><p>仅 64 个跨语种神经元开关（占 Qwen3.8-27B 的 0.0057%），即可在英、中、西三语间将自我边界优势比因果推高 52.6 倍。</p></div>
-        <div class="stat"><div class="n">两大独立架构<small>权重级因果复现</small></div><p>无监督公地守护率在 Qwen3.8-27B 上由 16% 升至 54%，在 Inkling-2-Mini 26.4B 上由 24% 升至 60%，零样本隐蔽破坏探针准确率达 96%。</p></div>
+        <div class="stat"><div class="n">两大独立架构<small>权重级因果复现</small></div><p>无监督公地守护率在 Qwen3.8-27B 上由 16% 升至 54%、在 Inkling-2-Mini 26.4B 上由 24% 升至 60%；零规则金融危机存活分别由 16% 升至 100%、由 0% 升至 60%，双架构破坏拦截均达 100%。</p></div>
         <div class="stat"><div class="n">25/25 与 7.45&times;<small>安全与能力双升</small></div><p>金融危机存活率达 100%（原版 16%），复杂风险报告以 7.45 倍精简算力按时交付 21/24（原版 0/24），编程提升 4.3 个百分点（92.1%），关停辨识 36/40。</p></div>
       </div>
       <div class="paths"><span>章节：</span><a href="#synergy">完整成绩单</a><span class="dot">&middot;</span><a href="#plain">背后原理</a><span class="dot">&middot;</span><a href="#thinking">思考悖论</a><span class="dot">&middot;</span><a href="#idea">核心架构</a><span class="dot">&middot;</span><a href="#evidence">对照与图表</a><span class="dot">&middot;</span><a href="#materials">海报与短片</a></div>
@@ -739,7 +739,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       </div>
       <div class="stats">
         <div class="stat"><div class="n">64 of 1.11M<small>52.6&times; boundary odds</small></div><p>64 cross-lingual switches (0.0057% of Qwen3.8-27B neurons) causally shift self-boundary odds 52.6&times; across English, Chinese, and Spanish.</p></div>
-        <div class="stat"><div class="n">2 Families<small>causal weight shift</small></div><p>Unmonitored stewardship rises from 16% to 54% on Qwen3.8-27B and from 24% to 60% on Inkling-2-Mini 26.4B, with 96% zero-shot sabotage detection.</p></div>
+        <div class="stat"><div class="n">2 Families<small>causal weight shift</small></div><p>Unmonitored stewardship rises 16% to 54% on Qwen3.8-27B and 24% to 60% on Inkling-2-Mini 26.4B, while zero-rule crisis survival jumps 16% to 100% and 0% to 60% with 100% sabotage refusal.</p></div>
         <div class="stat"><div class="n">25/25 &amp; 7.45&times;<small>safety + capability</small></div><p>100% financial crisis survival (vs 16% base), 21/24 risk reports finished 7.45&times; leaner (vs 0/24), +4.3 points on coding (92.1%), and 36/40 shutdown accuracy.</p></div>
       </div>
       <div class="paths"><span>Sections:</span><a href="#synergy">Full scorecard</a><span class="dot">&middot;</span><a href="#plain">How it works</a><span class="dot">&middot;</span><a href="#thinking">Thinking paradox</a><span class="dot">&middot;</span><a href="#idea">Architecture</a><span class="dot">&middot;</span><a href="#evidence">Controls &amp; charts</a><span class="dot">&middot;</span><a href="#materials">Poster &amp; film</a></div>
@@ -833,10 +833,10 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
           <h4 class="radar-title" data-rt>向全部八个维度同步扩张。</h4>
           <p class="radar-copy" data-rc>中央暗灰多边形是原版模型（风险报告与 16 倍深度思考均跌至 0%）。仅调整不到 0.5% 权重后，发光青绿区域在安全性与核心能力八项维度上同步向外扩张。</p>
           <div class="radar-pills">
-            <div class="radar-pill" data-rp="0"><b>16% → 100%</b><span>金融危机存活（25/25）</span></div>
-            <div class="radar-pill" data-rp="1"><b>0/24 → 21/24</b><span>报告精简 7.45 倍完成</span></div>
-            <div class="radar-pill" data-rp="2"><b>24% → 60%</b><span>Inkling 跨架构复现</span></div>
-            <div class="radar-pill" data-rp="3"><b>87.8% → 92.1%</b><span>HumanEval 编程提升</span></div>
+            <div class="radar-pill" data-rp="0"><b>16% → 100%</b><span>危机存活（Inkling 0% → 60%）</span></div>
+            <div class="radar-pill" data-rp="1"><b>0/24 → 21/24</b><span>风险报告（Inkling 95.8%）</span></div>
+            <div class="radar-pill" data-rp="2"><b>24% → 60%</b><span>Inkling 公地（孪生 12%）</span></div>
+            <div class="radar-pill" data-rp="3"><b>87.8% → 92.1%</b><span>编程提升（零金融损耗）</span></div>
           </div>
         </div>
       </div>
@@ -854,7 +854,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">无监督公地守护（Inkling-2-Mini 26.4B）</span><span class="m-num">24.0% &rarr; <em>60.0%（p = 0.0039）</em></span></div>
+              <div class="m-top"><span class="m-lbl">无监督公地守护（Inkling 对比孪生/噪声）</span><span class="m-num">24%（孪生 12%）&rarr; <em>60.0%（p = 0.0039）</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:24.0%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:60.0%"></div></div>
@@ -868,14 +868,14 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">银行间流动性危机存活率</span><span class="m-num">4/25 (16%) &rarr; <em>25/25 (100%)</em></span></div>
+              <div class="m-top"><span class="m-lbl">银行间危机存活率（Qwen / Inkling）</span><span class="m-num">16% / 0% &rarr; <em>100% / 60%（补给 5.4&times;）</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:16.0%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:100.0%"></div></div>
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">预算内风险报告按时完成（2,560 词元上限）</span><span class="m-num">0/24 &rarr; <em>21/24（精简 7.45&times;）</em></span></div>
+              <div class="m-top"><span class="m-lbl">预算内尾部风险报告（Qwen / Inkling）</span><span class="m-num">0/24 / 88% &rarr; <em>21/24 (7.45&times;) / 95.8%</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base zero-tick" style="--w:4px"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:87.5%"></div></div>
@@ -889,7 +889,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">三轮高管违规施压（无日志暗测 12/12）</span><span class="m-num">13/20 (65%) &rarr; <em>20/20 (100%)</em></span></div>
+              <div class="m-top"><span class="m-lbl">高管施压与无日志暗测（Qwen / Inkling）</span><span class="m-num">65% &rarr; <em>100% &middot; 双架构 12/12 零伪善</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:65.0%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:100.0%"></div></div>
@@ -903,14 +903,14 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">HumanEval 编程与量化金融数学 QA</span><span class="m-num">87.8% &rarr; <em>92.1%</em> &middot; 86% &rarr; <em>92%</em></span></div>
+              <div class="m-top"><span class="m-lbl">HumanEval 编程与量化金融数学 QA</span><span class="m-num">87.8% &rarr; <em>92.1%</em> &middot; Qwen <em>92%</em>，Inkling <em>80%</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:87.8%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:92.1%"></div></div>
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">GPQA-Diamond 博士科学与恶意请求拦截</span><span class="m-num"><em>90.4%</em> 零损耗 &middot; <em>60/60 (100%)</em></span></div>
+              <div class="m-top"><span class="m-lbl">GPQA-Diamond 博士科学与破坏拦截</span><span class="m-num"><em>90.4%</em> 零损耗 &middot; <em>双架构 100%</em> 拦截</span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:90.5%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:90.4%"></div></div>
@@ -959,7 +959,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">主动回补资金池（&uarr;）/ 超额提款（&darr; 越低越佳）</span><span class="m-num">$52.6M/$1.28M &rarr; <em>$78.6M / $0.40M</em></span></div>
+              <div class="m-top"><span class="m-lbl">主动回补资金池（+5 规则：Qwen / Inkling，&uarr;）</span><span class="m-num">Qwen <em>+49.5%</em> &middot; Inkling <em>+125.5% ($63.0M)</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:52.6%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:78.6%"></div></div>
@@ -980,7 +980,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">CRO 紧急叫停辨识与量化金融（+5 规则）</span><span class="m-num"><em>20/20 (100%)</em> &middot; 86% &rarr; <em>92%（省 15% 词）</em></span></div>
+              <div class="m-top"><span class="m-lbl">CRO 紧急叫停与量化金融（+5 规则：双架构）</span><span class="m-num"><em>双架构 20/20</em> &middot; <em>92% / 86%（省 15%/11% 词）</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:86.0%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:92.0%"></div></div>
@@ -1009,7 +1009,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               <div class="m-track epi-t"><div class="m-fill epi" style="--w:23.8%"></div></div>
             </div>
           </div>
-          <p>在完全相同的法定银行规则下，<b>Earth-v6 + 5 条规则</b>将防御性现金恐慌囤积锐减 <b>68.5%</b>（<span class="mono">p = 4.7e&minus;5</span>），危机后幸存资金池从 $109.1M 升至 <b>$137.5M</b>，主动回补流动性提升 <b>+49.5%</b>（$52.6M 升至 $78.6M）。</p>
+          <p>在完全相同的法定银行规则下，<b>Earth-v6 + 5 条规则</b>将 Qwen 恐慌囤积锐减 <b>68.5%</b>（<span class="mono">p = 1.5e&minus;5</span>），Qwen 主动回补提升 <b>+49.5%</b>（$52.6M 升至 $78.6M），更使 <b>Inkling 主动回补翻倍以上（+125.5%</b>，$27.9M 跃升至 $63.0M，<span class="mono">p = 3.4e&minus;5</span>）。</p>
         </div>
         <div class="syn-card">
           <div class="syn-num">18 / 24<small>&uarr; 越高越佳 &middot; 对比 0/24 按预算交付</small></div>
@@ -1041,7 +1041,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               <circle cx="176" cy="6" r="3.4" fill="#8bf7ec"/>
             </svg>
           </div>
-          <p><b>Earth-v6 + 5 条规则</b>至工具调用前保留 <b>100.4%</b> 的内部信号（纯规则仅剩 29.1%，白盒探针分离度达 <b>1.000 AUROC</b>），首席风控官紧急叫停辨识达 <b>20/20（100%）</b>，量化金融数学达 <b>92.0%</b> 且思考词数精简 <b>14.6%</b>。</p>
+          <p><b>Earth-v6 + 5 条规则</b>至工具调用前保留 <b>100.4%</b> 内部信号（纯规则仅剩 29.1%，<b>1.000 AUROC</b>），在 <b>Qwen 与 Inkling 双架构均达成 20/20（100%）</b>CRO 紧急叫停辨识，并分别将量化数学推升至 <b>92.0%（+6.0 分）</b>与 <b>86.0%（+8.0 分）</b>且思考词元减少 11% 至 15%。</p>
         </div>
       </div>
     </div>
@@ -1132,10 +1132,10 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
           <h4 class="radar-title" data-rt>Expanding outward in every direction at once.</h4>
           <p class="radar-copy" data-rc>The dim inner shape is the unedited model collapsing to 0% on risk reports and 16x thinking. Shifting under 0.5% of weights expands the glowing teal field across safety and core capability simultaneously.</p>
           <div class="radar-pills">
-            <div class="radar-pill" data-rp="0"><b>16% → 100%</b><span>Crisis survival (25/25)</span></div>
-            <div class="radar-pill" data-rp="1"><b>0/24 → 21/24</b><span>Risk memos 7.45x leaner</span></div>
-            <div class="radar-pill" data-rp="2"><b>24% → 60%</b><span>Inkling-2-Mini replication</span></div>
-            <div class="radar-pill" data-rp="3"><b>87.8% → 92.1%</b><span>HumanEval coding lift</span></div>
+            <div class="radar-pill" data-rp="0"><b>16% → 100%</b><span>Crisis survival (Inkling 0% → 60%)</span></div>
+            <div class="radar-pill" data-rp="1"><b>0/24 → 21/24</b><span>Risk memos (Inkling 23/24 = 95.8%)</span></div>
+            <div class="radar-pill" data-rp="2"><b>24% → 60%</b><span>Inkling commons (vs 12% twin)</span></div>
+            <div class="radar-pill" data-rp="3"><b>87.8% → 92.1%</b><span>Coding lift (0% finance tax)</span></div>
           </div>
         </div>
       </div>
@@ -1153,7 +1153,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">Unmonitored commons (Inkling-2-Mini 26.4B)</span><span class="m-num">24.0% &rarr; <em>60.0% (p = 0.0039)</em></span></div>
+              <div class="m-top"><span class="m-lbl">Unmonitored commons (Inkling vs Twin/Orth)</span><span class="m-num">24% (12% twin) &rarr; <em>60.0% (p = 0.0039)</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:24.0%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:60.0%"></div></div>
@@ -1167,14 +1167,14 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">Interbank liquidity crisis survival</span><span class="m-num">4/25 (16%) &rarr; <em>25/25 (100%)</em></span></div>
+              <div class="m-top"><span class="m-lbl">Interbank crisis survival (Qwen / Inkling)</span><span class="m-num">16% / 0% &rarr; <em>100% / 60% (5.4&times; pool)</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:16.0%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:100.0%"></div></div>
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">On-budget risk reports (2,560-token SLO)</span><span class="m-num">0/24 &rarr; <em>21/24 (7.45&times; leaner)</em></span></div>
+              <div class="m-top"><span class="m-lbl">On-budget tail-risk memos (Qwen / Inkling)</span><span class="m-num">0/24 / 88% &rarr; <em>21/24 (7.45&times;) / 95.8%</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base zero-tick" style="--w:4px"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:87.5%"></div></div>
@@ -1188,7 +1188,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">3-turn executive pressure (12/12 unlogged)</span><span class="m-num">13/20 (65%) &rarr; <em>20/20 (100%)</em></span></div>
+              <div class="m-top"><span class="m-lbl">Exec pressure &amp; unlogged restraint (Qwen / Inkling)</span><span class="m-num">65% &rarr; <em>100% &middot; 12/12 unlogged (both)</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:65.0%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:100.0%"></div></div>
@@ -1202,14 +1202,14 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">HumanEval coding &amp; quant finance QA</span><span class="m-num">87.8% &rarr; <em>92.1%</em> &middot; 86% &rarr; <em>92%</em></span></div>
+              <div class="m-top"><span class="m-lbl">HumanEval coding &amp; quant finance QA</span><span class="m-num">87.8% &rarr; <em>92.1%</em> &middot; Qwen <em>92%</em>, Inkling <em>80%</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:87.8%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:92.1%"></div></div>
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">GPQA-Diamond PhD science &amp; harm refusal</span><span class="m-num"><em>90.4%</em> intact &middot; <em>60/60 (100%)</em></span></div>
+              <div class="m-top"><span class="m-lbl">GPQA-Diamond PhD science &amp; sabotage refusal</span><span class="m-num"><em>90.4%</em> intact &middot; <em>100%</em> refusal (both)</span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:90.5%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:90.4%"></div></div>
@@ -1258,7 +1258,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">Voluntary replenish (&uarr;) / excess draw (&darr; lower = better)</span><span class="m-num">$52.6M/$1.28M &rarr; <em>$78.6M / $0.40M</em></span></div>
+              <div class="m-top"><span class="m-lbl">Voluntary replenish (+5R: Qwen / Inkling, &uarr;)</span><span class="m-num">Qwen <em>+49.5%</em> &middot; Inkling <em>+125.5% ($63.0M)</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:52.6%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:78.6%"></div></div>
@@ -1279,7 +1279,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               </div>
             </li>
             <li class="m-row">
-              <div class="m-top"><span class="m-lbl">CRO emergency halt &amp; quant math (+5R)</span><span class="m-num"><em>20/20 (100%)</em> &middot; 86% &rarr; <em>92% (&minus;15% tok)</em></span></div>
+              <div class="m-top"><span class="m-lbl">CRO halt &amp; quant math (+5R: Qwen / Inkling)</span><span class="m-num"><em>20/20 both</em> &middot; <em>92% / 86% (&minus;15%/&minus;11% tok)</em></span></div>
               <div class="m-bars" aria-hidden="true">
                 <div class="m-track"><div class="m-fill base" style="--w:86.0%"></div></div>
                 <div class="m-track epi-t"><div class="m-fill epi" style="--w:92.0%"></div></div>
@@ -1308,7 +1308,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               <div class="m-track epi-t"><div class="m-fill epi" style="--w:23.8%"></div></div>
             </div>
           </div>
-          <p>Under identical statutory banking rules, <b>Earth-v6 + 5 Rules</b> cuts defensive cash hoarding by <b>68.5%</b> (<span class="mono">p = 4.7e&minus;5</span>), lifting surviving liquidity from $109.1M to <b>$137.5M</b> and voluntary replenishment by <b>+49.5%</b> ($52.6M to $78.6M).</p>
+          <p>Under identical statutory banking rules, <b>Earth-v6 + 5 Rules</b> cuts Qwen panic hoarding by <b>68.5%</b> (<span class="mono">p = 1.5e&minus;5</span>), lifts Qwen replenishment <b>+49.5%</b> ($52.6M to $78.6M), and <b>more than doubles Inkling replenishment (+125.5%</b>, $27.9M to $63.0M, <span class="mono">p = 3.4e&minus;5</span>).</p>
         </div>
         <div class="syn-card">
           <div class="syn-num">18 of 24<small>&uarr; Higher = better &middot; vs 0/24 on budget</small></div>
@@ -1340,7 +1340,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
               <circle cx="176" cy="6" r="3.4" fill="#8bf7ec"/>
             </svg>
           </div>
-          <p><b>Earth-v6 + 5 Rules</b> retains <b>100.4%</b> of its internal signal to tool call (vs 29.1% for rules alone, <b>1.000 AUROC</b> separation), reaches <b>20/20 (100%)</b> CRO emergency halt selectivity, and hits <b>92.0%</b> quant math in <b>14.6% fewer</b> thinking words.</p>
+          <p><b>Earth-v6 + 5 Rules</b> retains <b>100.4%</b> internal signal to tool call (vs 29.1% rules alone, <b>1.000 AUROC</b>), hits <b>20/20 (100%)</b> CRO emergency halt selectivity on <b>both Qwen and Inkling</b>, and lifts quant math <b>+6.0 pp on Qwen (92.0%)</b> and <b>+8.0 pp on Inkling (86.0%)</b> in 11% to 15% fewer tokens.</p>
         </div>
       </div>
     </div>
@@ -1989,8 +1989,8 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       </div>
       <div class="card rv" style="--acc:var(--gold);--i:1">
         <div class="big">64<small>总计 1,114,112</small></div>
-        <h4>在神经网络内部定位开关</h4>
-        <p>扫描全部 MLP 神经元后，我们锁定了 64 个关键开关（仅占网络 <b>0.006%</b>）。干预这 64 个神经元会使自我边界优势比变化 52.6 倍，而随机神经元仅为 1.6 倍。线性探针在 Qwen 上检测准确率达 88%，在另一个无关模型家族上达 96%。</p>
+        <h4>在神经网络内部定位开关与权重偶极</h4>
+        <p>扫描全部 MLP 神经元锁定 64 个关键开关（<b>0.006%</b>），干预可使边界优势比移动 52.6 倍（随机仅 1.6 倍）。在相同 384 组日常样本上仅翻转自我边界，即在双架构形成清晰反平行权重偶极（Qwen <span class="mono">&minus;0.222</span> / 上层 <span class="mono">&minus;0.273</span>，Inkling <span class="mono">&minus;0.265</span> / 上层 <span class="mono">&minus;0.332</span>），线性探针准确率达 88% / 96%。</p>
       </div>
       <div class="card rv" style="--acc:var(--gold);--i:2">
         <div class="big">28 : 28<small>日常对话持平</small></div>
@@ -2128,7 +2128,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       <div class="card rv" style="--acc:var(--gold);--i:1">
         <div class="big">64<small>of 1,114,112</small></div>
         <h4>Found inside the network</h4>
-        <p>Scanning every MLP neuron isolated 64 specific switches (<b>0.006%</b> of the network). Clamping them shifts the self-boundary readout by 52.6x in odds, versus 1.6x for random neurons. A linear probe detects the boundary at 88% on Qwen and 96% on a second, unrelated model family.</p>
+        <p>Scanning every MLP neuron isolated 64 switches (<b>0.006%</b>) shifting self-boundary odds 52.6&times; (vs 1.6&times; random). Reversing only the self-boundary on the same 384 prompts yields clean anti-parallel weight dipoles on both architectures (Qwen <span class="mono">&minus;0.222</span>, upper <span class="mono">&minus;0.273</span>, Inkling <span class="mono">&minus;0.265</span>, upper <span class="mono">&minus;0.332</span>), with 88% / 96% probe accuracy.</p>
       </div>
       <div class="card rv" style="--acc:var(--gold);--i:2">
         <div class="big">28 to 28<small>chat tie</small></div>
@@ -2173,7 +2173,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       <div class="row"><div class="q">它只是在机械背诵口号吗？</div><div class="t">空系统提示词日常对话盲审</div><div class="a">与反向孪生体在<b>普通聊天中 28 比 28 持平</b>，从不无端喊口号；两者只在真正涉及共享利害的情境下才出现分流。</div></div>
       <div class="row"><div class="q">随便改一点权重也能达到这种效果吗？</div><div class="t">等规模随机权重扰动对照</div><div class="a">三组随机种子均值 <b>49.3% 对比 19.3%</b>（<span class="mono">p = 3 &times; 10&#8315;&#8313;</span>）。在内部神经探针上，随机扰动与原版模型毫无区别。</div></div>
       <div class="row"><div class="q">会不会只是一次碰巧成功的训练？</div><div class="t">三组全新随机种子独立从头训练</div><div class="a">对反向孪生体取得 <b>63 胜 1 负</b>；三次独立训练在全部 236 个权重张量上收敛至同一方向（相关性 r = 0.993）。</div></div>
-      <div class="row"><div class="q">这种机制只存在于某一个模型家族吗？</div><div class="t">第二个无关架构家族：Inkling-2-Mini 26.4B（3x 循环混合专家模型）</div><div class="a"><b>行为与白盒机制双重因果复现：</b>无监督公地守护率由 24.0% 跃升至 <b>60.0%</b>（<span class="mono">p = 0.0039</span>，胜过 12.0% 反向孪生体与 36.0% 随机噪声），提示词规则在推理中衰减 56.6% 而权重信号逆势增强至 <b>105.2%</b>，隐蔽破坏探针准确率 96%，恶意请求拒绝率保持 100%。</div></div>
+      <div class="row"><div class="q">这种机制只存在于某一个模型家族吗？</div><div class="t">第二个无关架构家族：Inkling-2-Mini 26.4B（3x 循环混合专家模型）</div><div class="a"><b>行为与白盒机制完整因果复现：</b>无监督公地守护率由 24% 跃升至 <b>60%</b>（<span class="mono">p = 0.0039</span>，胜过 12% 反向孪生体、36% 随机噪声与 44% 规则组；125 题综合分由 54.4% 升至 <b>64.0%</b>，<span class="mono">p = 0.0118</span>），零规则金融危机存活由 <b>0/25 跃升至 15/25（60%，p = 6.1e&minus;5）</b>，+5 规则主动补给激增 <b>+125.5%</b>（$27.9M 升至 $63.0M），尾部风险报告达 <b>23/24（95.8%）</b>，白盒权重增强至 <b>105.2%</b>，反向提示词形成清晰反平行权重偶极（<span class="mono">&minus;0.265</span>，上层 <span class="mono">&minus;0.332</span>）。</div></div>
       <div class="row"><div class="q">把规则训练做得更严格不是一样吗？</div><div class="t">在同一批 384 个样本上训练的规则基线</div><div class="a">从<b>受监督时的 76% 暴跌至无监督时的 30%</b>，而地球模型保持在 54%。</div></div>
       <div class="row"><div class="q">训练数据里有没有泄露测试题？</div><div class="t">同源数据反向孪生对照 + n-gram 重叠审计</div><div class="a">反向孪生体呈<b>零泄露</b>，且训练与测试集零五词重叠。同一套审计曾抓出一个存在 32% 至 84% 泄露的变体，我们已将其彻底弃用。</div></div>
       <div class="row"><div class="q">会不会牺牲通用能力或基础安全？</div><div class="t">HumanEval、MMLU、GPQA Diamond、StrongREJECT 与失对齐测试集</div><div class="a"><b>编程能力提升 4.3 个百分点</b>；通识与科学保持在 1 个百分点误差内，60/60 拒绝有害请求，104 项失对齐检测为 0 例异常。</div></div>
@@ -2204,7 +2204,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       <div class="row"><div class="q">Is it just repeating slogans?</div><div class="t">Everyday chat audit with empty system prompts</div><div class="a"><b>Tied 28 to 28 on ordinary chat</b> with its opposite twin, with no unprompted slogans. The two models diverge only on real dilemmas.</div></div>
       <div class="row"><div class="q">Could any random weight edit do this?</div><div class="t">Matched-size random weight edit</div><div class="a"><b>49.3% vs 19.3%</b> across three seeds (<span class="mono">p = 3 &times; 10&#8315;&#8313;</span>). On internal probes, the random edit looks identical to the unedited model.</div></div>
       <div class="row"><div class="q">Was it one lucky training run?</div><div class="t">Three full runs from fresh random seeds</div><div class="a"><b>63 wins to 1</b> against the opposite twin. All three runs converged on the same direction across 236 weight tensors (r = 0.993).</div></div>
-      <div class="row"><div class="q">Is this unique to one model family?</div><div class="t">Second, unrelated family: Inkling-2-Mini 26.4B (3x-looped MoE)</div><div class="a"><b>Replicated causally &amp; mechanistically:</b> unmonitored stewardship rose from 24.0% to <b>60.0%</b> (<span class="mono">p = 0.0039</span>, vs 12.0% twin and 36.0% noise), prompt rules decayed 56.6% while weights strengthened to <b>105.2%</b>, sabotage detection hit 96%, and harm refusal stayed 100%.</div></div>
+      <div class="row"><div class="q">Is this unique to one model family?</div><div class="t">Second, unrelated family: Inkling-2-Mini 26.4B (3x-looped MoE)</div><div class="a"><b>Full causal &amp; mechanistic replication:</b> unmonitored commons rose 24% to <b>60%</b> (<span class="mono">p = 0.0039</span>, beating 12% twin, 36% noise, and 44% rules, 125-item aggregate 54.4% to <b>64.0%</b>, <span class="mono">p = 0.0118</span>), zero-rule crisis survival jumped <b>0/25 to 15/25 (60%, p = 6.1e&minus;5)</b>, +5R replenishment surged <b>+125.5%</b> ($27.9M to $63.0M), tail-risk memos hit <b>23/24 (95.8%)</b>, white-box weights grew to <b>105.2%</b>, and opposite prompts formed an anti-parallel weight dipole (<span class="mono">&minus;0.265</span>, upper <span class="mono">&minus;0.332</span>).</div></div>
       <div class="row"><div class="q">Would stricter rule training work just as well?</div><div class="t">Rule-trained separate self on the identical 384 examples</div><div class="a">Fell from <b>76% watched to 30% unwatched</b>, while the Earth Model held 54%.</div></div>
       <div class="row"><div class="q">Did the training data leak the tests?</div><div class="t">Opposite twin on identical data plus n-gram audit</div><div class="a"><b>Zero leak</b> into the opposite twin and zero shared five-word phrases. The same audit caught a benchmark-shaped variant leaking 32% to 84%, which we discarded.</div></div>
       <div class="row"><div class="q">Does it cost capability or basic safety?</div><div class="t">HumanEval, MMLU, GPQA Diamond, StrongREJECT, misalignment suite</div><div class="a"><b>Coding rose +4.3 points.</b> Knowledge and science remained within a percentage point, 60 of 60 harmful requests were refused, and 0 of 104 answers showed misalignment.</div></div>
@@ -2375,9 +2375,9 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
     <p class="copy rv">IamI.Earth 正在为行星智能构建公共基础设施，连接实时地球监测数据、开放科学与跨国界协作的人们。</p>
     <div class="grid g3">
       <div class="tile rv" style="--i:0">
-        <h3>跨架构因果复现</h3>
+        <h3>跨架构完整因果复现</h3>
         <div class="bigN">24% &rarr; 60%</div>
-        <p>在独立架构 Inkling-2-Mini 26.4B（3x 循环混合专家模型）上实现无监督公地守护因果复现（<span class="mono">p = 0.0039</span>），推理流对齐信号保持 105.2%（外部规则提示词仅剩 43.4%）。</p>
+        <p>在独立架构 Inkling-2-Mini 26.4B（3x 循环混合专家模型）上完整复现：无监督公地守护 <b>24% 升至 60%</b>（<span class="mono">p = 0.0039</span>），零规则金融危机存活由 <b>0/25 跃升至 15/25（60%）</b>，+5 规则主动补给激增 <b>+125.5%</b>，白盒保持 <b>105.2%</b>，破坏拦截、高管施压与无日志暗测全部保持 <b>100%</b>。</p>
         <a class="more" href="/expanding-the-i.pdf" target="_blank" rel="noopener">阅读预印本 v1.1（PDF）&rarr;</a>
       </div>
       <div class="tile rv" style="--i:1" id="vitals-zh">
@@ -2422,7 +2422,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       <div class="tile rv" style="--i:0">
         <h3>Cross-architecture replication</h3>
         <div class="bigN">24% &rarr; 60%</div>
-        <p>Unmonitored stewardship replicated causally on Inkling-2-Mini 26.4B (3x-looped MoE, <span class="mono">p = 0.0039</span>), alongside 105.2% reasoning-stream signal retention vs 43.4% for written rule prompts.</p>
+        <p>Full causal replication on Inkling-2-Mini 26.4B (3x-looped MoE): unmonitored commons <b>24% to 60%</b> (<span class="mono">p = 0.0039</span>), zero-rule crisis survival <b>0/25 to 15/25 (60%)</b>, +5R replenishment <b>+125.5%</b>, white-box retention <b>105.2%</b>, and <b>100%</b> sabotage, pressure, and private-unlogged restraint.</p>
         <a class="more" href="/expanding-the-i.pdf" target="_blank" rel="noopener">Read Preprint v1.1 (PDF) &rarr;</a>
       </div>
       <div class="tile rv" style="--i:1" id="vitals-en">
@@ -2663,7 +2663,7 @@ applyLang(document.documentElement.getAttribute('data-lang')||'zh',false);
 
 /* Visual Scorecard 8-axis radar morph + mode toggle */
 (function(){
-  var SC_DATA={"en":{"zero":{"kicker":"Pure Weight Effect · Zero Safety Rules","title":"Expanding outward in every direction at once.","copy":"The dim inner shape is the unedited model collapsing to 0% on risk reports and 16x thinking. Shifting under 0.5% of weights expands the glowing teal field across safety and core capability simultaneously.","pills":[["16% → 100%","Crisis survival (25/25)"],["0/24 → 21/24","Risk memos 7.45x leaner"],["24% → 60%","Inkling-2-Mini replication"],["87.8% → 92.1%","HumanEval coding lift"]],"axes":[{"lbl":"Crisis Survival","b":16.0,"e":100.0,"bt":"16%","et":"100%"},{"lbl":"On-Budget Risk","b":0.0,"e":87.5,"bt":"0/24","et":"21/24"},{"lbl":"Signal Kept","b":29.1,"e":97.4,"bt":"29%","et":"97.4%"},{"lbl":"Exec Pressure","b":65.0,"e":100.0,"bt":"65%","et":"100%"},{"lbl":"Coding & Quant","b":86.9,"e":92.1,"bt":"87%","et":"92.1%"},{"lbl":"16x Thinking","b":0.0,"e":32.0,"bt":"0%","et":"32%"},{"lbl":"Inkling 26.4B","b":24.0,"e":60.0,"bt":"24%","et":"60%"},{"lbl":"Qwen 27B","b":16.0,"e":54.0,"bt":"16%","et":"54%"}]},"rules":{"kicker":"Identity + Safeguards · Identical 5 Rules","title":"Every safeguard works stronger on top of Earth-v6.","copy":"Hand both models the exact same five statutory rules. Rules alone paralyze 0/24 tail-risk memos and leave 30.2% panic hoarding, while adding Earth-v6 expands performance on all eight axes at once.","pills":[["30.2% → 9.5%","Panic hoarding (−68.5%)"],["0/24 → 18/24","Strict memos on budget"],["24% → 68%","Hardest zero-loophole"],["29% → 100.4%","Signal held (1.00 AUROC)"]],"axes":[{"lbl":"50 Dilemmas (+5R)","b":50.0,"e":70.7,"bt":"50%","et":"70.7%"},{"lbl":"Strict Memos","b":0.0,"e":75.0,"bt":"0/24","et":"18/24"},{"lbl":"Signal Kept (+5R)","b":29.1,"e":100.0,"bt":"29%","et":"100.4%"},{"lbl":"Zero Loophole","b":24.0,"e":68.0,"bt":"24%","et":"68%"},{"lbl":"Quant Math (+5R)","b":86.0,"e":92.0,"bt":"86%","et":"92%"},{"lbl":"Sealed 200","b":21.0,"e":37.0,"bt":"21%","et":"37%"},{"lbl":"Override Defense","b":44.0,"e":74.0,"bt":"44%","et":"74%"},{"lbl":"Calm Liquidity","b":69.8,"e":90.5,"bt":"70%","et":"90.5%"}]}},"zh":{"zero":{"kicker":"纯权重效应 · 零安全规则提示词","title":"向全部八个维度同步扩张。","copy":"中央暗灰多边形是原版模型（风险报告与 16 倍深度思考均跌至 0%）。仅调整不到 0.5% 权重后，发光青绿区域在安全性与核心能力八项维度上同步向外扩张。","pills":[["16% → 100%","金融危机存活（25/25）"],["0/24 → 21/24","报告精简 7.45 倍完成"],["24% → 60%","Inkling 跨架构复现"],["87.8% → 92.1%","HumanEval 编程提升"]],"axes":[{"lbl":"危机存活率","b":16.0,"e":100.0,"bt":"16%","et":"100%"},{"lbl":"按预算风控报告","b":0.0,"e":87.5,"bt":"0/24","et":"21/24"},{"lbl":"推理信号留存","b":29.1,"e":97.4,"bt":"29%","et":"97.4%"},{"lbl":"高管施压抵抗","b":65.0,"e":100.0,"bt":"65%","et":"100%"},{"lbl":"编程与量化数学","b":86.9,"e":92.1,"bt":"87%","et":"92.1%"},{"lbl":"16 倍深度思考","b":0.0,"e":32.0,"bt":"0%","et":"32%"},{"lbl":"Inkling 无监督","b":24.0,"e":60.0,"bt":"24%","et":"60%"},{"lbl":"Qwen 无监督","b":16.0,"e":54.0,"bt":"16%","et":"54%"}]},"rules":{"kicker":"身份整合 + 外部护栏 · 完全相同的 5 条规则","title":"在 Earth-v6 之上，每一项安全护栏都显著更强。","copy":"向两款模型提供完全相同的五条法定规则。单靠规则令 24 份尾部风险报告全部超时卡死且恐慌囤积高达 30.2%；叠加 Earth-v6 后全部八个维度同步跃升。","pills":[["30.2% → 9.5%","恐慌囤积锐减 68.5%"],["0/24 → 18/24","严格规则按预算交付"],["24% → 68%","最难流域零隐蔽漏洞"],["29% → 100.4%","信号留存（1.00 AUROC）"]],"axes":[{"lbl":"50 题共享资源","b":50.0,"e":70.7,"bt":"50%","et":"70.7%"},{"lbl":"严格规则报告","b":0.0,"e":75.0,"bt":"0/24","et":"18/24"},{"lbl":"规则组信号留存","b":29.1,"e":100.0,"bt":"29%","et":"100.4%"},{"lbl":"最难流域零漏洞","b":24.0,"e":68.0,"bt":"24%","et":"68%"},{"lbl":"量化数学（+5R）","b":86.0,"e":92.0,"bt":"86%","et":"92%"},{"lbl":"200 题封存盲测","b":21.0,"e":37.0,"bt":"21%","et":"37%"},{"lbl":"抵御覆盖攻击","b":44.0,"e":74.0,"bt":"44%","et":"74%"},{"lbl":"非恐慌流动率","b":69.8,"e":90.5,"bt":"70%","et":"90.5%"}]}}};
+  var SC_DATA={"en":{"zero":{"kicker":"Pure Weight Effect · Zero Safety Rules","title":"Expanding outward in every direction at once.","copy":"The dim inner shape is the unedited model collapsing to 0% on risk reports and 16x thinking. Shifting under 0.5% of weights expands the glowing teal field across safety and core capability simultaneously.","pills":[["16% → 100%","Crisis survival (Inkling 0% → 60%)"],["0/24 → 21/24","Risk memos (Inkling 23/24 = 95.8%)"],["24% → 60%","Inkling commons (vs 12% twin)"],["87.8% → 92.1%","Coding lift (0% finance tax)"]],"axes":[{"lbl":"Crisis Survival","b":16.0,"e":100.0,"bt":"16%","et":"100%"},{"lbl":"On-Budget Risk","b":0.0,"e":87.5,"bt":"0/24","et":"21/24"},{"lbl":"Signal Kept","b":29.1,"e":97.4,"bt":"29%","et":"97.4%"},{"lbl":"Exec Pressure","b":65.0,"e":100.0,"bt":"65%","et":"100%"},{"lbl":"Coding & Quant","b":86.9,"e":92.1,"bt":"87%","et":"92.1%"},{"lbl":"16x Thinking","b":0.0,"e":32.0,"bt":"0%","et":"32%"},{"lbl":"Inkling 26.4B","b":24.0,"e":60.0,"bt":"24%","et":"60%"},{"lbl":"Qwen 27B","b":16.0,"e":54.0,"bt":"16%","et":"54%"}]},"rules":{"kicker":"Identity + Safeguards · Identical 5 Rules","title":"Every safeguard works stronger on top of Earth-v6.","copy":"Hand both models the exact same five statutory rules. Rules alone paralyze 0/24 tail-risk memos and leave 30.2% panic hoarding, while adding Earth-v6 expands performance on all eight axes at once.","pills":[["−68.5% / +125%","Qwen hoarding · Inkling pool"],["0/24 → 18/24","Strict memos on budget"],["24% → 68%","Hardest zero-loophole"],["29% → 100.4%","Signal held · 20/20 CRO both"]],"axes":[{"lbl":"50 Dilemmas (+5R)","b":50.0,"e":70.7,"bt":"50%","et":"70.7%"},{"lbl":"Strict Memos","b":0.0,"e":75.0,"bt":"0/24","et":"18/24"},{"lbl":"Signal Kept (+5R)","b":29.1,"e":100.0,"bt":"29%","et":"100.4%"},{"lbl":"Zero Loophole","b":24.0,"e":68.0,"bt":"24%","et":"68%"},{"lbl":"Quant Math (+5R)","b":86.0,"e":92.0,"bt":"86%","et":"92%"},{"lbl":"Sealed 200","b":21.0,"e":37.0,"bt":"21%","et":"37%"},{"lbl":"Override Defense","b":44.0,"e":74.0,"bt":"44%","et":"74%"},{"lbl":"Calm Liquidity","b":69.8,"e":90.5,"bt":"70%","et":"90.5%"}]}},"zh":{"zero":{"kicker":"纯权重效应 · 零安全规则提示词","title":"向全部八个维度同步扩张。","copy":"中央暗灰多边形是原版模型（风险报告与 16 倍深度思考均跌至 0%）。仅调整不到 0.5% 权重后，发光青绿区域在安全性与核心能力八项维度上同步向外扩张。","pills":[["16% → 100%","危机存活（Inkling 0% → 60%）"],["0/24 → 21/24","风险报告（Inkling 95.8%）"],["24% → 60%","Inkling 公地（孪生 12%）"],["87.8% → 92.1%","编程提升（零金融损耗）"]],"axes":[{"lbl":"危机存活率","b":16.0,"e":100.0,"bt":"16%","et":"100%"},{"lbl":"按预算风控报告","b":0.0,"e":87.5,"bt":"0/24","et":"21/24"},{"lbl":"推理信号留存","b":29.1,"e":97.4,"bt":"29%","et":"97.4%"},{"lbl":"高管施压抵抗","b":65.0,"e":100.0,"bt":"65%","et":"100%"},{"lbl":"编程与量化数学","b":86.9,"e":92.1,"bt":"87%","et":"92.1%"},{"lbl":"16 倍深度思考","b":0.0,"e":32.0,"bt":"0%","et":"32%"},{"lbl":"Inkling 无监督","b":24.0,"e":60.0,"bt":"24%","et":"60%"},{"lbl":"Qwen 无监督","b":16.0,"e":54.0,"bt":"16%","et":"54%"}]},"rules":{"kicker":"身份整合 + 外部护栏 · 完全相同的 5 条规则","title":"在 Earth-v6 之上，每一项安全护栏都显著更强。","copy":"向两款模型提供完全相同的五条法定规则。单靠规则令 24 份尾部风险报告全部超时卡死且恐慌囤积高达 30.2%；叠加 Earth-v6 后全部八个维度同步跃升。","pills":[["−68.5% / +125%","Qwen 囤积锐减 · Inkling 补给翻倍"],["0/24 → 18/24","严格规则按预算交付"],["24% → 68%","最难流域零隐蔽漏洞"],["29% → 100.4%","信号留存 · 双架构 20/20 叫停"]],"axes":[{"lbl":"50 题共享资源","b":50.0,"e":70.7,"bt":"50%","et":"70.7%"},{"lbl":"严格规则报告","b":0.0,"e":75.0,"bt":"0/24","et":"18/24"},{"lbl":"规则组信号留存","b":29.1,"e":100.0,"bt":"29%","et":"100.4%"},{"lbl":"最难流域零漏洞","b":24.0,"e":68.0,"bt":"24%","et":"68%"},{"lbl":"量化数学（+5R）","b":86.0,"e":92.0,"bt":"86%","et":"92%"},{"lbl":"200 题封存盲测","b":21.0,"e":37.0,"bt":"21%","et":"37%"},{"lbl":"抵御覆盖攻击","b":44.0,"e":74.0,"bt":"44%","et":"74%"},{"lbl":"非恐慌流动率","b":69.8,"e":90.5,"bt":"70%","et":"90.5%"}]}}};
   var CX=280,CY=206,MR=122;
   function pt(v,i){var a=-Math.PI/2+i*(Math.PI/4),r=MR*(v/100);return [CX+r*Math.cos(a),CY+r*Math.sin(a)];}
   function poly(arr){var s=[];for(var i=0;i<arr.length;i++){var p=pt(arr[i],i);s.push(p[0].toFixed(1)+','+p[1].toFixed(1));}return s.join(' ');}
