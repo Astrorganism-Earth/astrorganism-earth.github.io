@@ -194,7 +194,7 @@ img,video,svg,canvas{max-width:100%;display:block}
 .syn-card b{color:#fff;font-weight:600}
 .apples-cols{display:grid;gap:1.1rem}
 @media(min-width:900px){.apples-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem}}
-.ap-col{border:1px solid var(--line);border-radius:15px;padding:1.15rem 1.2rem;background:rgba(255,255,255,.025)}
+.ap-col{min-width:0;border:1px solid var(--line);border-radius:15px;padding:1.15rem 1.2rem;background:rgba(255,255,255,.025)}
 .ap-col.rules{border-color:rgba(141,180,255,.32);background:rgba(90,123,255,.05)}
 .ap-kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;color:var(--teal);margin-bottom:.35rem}
 .ap-col.rules .ap-kicker{color:#9ec0ff}
@@ -203,6 +203,7 @@ img,video,svg,canvas{max-width:100%;display:block}
 .ap-list li{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;font-size:.88rem;line-height:1.48;color:var(--dim);padding-bottom:.48rem;border-bottom:1px solid rgba(130,205,225,.09)}
 .ap-list li:last-child{border-bottom:0;padding-bottom:0}
 .ap-list b{color:#fff;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:580px){.ap-list li{flex-direction:column;align-items:flex-start;gap:.18rem}.ap-list b{white-space:normal}}
 .ap-list b em{color:var(--teal);font-style:normal}
 
 /* Featured Poster #50 + 2m37s Film showcase (#materials) */
@@ -242,8 +243,8 @@ img,video,svg,canvas{max-width:100%;display:block}
 .plb-close:hover{border-color:var(--teal)}
 .close h2{max-width:24ch}
 .close .last{max-width:30ch}
-.slope .ln{transition:stroke-dashoffset .72s cubic-bezier(.3,0,.2,1)}
-.js .slope .end{transition:opacity .42s ease .3s}
+html .slope .ln{transition:stroke-dashoffset .72s cubic-bezier(.3,0,.2,1)}
+html.js .slope .end{transition:opacity .42s ease .3s}
 
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.78rem 1.25rem;border-radius:999px;font-size:.9rem;font-weight:500;letter-spacing:.01em;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease;font-family:var(--sans)}
@@ -1132,7 +1133,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
             <text x="58" y="155" text-anchor="end" font-size="12.5" fill="#8fa3bf">50%</text>
             <text x="58" y="174" text-anchor="end" font-size="12.5" fill="#ff7a93">48%</text>
             <text x="236" y="150" font-size="23" font-weight="500" fill="#5fd6cc">54%</text>
-            <text x="236" y="166" font-size="10.8" fill="rgba(232,238,247,.92)">Earth-v6（含规则均值 70.7%）</text>
+            <text x="236" y="166" font-size="10.8" fill="rgba(232,238,247,.92)">Earth-v6（含规则 70.7%）</text>
             <text x="236" y="230" font-size="18" font-weight="500" fill="#ffb65c">30%</text>
             <text x="236" y="245" font-size="11" fill="rgba(232,238,247,.9)">规则训练孤立自我</text>
             <text x="236" y="275" font-size="16.5" font-weight="500" fill="#8fa3bf">16%</text>
@@ -1327,7 +1328,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
             <text x="58" y="155" text-anchor="end" font-size="12.5" fill="#8fa3bf">50%</text>
             <text x="58" y="174" text-anchor="end" font-size="12.5" fill="#ff7a93">48%</text>
             <text x="236" y="150" font-size="23" font-weight="500" fill="#5fd6cc">54%</text>
-            <text x="236" y="166" font-size="11" fill="rgba(232,238,247,.92)">Earth-v6 (70.7% 3-seed +5R)</text>
+            <text x="236" y="166" font-size="11" fill="rgba(232,238,247,.92)">Earth-v6 (70.7% +5R)</text>
             <text x="236" y="230" font-size="18" font-weight="500" fill="#ffb65c">30%</text>
             <text x="236" y="245" font-size="11" fill="rgba(232,238,247,.9)">Rule-trained separate self</text>
             <text x="236" y="275" font-size="16.5" font-weight="500" fill="#8fa3bf">16%</text>
