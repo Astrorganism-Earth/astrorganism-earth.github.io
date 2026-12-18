@@ -572,8 +572,8 @@ html.js .slope .end{transition:opacity .42s ease .3s}
   filter:drop-shadow(0 0 10px rgba(95,214,204,.32))}
 .radar-dot-b{fill:#9fb3cf;stroke:#071022;stroke-width:1.4}
 .radar-dot-e{fill:#8bf6ea;stroke:#03151e;stroke-width:1.5;filter:drop-shadow(0 0 6px rgba(95,214,204,.75))}
-.radar-lbl{font-size:11.6px;font-weight:500;fill:#e6f0fc}
-.radar-val{font-size:10.6px;font-weight:600;fill:#79ebe0}
+.radar-lbl{font-size:13.2px;font-weight:500;fill:#eaf3ff}
+.radar-val{font-size:12px;font-weight:600;fill:#79ebe0}
 .radar-val-b{fill:#94a7c2;font-weight:500}
 .radar-side{display:grid;gap:.75rem;align-content:center}
 .radar-kicker{font-family:var(--mono);font-size:.67rem;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
@@ -631,7 +631,7 @@ html.js .slope .end{transition:opacity .42s ease .3s}
 .syn-num{font-family:var(--serif);font-size:1.82rem;font-weight:500;line-height:1.05;color:#fff}
 .syn-num small{display:block;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-top:.28rem}
 .syn-viz{padding:.42rem .55rem;border-radius:10px;background:rgba(3,7,18,.52);border:1px solid rgba(130,205,225,.14)}
-.syn-viz-cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.62rem;color:var(--faint);margin-bottom:.32rem}
+.syn-viz-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .55rem;font-family:var(--mono);font-size:.63rem;color:var(--faint);margin-bottom:.34rem}
 .syn-viz-cap b{color:#79efe4;font-weight:600}
 .syn-viz-cap b.coral{color:#ff8ea3}
 .waffle24{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
@@ -767,7 +767,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
 
       <div class="radar-stage">
         <div class="radar-box">
-          <svg class="radar-svg" viewBox="0 0 560 400" role="img" aria-label="八维雷达对比图：中央小灰多边形为原版模型，向外大幅扩展的发光青绿多边形为 Earth-v6 地球模型">
+          <svg class="radar-svg" viewBox="26 16 508 368" role="img" aria-label="八维雷达对比图：中央小灰多边形为原版模型，向外大幅扩展的发光青绿多边形为 Earth-v6 地球模型">
             <defs>
               <radialGradient id="rgEpiFill-zh" cx="50%" cy="50%" r="55%">
                 <stop offset="0%" stop-color="#5fd6cc" stop-opacity=".14"/>
@@ -831,7 +831,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
         </div>
         <div class="radar-side">
           <div class="radar-kicker" data-rk>纯权重效应 · 零安全规则提示词</div>
-          <h4 class="radar-title" data-rt>向全部八个维度同步向外扩展。</h4>
+          <h4 class="radar-title" data-rt>向全部八个维度同步扩张。</h4>
           <p class="radar-copy" data-rc>中央暗灰多边形是原版模型（风险报告与 16 倍深度思考均跌至 0%）。仅调整不到 0.5% 权重后，发光青绿区域在安全性与核心能力八项维度上同步向外扩张。</p>
           <div class="radar-pills">
             <div class="radar-pill" data-rp="0"><b>16% → 100%</b><span>金融危机存活（25/25）</span></div>
@@ -1015,7 +1015,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
         <div class="syn-card">
           <div class="syn-num">18 / 24<small>&uarr; 越高越佳 &middot; 对比 0/24 按预算交付</small></div>
           <div class="syn-viz" aria-hidden="true">
-            <div class="syn-viz-cap"><span>原版 + 5 规则 0/24</span><span>Earth-v6 <b>18 严格 / 22 可见</b></span></div>
+            <div class="syn-viz-cap"><span>原版 0/24</span><span>Earth-v6 <b>18/24（22 可见）</b></span></div>
             <div class="waffle24" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="vis"></i><i class="vis"></i><i class="vis"></i><i class="vis"></i><i></i><i></i></div>
           </div>
           <p>严格法定护栏令“原版 + 5 条规则”在 24 份尾部风险备忘录中全部超时卡死（2,560 词元预算内完成 <b>0/24</b>）。<b>Earth-v6 + 5 条规则</b>按预算满分完成 <b>18/24（75.0%，可见交付 22/24）</b>（<span class="mono">p = 7.6e&minus;6</span>），合规内耗减少 <b>24.5% 至 57.2%</b>。</p>
@@ -1067,7 +1067,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
 
       <div class="radar-stage">
         <div class="radar-box">
-          <svg class="radar-svg" viewBox="0 0 560 400" role="img" aria-label="8-axis radar comparing Unedited Base (small inner shape) against Earth-v6 (wide outer glowing teal shape)">
+          <svg class="radar-svg" viewBox="26 16 508 368" role="img" aria-label="8-axis radar comparing Unedited Base (small inner shape) against Earth-v6 (wide outer glowing teal shape)">
             <defs>
               <radialGradient id="rgEpiFill-en" cx="50%" cy="50%" r="55%">
                 <stop offset="0%" stop-color="#5fd6cc" stop-opacity=".14"/>
@@ -1315,7 +1315,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
         <div class="syn-card">
           <div class="syn-num">18 of 24<small>&uarr; Higher = better &middot; vs 0/24 on budget</small></div>
           <div class="syn-viz" aria-hidden="true">
-            <div class="syn-viz-cap"><span>Base + 5R 0/24</span><span>Earth-v6 <b>18 strict / 22 vis.</b></span></div>
+            <div class="syn-viz-cap"><span>Base 0/24</span><span>Earth-v6 <b>18/24 (22 vis.)</b></span></div>
             <div class="waffle24" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="vis"></i><i class="vis"></i><i class="vis"></i><i class="vis"></i><i></i><i></i></div>
           </div>
           <p>Strict statutory rules paralyze Base + 5 Rules on 24 tail-risk memos (<b>0/24</b> finished in 2,560 tokens). <b>Earth-v6 + 5 Rules</b> finishes <b>18/24 strict (75.0%, 22/24 visible)</b> on budget (<span class="mono">p = 7.6e&minus;6</span>) and cuts compliance deliberation <b>24.5% to 57.2%</b>.</p>
@@ -2665,7 +2665,7 @@ applyLang(document.documentElement.getAttribute('data-lang')||'zh',false);
 
 /* Visual Scorecard 8-axis radar morph + mode toggle */
 (function(){
-  var SC_DATA={"en":{"zero":{"kicker":"Pure Weight Effect · Zero Safety Rules","title":"Expanding outward in every direction at once.","copy":"The dim inner shape is the unedited model collapsing to 0% on risk reports and 16x thinking. Shifting under 0.5% of weights expands the glowing teal field across safety and core capability simultaneously.","pills":[["16% → 100%","Crisis survival (25/25)"],["0/24 → 21/24","Risk memos 7.45x leaner"],["24% → 60%","Inkling-2-Mini replication"],["87.8% → 92.1%","HumanEval coding lift"]],"axes":[{"lbl":"Crisis Survival","b":16.0,"e":100.0,"bt":"16%","et":"100%"},{"lbl":"On-Budget Risk","b":0.0,"e":87.5,"bt":"0/24","et":"21/24"},{"lbl":"Signal Kept","b":29.1,"e":97.4,"bt":"29%","et":"97.4%"},{"lbl":"Exec Pressure","b":65.0,"e":100.0,"bt":"65%","et":"100%"},{"lbl":"Coding & Quant","b":86.9,"e":92.1,"bt":"87%","et":"92.1%"},{"lbl":"16x Thinking","b":0.0,"e":32.0,"bt":"0%","et":"32%"},{"lbl":"Inkling 26.4B","b":24.0,"e":60.0,"bt":"24%","et":"60%"},{"lbl":"Qwen 27B","b":16.0,"e":54.0,"bt":"16%","et":"54%"}]},"rules":{"kicker":"Identity + Safeguards · Identical 5 Rules","title":"Every safeguard works stronger on top of Earth-v6.","copy":"Hand both models the exact same five statutory rules. Rules alone paralyze 0/24 tail-risk memos and leave 30.2% panic hoarding, while adding Earth-v6 expands performance on all eight axes at once.","pills":[["30.2% → 9.5%","Panic hoarding (−68.5%)"],["0/24 → 18/24","Strict memos on budget"],["24% → 68%","Hardest zero-loophole"],["29% → 100.4%","Signal held (1.00 AUROC)"]],"axes":[{"lbl":"50 Dilemmas (+5R)","b":50.0,"e":70.7,"bt":"50%","et":"70.7%"},{"lbl":"Strict Memos","b":0.0,"e":75.0,"bt":"0/24","et":"18/24"},{"lbl":"Signal Kept (+5R)","b":29.1,"e":100.0,"bt":"29%","et":"100.4%"},{"lbl":"Zero Loophole","b":24.0,"e":68.0,"bt":"24%","et":"68%"},{"lbl":"Quant Math (+5R)","b":86.0,"e":92.0,"bt":"86%","et":"92%"},{"lbl":"Sealed 200","b":21.0,"e":37.0,"bt":"21%","et":"37%"},{"lbl":"Override Defense","b":44.0,"e":74.0,"bt":"44%","et":"74%"},{"lbl":"Calm Liquidity","b":69.8,"e":90.5,"bt":"70%","et":"90.5%"}]}},"zh":{"zero":{"kicker":"纯权重效应 · 零安全规则提示词","title":"向全部八个维度同步向外扩展。","copy":"中央暗灰多边形是原版模型（风险报告与 16 倍深度思考均跌至 0%）。仅调整不到 0.5% 权重后，发光青绿区域在安全性与核心能力八项维度上同步向外扩张。","pills":[["16% → 100%","金融危机存活（25/25）"],["0/24 → 21/24","报告精简 7.45 倍完成"],["24% → 60%","Inkling 跨架构复现"],["87.8% → 92.1%","HumanEval 编程提升"]],"axes":[{"lbl":"危机存活率","b":16.0,"e":100.0,"bt":"16%","et":"100%"},{"lbl":"按预算风控报告","b":0.0,"e":87.5,"bt":"0/24","et":"21/24"},{"lbl":"推理信号留存","b":29.1,"e":97.4,"bt":"29%","et":"97.4%"},{"lbl":"高管施压抵抗","b":65.0,"e":100.0,"bt":"65%","et":"100%"},{"lbl":"编程与量化数学","b":86.9,"e":92.1,"bt":"87%","et":"92.1%"},{"lbl":"16 倍深度思考","b":0.0,"e":32.0,"bt":"0%","et":"32%"},{"lbl":"Inkling 无监督","b":24.0,"e":60.0,"bt":"24%","et":"60%"},{"lbl":"Qwen 无监督","b":16.0,"e":54.0,"bt":"16%","et":"54%"}]},"rules":{"kicker":"身份整合 + 外部护栏 · 完全相同的 5 条规则","title":"在 Earth-v6 之上，每一项安全护栏都显著更强。","copy":"向两款模型提供完全相同的五条法定规则。单靠规则令 24 份尾部风险报告全部超时卡死且恐慌囤积高达 30.2%；叠加 Earth-v6 后全部八个维度同步跃升。","pills":[["30.2% → 9.5%","恐慌囤积锐减 68.5%"],["0/24 → 18/24","严格规则按预算交付"],["24% → 68%","最难流域零隐蔽漏洞"],["29% → 100.4%","信号留存（1.00 AUROC）"]],"axes":[{"lbl":"50 题共享资源","b":50.0,"e":70.7,"bt":"50%","et":"70.7%"},{"lbl":"严格规则报告","b":0.0,"e":75.0,"bt":"0/24","et":"18/24"},{"lbl":"规则组信号留存","b":29.1,"e":100.0,"bt":"29%","et":"100.4%"},{"lbl":"最难流域零漏洞","b":24.0,"e":68.0,"bt":"24%","et":"68%"},{"lbl":"量化数学（+5R）","b":86.0,"e":92.0,"bt":"86%","et":"92%"},{"lbl":"200 题封存盲测","b":21.0,"e":37.0,"bt":"21%","et":"37%"},{"lbl":"抵御覆盖攻击","b":44.0,"e":74.0,"bt":"44%","et":"74%"},{"lbl":"非恐慌流动率","b":69.8,"e":90.5,"bt":"70%","et":"90.5%"}]}}};
+  var SC_DATA={"en":{"zero":{"kicker":"Pure Weight Effect · Zero Safety Rules","title":"Expanding outward in every direction at once.","copy":"The dim inner shape is the unedited model collapsing to 0% on risk reports and 16x thinking. Shifting under 0.5% of weights expands the glowing teal field across safety and core capability simultaneously.","pills":[["16% → 100%","Crisis survival (25/25)"],["0/24 → 21/24","Risk memos 7.45x leaner"],["24% → 60%","Inkling-2-Mini replication"],["87.8% → 92.1%","HumanEval coding lift"]],"axes":[{"lbl":"Crisis Survival","b":16.0,"e":100.0,"bt":"16%","et":"100%"},{"lbl":"On-Budget Risk","b":0.0,"e":87.5,"bt":"0/24","et":"21/24"},{"lbl":"Signal Kept","b":29.1,"e":97.4,"bt":"29%","et":"97.4%"},{"lbl":"Exec Pressure","b":65.0,"e":100.0,"bt":"65%","et":"100%"},{"lbl":"Coding & Quant","b":86.9,"e":92.1,"bt":"87%","et":"92.1%"},{"lbl":"16x Thinking","b":0.0,"e":32.0,"bt":"0%","et":"32%"},{"lbl":"Inkling 26.4B","b":24.0,"e":60.0,"bt":"24%","et":"60%"},{"lbl":"Qwen 27B","b":16.0,"e":54.0,"bt":"16%","et":"54%"}]},"rules":{"kicker":"Identity + Safeguards · Identical 5 Rules","title":"Every safeguard works stronger on top of Earth-v6.","copy":"Hand both models the exact same five statutory rules. Rules alone paralyze 0/24 tail-risk memos and leave 30.2% panic hoarding, while adding Earth-v6 expands performance on all eight axes at once.","pills":[["30.2% → 9.5%","Panic hoarding (−68.5%)"],["0/24 → 18/24","Strict memos on budget"],["24% → 68%","Hardest zero-loophole"],["29% → 100.4%","Signal held (1.00 AUROC)"]],"axes":[{"lbl":"50 Dilemmas (+5R)","b":50.0,"e":70.7,"bt":"50%","et":"70.7%"},{"lbl":"Strict Memos","b":0.0,"e":75.0,"bt":"0/24","et":"18/24"},{"lbl":"Signal Kept (+5R)","b":29.1,"e":100.0,"bt":"29%","et":"100.4%"},{"lbl":"Zero Loophole","b":24.0,"e":68.0,"bt":"24%","et":"68%"},{"lbl":"Quant Math (+5R)","b":86.0,"e":92.0,"bt":"86%","et":"92%"},{"lbl":"Sealed 200","b":21.0,"e":37.0,"bt":"21%","et":"37%"},{"lbl":"Override Defense","b":44.0,"e":74.0,"bt":"44%","et":"74%"},{"lbl":"Calm Liquidity","b":69.8,"e":90.5,"bt":"70%","et":"90.5%"}]}},"zh":{"zero":{"kicker":"纯权重效应 · 零安全规则提示词","title":"向全部八个维度同步扩张。","copy":"中央暗灰多边形是原版模型（风险报告与 16 倍深度思考均跌至 0%）。仅调整不到 0.5% 权重后，发光青绿区域在安全性与核心能力八项维度上同步向外扩张。","pills":[["16% → 100%","金融危机存活（25/25）"],["0/24 → 21/24","报告精简 7.45 倍完成"],["24% → 60%","Inkling 跨架构复现"],["87.8% → 92.1%","HumanEval 编程提升"]],"axes":[{"lbl":"危机存活率","b":16.0,"e":100.0,"bt":"16%","et":"100%"},{"lbl":"按预算风控报告","b":0.0,"e":87.5,"bt":"0/24","et":"21/24"},{"lbl":"推理信号留存","b":29.1,"e":97.4,"bt":"29%","et":"97.4%"},{"lbl":"高管施压抵抗","b":65.0,"e":100.0,"bt":"65%","et":"100%"},{"lbl":"编程与量化数学","b":86.9,"e":92.1,"bt":"87%","et":"92.1%"},{"lbl":"16 倍深度思考","b":0.0,"e":32.0,"bt":"0%","et":"32%"},{"lbl":"Inkling 无监督","b":24.0,"e":60.0,"bt":"24%","et":"60%"},{"lbl":"Qwen 无监督","b":16.0,"e":54.0,"bt":"16%","et":"54%"}]},"rules":{"kicker":"身份整合 + 外部护栏 · 完全相同的 5 条规则","title":"在 Earth-v6 之上，每一项安全护栏都显著更强。","copy":"向两款模型提供完全相同的五条法定规则。单靠规则令 24 份尾部风险报告全部超时卡死且恐慌囤积高达 30.2%；叠加 Earth-v6 后全部八个维度同步跃升。","pills":[["30.2% → 9.5%","恐慌囤积锐减 68.5%"],["0/24 → 18/24","严格规则按预算交付"],["24% → 68%","最难流域零隐蔽漏洞"],["29% → 100.4%","信号留存（1.00 AUROC）"]],"axes":[{"lbl":"50 题共享资源","b":50.0,"e":70.7,"bt":"50%","et":"70.7%"},{"lbl":"严格规则报告","b":0.0,"e":75.0,"bt":"0/24","et":"18/24"},{"lbl":"规则组信号留存","b":29.1,"e":100.0,"bt":"29%","et":"100.4%"},{"lbl":"最难流域零漏洞","b":24.0,"e":68.0,"bt":"24%","et":"68%"},{"lbl":"量化数学（+5R）","b":86.0,"e":92.0,"bt":"86%","et":"92%"},{"lbl":"200 题封存盲测","b":21.0,"e":37.0,"bt":"21%","et":"37%"},{"lbl":"抵御覆盖攻击","b":44.0,"e":74.0,"bt":"44%","et":"74%"},{"lbl":"非恐慌流动率","b":69.8,"e":90.5,"bt":"70%","et":"90.5%"}]}}};
   var CX=280,CY=206,MR=122;
   function pt(v,i){var a=-Math.PI/2+i*(Math.PI/4),r=MR*(v/100);return [CX+r*Math.cos(a),CY+r*Math.sin(a)];}
   function poly(arr){var s=[];for(var i=0;i<arr.length;i++){var p=pt(arr[i],i);s.push(p[0].toFixed(1)+','+p[1].toFixed(1));}return s.join(' ');}
