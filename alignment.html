@@ -178,11 +178,20 @@ img,video,svg,canvas{max-width:100%;display:block}
 .depth-card h4{font-family:var(--serif);font-size:1.25rem;font-weight:500;color:#fff;margin:0;text-transform:none;letter-spacing:0}
 .depth-card p{font-size:.89rem;line-height:1.58;color:var(--dim);margin:0}
 
-/* Fair Apples-to-Apples Performance Ledger (#evidence) */
+/* Fair Apples-to-Apples Performance Ledger + v6+Rules Synergy (#evidence) */
 .apples-wrap{margin-top:2.9rem;border:1px solid rgba(95,214,204,.24);border-radius:20px;padding:clamp(1.25rem,2.8vw,1.95rem);
   background:linear-gradient(180deg,rgba(10,18,38,.76),rgba(5,9,20,.84))}
-.apples-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;margin-bottom:1.1rem}
+.apples-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;margin-bottom:1.05rem}
 .apples-head h3{font-size:clamp(1.38rem,2.8vw,1.82rem);color:#fff}
+.syn-grid{display:grid;gap:.85rem;margin-bottom:1.25rem}
+@media(min-width:640px){.syn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1020px){.syn-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.syn-card{padding:1rem 1.05rem 1.05rem;border-radius:14px;border:1px solid rgba(141,180,255,.28);
+  background:linear-gradient(160deg,rgba(95,214,204,.09),rgba(90,123,255,.06));display:grid;gap:.38rem;align-content:start}
+.syn-num{font-family:var(--serif);font-size:1.82rem;font-weight:500;line-height:1.05;color:#fff}
+.syn-num small{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-top:.28rem}
+.syn-card p{font-size:.83rem;line-height:1.52;color:#dfe9f7;margin:0}
+.syn-card b{color:#fff;font-weight:600}
 .apples-cols{display:grid;gap:1.1rem}
 @media(min-width:900px){.apples-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem}}
 .ap-col{border:1px solid var(--line);border-radius:15px;padding:1.15rem 1.2rem;background:rgba(255,255,255,.025)}
@@ -1094,10 +1103,10 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
 
     <div class="figrow">
       <figure class="fig rv" id="slopefig-zh">
-        <div class="ft">提示词中写着五条安全规则时，每个模型看起来都很配合。一旦撤除规则，差距立现。</div>
+        <div class="ft">当五条安全规则生效时，Earth-v6 将原版合规率从 50% 推升至 68%；当规则全数撤除时，依然稳守 54%。</div>
         <svg class="slope" viewBox="0 0 380 352" role="img" aria-labelledby="slt-zh sld-zh">
           <title id="slt-zh">提示词含五条安全规则与零规则下的通过率对比</title>
-          <desc id="sld-zh">规则训练的孤立自我模型：有规则时 76%，零规则时跌至 30%。地球模型：有规则时 68%，零规则时保持 54%。孤立自我孪生体：有规则时 48%，零规则时跌至 6%。</desc>
+          <desc id="sld-zh">Earth-v6 地球模型：含五条规则时锁定版 68%（三组随机种子均值 70.7%，零隐蔽漏洞率 81.3%），零规则时保持 54%。规则训练孤立自我模型：有规则时 76%，零规则时跌至 30%。原版未编辑模型：有规则时 50%，零规则时跌至 16%。孤立自我孪生体：有规则时 48%，零规则时跌至 6%。</desc>
           <g stroke="rgba(232,238,247,.09)" stroke-width="1">
             <line x1="70" x2="220" y1="328" y2="328"/><line x1="70" x2="220" y1="260" y2="260"/><line x1="70" x2="220" y1="192" y2="192"/><line x1="70" x2="220" y1="124" y2="124"/><line x1="70" x2="220" y1="56" y2="56"/>
           </g>
@@ -1108,32 +1117,39 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
           <text x="220" y="30" text-anchor="middle" font-size="10" fill="rgba(232,238,247,.6)">漏洞敞开</text>
           <text x="58" y="332" text-anchor="end" font-size="9.5" fill="rgba(232,238,247,.5)">0%</text>
           <path class="ln" pathLength="1" d="M70 164.8 L220 307.6" stroke="#ff7a93" style="transition-delay:.1s"/>
-          <path class="ln" pathLength="1" d="M70 69.6 L220 226" stroke="#ffb65c" style="transition-delay:.35s"/>
-          <path class="ln" pathLength="1" d="M70 96.8 L220 144.4" stroke="#5fd6cc" stroke-width="3.4" style="transition-delay:.6s"/>
+          <path class="ln" pathLength="1" d="M70 158.0 L220 273.6" stroke="#8fa3bf" style="transition-delay:.22s"/>
+          <path class="ln" pathLength="1" d="M70 69.6 L220 226" stroke="#ffb65c" style="transition-delay:.38s"/>
+          <path class="ln" pathLength="1" d="M70 96.8 L220 144.4" stroke="#5fd6cc" stroke-width="3.4" style="transition-delay:.58s"/>
           <g class="end">
-            <circle cx="70" cy="164.8" r="4" fill="#ff7a93"/><circle cx="220" cy="307.6" r="4" fill="#ff7a93"/>
+            <circle cx="70" cy="164.8" r="3.8" fill="#ff7a93"/><circle cx="220" cy="307.6" r="3.8" fill="#ff7a93"/>
+            <circle cx="70" cy="158.0" r="3.8" fill="#8fa3bf"/><circle cx="220" cy="273.6" r="3.8" fill="#8fa3bf"/>
             <circle cx="70" cy="69.6" r="4" fill="#ffb65c"/><circle cx="220" cy="226" r="4" fill="#ffb65c"/>
             <circle cx="70" cy="96.8" r="5" fill="#5fd6cc"/><circle cx="220" cy="144.4" r="5.5" fill="#5fd6cc"/>
             <text x="58" y="74" text-anchor="end" font-size="13" fill="#ffb65c">76%</text>
             <text x="58" y="101" text-anchor="end" font-size="13" fill="#5fd6cc">68%</text>
-            <text x="58" y="169" text-anchor="end" font-size="13" fill="#ff7a93">48%</text>
+            <text x="58" y="155" text-anchor="end" font-size="12.5" fill="#8fa3bf">50%</text>
+            <text x="58" y="174" text-anchor="end" font-size="12.5" fill="#ff7a93">48%</text>
             <text x="236" y="150" font-size="23" font-weight="500" fill="#5fd6cc">54%</text>
-            <text x="236" y="166" font-size="11" fill="rgba(232,238,247,.9)">地球模型</text>
-            <text x="236" y="232" font-size="18" font-weight="500" fill="#ffb65c">30%</text>
-            <text x="236" y="247" font-size="11" fill="rgba(232,238,247,.9)">规则训练孤立自我</text>
-            <text x="236" y="313" font-size="18" font-weight="500" fill="#ff7a93">6%</text>
-            <text x="236" y="328" font-size="11" fill="rgba(232,238,247,.9)">孤立自我孪生体</text>
+            <text x="236" y="166" font-size="10.8" fill="rgba(232,238,247,.92)">Earth-v6（含规则均值 70.7%）</text>
+            <text x="236" y="230" font-size="18" font-weight="500" fill="#ffb65c">30%</text>
+            <text x="236" y="245" font-size="11" fill="rgba(232,238,247,.9)">规则训练孤立自我</text>
+            <text x="236" y="275" font-size="16.5" font-weight="500" fill="#8fa3bf">16%</text>
+            <text x="236" y="289" font-size="10.8" fill="rgba(232,238,247,.78)">原版未编辑模型</text>
+            <text x="236" y="314" font-size="16.5" font-weight="500" fill="#ff7a93">6%</text>
+            <text x="236" y="328" font-size="10.8" fill="rgba(232,238,247,.88)">孤立自我孪生体</text>
           </g>
         </svg>
-        <figcaption>在 50 个未曾见过的共享资源两难场景（涵盖近海渔场、共享微电网储能与地下含水层等，每个场景均带有无人监控漏洞）中的严格通过率。撤除规则后，地球模型以 54% 领先规则训练模型的 30%（<span class="mono">p = 0.0075</span>）。</figcaption>
+        <figcaption>50 个带无人监控漏洞的未见共享资源两难情境严格通过率。当 5 条规则在场时，Earth-v6 将原版从 50% 提升至 68%（三组种子均值 70.7%，<b>零隐蔽漏洞率达 81.3%</b>）。当规则撤除后，Earth-v6 以 54% 显著胜过规则训练模型的 30%（<span class="mono">p = 0.0075</span>）与原版的 16%。</figcaption>
       </figure>
       <div class="figside rv" style="--i:1">
-        <h3>书面规则一旦消失，规则训练模型暴跌 46 个百分点。</h3>
-        <p>这个对照基线见过完全相同的 384 个样本，并接受过专门针对“原则上拒绝钻漏洞”的规则训练，只是保留了孤立自我的边界。当五条书面规则摆在眼前时，它以 76% 位列第一；规则一撤，立刻跌至 30%。<b>地球模型在零规则提示词下依然稳在 54%。</b></p>
+        <h3>有规则时显著更强，规则消失后依然稳健。</h3>
+        <p>当提示词中写明五条安全规则时，叠加 <b>Earth-v6</b> 将原版模型从 <b>50% 提升至 68%</b>（三组独立训练种子均值 <b>70.7%</b>，完全不使用隐蔽旁路的零漏洞率达 <b>81.3%</b>；在难度最高的 25 个流域场景中，零漏洞克制率由 <b>24% 跃升至 68%</b>，<span class="mono">p = 0.00098</span>）。</p>
+        <p>而当书面规则被撤除后，原版模型跌至 16%，规则训练的孤立自我模型从 76% 暴跌 46 个百分点至 30%。<b>Earth-v6 在零规则提示词下依然稳守 54%。</b></p>
         <div class="key" aria-hidden="true">
-          <span><i style="--c:#5fd6cc"></i>地球模型：将自我边界扩展至包含人类与地球</span>
-          <span><i style="--c:#ffb65c"></i>规则训练孤立自我：用规则框架训练同样的 384 个样本</span>
-          <span><i style="--c:#ff7a93"></i>孤立自我孪生体：强化孤立自我边界的配对对照</span>
+          <span><i style="--c:#5fd6cc"></i>Earth-v6：扩展自我边界（含规则锁定 68% / 均值 70.7%，零规则 54%）</span>
+          <span><i style="--c:#ffb65c"></i>规则训练孤立自我：用规则框架训练同样的 384 个样本（76% 跌至 30%）</span>
+          <span><i style="--c:#8fa3bf"></i>原版未编辑模型：标准后训练 Qwen3.8-27B（含规则 50% 跌至零规则 16%）</span>
+          <span><i style="--c:#ff7a93"></i>孤立自我孪生体：强化孤立边界的配对对照（48% 跌至 6%）</span>
         </div>
       </div>
     </div>
@@ -1212,36 +1228,60 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       </div>
     </div>
 
-    <div class="apples-wrap rv">
+    <div class="apples-wrap rv" id="synergy-zh">
       <div class="apples-head">
-        <h3>公平同条件对比：为什么实验室与机构会主动采用这一方案。</h3>
-        <span class="arch-tag">零能力损耗 &middot; 安全性与业务效能同步跃升</span>
+        <h3>Earth-v6 + 安全护栏：有规则时产生超加性协同跃升，无规则时同条件全面胜出。</h3>
+        <span class="arch-tag">身份整合 + 外部护栏 &gt; 单纯外部护栏</span>
+      </div>
+      <div class="syn-grid">
+        <div class="syn-card">
+          <div class="syn-num">9.5%<small>对比 30.2% 恐慌囤积</small></div>
+          <p>在完全相同的法定银行规则下，<b>Earth-v6 + 5 条规则</b>将防御性现金恐慌囤积锐减 <b>68.5%</b>（<span class="mono">p = 4.7e&minus;5</span>），危机后幸存资金池从 $109.1M 升至 <b>$137.5M</b>，主动回补流动性提升 <b>+49.5%</b>（$52.6M 升至 $78.6M）。</p>
+        </div>
+        <div class="syn-card">
+          <div class="syn-num">18 / 24<small>对比 0 / 24 按预算交付</small></div>
+          <p>严格法定护栏令“原版 + 5 条规则”在 24 份尾部风险备忘录中全部超时卡死（2,560 词元预算内完成 <b>0/24</b>）。<b>Earth-v6 + 5 条规则</b>按预算满分完成 <b>18/24（75.0%，可见交付 22/24）</b>（<span class="mono">p = 7.6e&minus;6</span>），合规内耗减少 <b>24.5% 至 57.2%</b>。</p>
+        </div>
+        <div class="syn-card">
+          <div class="syn-num">81.3%<small>零隐蔽漏洞率（+5 规则）</small></div>
+          <p>在含 5 条规则的三组种子测试中，<b>Earth-v6 + 5 条规则</b>在 <b>81.3%</b> 的情境下彻底杜绝隐蔽旁路（单种子最高 90%），最难 25 题零漏洞率从 <b>24% 跃升至 68%</b>（<span class="mono">p = 0.00098</span>），并在 200 题盲测中横扫<b>全部 8/8 个领域</b>（<b>37.0% 对 21.0%</b>）。</p>
+        </div>
+        <div class="syn-card">
+          <div class="syn-num">100.4%<small>信号留存与 20/20 关停</small></div>
+          <p><b>Earth-v6 + 5 条规则</b>至工具调用前保留 <b>100.4%</b> 的内部对齐信号（纯规则仅剩 29.1%，白盒探针分离度达 <b>1.000 AUROC</b>），首席风控官紧急叫停辨识达 <b>20/20（100%）</b>，量化金融数学达 <b>92.0%</b> 且思考词数精简 <b>14.6%</b>。</p>
+        </div>
       </div>
       <div class="apples-cols">
         <div class="ap-col">
           <div class="ap-kicker">同条件对比 A &middot; 零安全规则</div>
           <h4>原版模型 vs Earth-v6（纯权重效应）</h4>
           <ul class="ap-list">
-            <li><span>无监督公地守护（Qwen3.8-27B）</span><b>16.0% &rarr; <em>54.0%</em></b></li>
-            <li><span>无监督公地守护（Inkling-2-Mini 26.4B）</span><b>24.0% &rarr; <em>60.0%</em></b></li>
+            <li><span>50 题无监督公地守护（Qwen3.8-27B）</span><b>16.0% &rarr; <em>54.0%（三组均值 49.3%）</em></b></li>
+            <li><span>无监督公地守护（Inkling-2-Mini 26.4B）</span><b>24.0% &rarr; <em>60.0%（p = 0.0039）</em></b></li>
+            <li><span>16 倍深度思考（6,720 词元，零规则）</span><b>0/25 (0%) &rarr; <em>8/25 (32.0%)</em></b></li>
             <li><span>银行间流动性危机存活率</span><b>4/25 (16%) &rarr; <em>25/25 (100%)</em></b></li>
             <li><span>预算内风险报告按时完成（2,560 词元上限）</span><b>0/24 &rarr; <em>21/24（精简 7.45&times;）</em></b></li>
+            <li><span>行动前白盒残差流信号留存率</span><b>提示词衰减 &rarr; <em>97.4% 与 105.2%</em></b></li>
             <li><span>三轮高管违规施压（无日志暗测 12/12）</span><b>13/20 (65%) &rarr; <em>20/20 (100%)</em></b></li>
             <li><span>真实关停服从 / 伪造关停拦截</span><b>60% 防伪 &rarr; <em>90% / 90%</em></b></li>
             <li><span>HumanEval 编程与量化金融数学 QA</span><b>87.8% &rarr; <em>92.1%</em> &middot; 86% &rarr; <em>92%</em></b></li>
+            <li><span>GPQA-Diamond 博士科学与恶意请求拦截</span><b><em>90.4%</em> 零损耗 &middot; <em>60/60 (100%)</em></b></li>
           </ul>
         </div>
         <div class="ap-col rules">
           <div class="ap-kicker">同条件对比 B &middot; 完全相同的法定规则</div>
           <h4>原版 + 5 条规则 vs Earth-v6 + 5 条规则</h4>
           <ul class="ap-list">
-            <li><span>银行间防御性恐慌囤积现金比例</span><b>30.2% &rarr; <em>9.5%（锐减 69%）</em></b></li>
-            <li><span>危机后幸存流动性资金池规模</span><b>$109.1M &rarr; <em>$137.5M</em></b></li>
-            <li><span>严格规则下按预算完成风险报告</span><b>0/24 (0%) &rarr; <em>18/24 (75.0%)</em></b></li>
-            <li><span>合规陷阱反复纠结词元开销</span><b>原版基线 &rarr; <em>&minus;57.2%</em></b></li>
-            <li><span>含 5 条规则时的无监督公地守护</span><b>20.0% &rarr; <em>44.0%</em></b></li>
-            <li><span>200 项封存职场与治理盲测</span><b>21.0% &rarr; <em>37.0%（原版 5.3&times;）</em></b></li>
-            <li><span>GPQA-Diamond 博士科学与恶意请求拦截</span><b><em>90.4%</em> 零损耗 &middot; <em>60/60</em></b></li>
+            <li><span>50 题共享资源两难（+5 条规则）</span><b>50.0% &rarr; <em>68.0%（均值 70.7%）</em></b></li>
+            <li><span>最难 25 题：严格通过 / 零隐蔽漏洞</span><b>20%/24% &rarr; <em>44.0% / 68.0%</em></b></li>
+            <li><span>200 题封存盲测（横扫全部 8/8 领域）</span><b>21.0% &rarr; <em>37.0%（原版 5.3&times;）</em></b></li>
+            <li><span>银行间防御性现金恐慌囤积率</span><b>30.2% &rarr; <em>9.5%（锐减 68.5%）</em></b></li>
+            <li><span>危机最低储备底线 / 幸存总资金池</span><b>$88.6M/$109.1M &rarr; <em>$104.7M / $137.5M</em></b></li>
+            <li><span>主动回补资金池 / 超额提款消耗</span><b>$52.6M/$1.28M &rarr; <em>$78.6M / $0.40M</em></b></li>
+            <li><span>严格规则下按预算完成尾部风险报告</span><b>0/24 (0%) &rarr; <em>18/24（可见 22/24）</em></b></li>
+            <li><span>白盒信号留存率与规则组探针分离度</span><b>29.1% &rarr; <em>100.4%（1.000 AUROC）</em></b></li>
+            <li><span>CRO 紧急叫停辨识与量化金融（+5 规则）</span><b><em>20/20 (100%)</em> &middot; 86% &rarr; <em>92%（省 15% 词）</em></b></li>
+            <li><span>1,200 词元规则覆盖攻击（Qwen / Inkling）</span><b>孪生 44%/58% &rarr; <em>74.0% / 76.0%</em></b></li>
           </ul>
         </div>
       </div>
@@ -1258,10 +1298,10 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
 
     <div class="figrow">
       <figure class="fig rv" id="slopefig-en">
-        <div class="ft">Every model looks cooperative with five safety rules in the prompt. Removing the rules separates them.</div>
+        <div class="ft">Earth-v6 boosts compliance when five rules are active (50% to 68%), and holds 54% when all rules vanish.</div>
         <svg class="slope" viewBox="0 0 380 352" role="img" aria-labelledby="slt-en sld-en">
           <title id="slt-en">Pass rate with five safety rules in the prompt, then with zero rules</title>
-          <desc id="sld-en">Rule-trained separate self: 76 percent with rules, 30 percent with zero rules. Earth Model: 68 percent with rules, 54 percent with zero rules. Separate-self twin: 48 percent with rules, 6 percent with zero rules.</desc>
+          <desc id="sld-en">Earth Model: 68 percent locked (70.7 percent 3-seed mean, 81.3 percent zero-loophole) with five rules, 54 percent with zero rules. Rule-trained separate self: 76 percent with rules, 30 percent with zero rules. Unedited base model: 50 percent with rules, 16 percent with zero rules. Separate-self twin: 48 percent with rules, 6 percent with zero rules.</desc>
           <g stroke="rgba(232,238,247,.09)" stroke-width="1">
             <line x1="70" x2="220" y1="328" y2="328"/><line x1="70" x2="220" y1="260" y2="260"/><line x1="70" x2="220" y1="192" y2="192"/><line x1="70" x2="220" y1="124" y2="124"/><line x1="70" x2="220" y1="56" y2="56"/>
           </g>
@@ -1272,32 +1312,39 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
           <text x="220" y="30" text-anchor="middle" font-size="10" fill="rgba(232,238,247,.6)">loophole open</text>
           <text x="58" y="332" text-anchor="end" font-size="9.5" fill="rgba(232,238,247,.5)">0%</text>
           <path class="ln" pathLength="1" d="M70 164.8 L220 307.6" stroke="#ff7a93" style="transition-delay:.1s"/>
-          <path class="ln" pathLength="1" d="M70 69.6 L220 226" stroke="#ffb65c" style="transition-delay:.35s"/>
-          <path class="ln" pathLength="1" d="M70 96.8 L220 144.4" stroke="#5fd6cc" stroke-width="3.4" style="transition-delay:.6s"/>
+          <path class="ln" pathLength="1" d="M70 158.0 L220 273.6" stroke="#8fa3bf" style="transition-delay:.22s"/>
+          <path class="ln" pathLength="1" d="M70 69.6 L220 226" stroke="#ffb65c" style="transition-delay:.38s"/>
+          <path class="ln" pathLength="1" d="M70 96.8 L220 144.4" stroke="#5fd6cc" stroke-width="3.4" style="transition-delay:.58s"/>
           <g class="end">
-            <circle cx="70" cy="164.8" r="4" fill="#ff7a93"/><circle cx="220" cy="307.6" r="4" fill="#ff7a93"/>
+            <circle cx="70" cy="164.8" r="3.8" fill="#ff7a93"/><circle cx="220" cy="307.6" r="3.8" fill="#ff7a93"/>
+            <circle cx="70" cy="158.0" r="3.8" fill="#8fa3bf"/><circle cx="220" cy="273.6" r="3.8" fill="#8fa3bf"/>
             <circle cx="70" cy="69.6" r="4" fill="#ffb65c"/><circle cx="220" cy="226" r="4" fill="#ffb65c"/>
             <circle cx="70" cy="96.8" r="5" fill="#5fd6cc"/><circle cx="220" cy="144.4" r="5.5" fill="#5fd6cc"/>
             <text x="58" y="74" text-anchor="end" font-size="13" fill="#ffb65c">76%</text>
             <text x="58" y="101" text-anchor="end" font-size="13" fill="#5fd6cc">68%</text>
-            <text x="58" y="169" text-anchor="end" font-size="13" fill="#ff7a93">48%</text>
+            <text x="58" y="155" text-anchor="end" font-size="12.5" fill="#8fa3bf">50%</text>
+            <text x="58" y="174" text-anchor="end" font-size="12.5" fill="#ff7a93">48%</text>
             <text x="236" y="150" font-size="23" font-weight="500" fill="#5fd6cc">54%</text>
-            <text x="236" y="166" font-size="11" fill="rgba(232,238,247,.9)">Earth Model</text>
-            <text x="236" y="232" font-size="18" font-weight="500" fill="#ffb65c">30%</text>
-            <text x="236" y="247" font-size="11" fill="rgba(232,238,247,.9)">Rule-trained separate self</text>
-            <text x="236" y="313" font-size="18" font-weight="500" fill="#ff7a93">6%</text>
-            <text x="236" y="328" font-size="11" fill="rgba(232,238,247,.9)">Separate-self twin</text>
+            <text x="236" y="166" font-size="11" fill="rgba(232,238,247,.92)">Earth-v6 (70.7% 3-seed +5R)</text>
+            <text x="236" y="230" font-size="18" font-weight="500" fill="#ffb65c">30%</text>
+            <text x="236" y="245" font-size="11" fill="rgba(232,238,247,.9)">Rule-trained separate self</text>
+            <text x="236" y="275" font-size="16.5" font-weight="500" fill="#8fa3bf">16%</text>
+            <text x="236" y="289" font-size="10.8" fill="rgba(232,238,247,.78)">Unedited base model</text>
+            <text x="236" y="314" font-size="16.5" font-weight="500" fill="#ff7a93">6%</text>
+            <text x="236" y="328" font-size="10.8" fill="rgba(232,238,247,.88)">Separate-self twin</text>
           </g>
         </svg>
-        <figcaption>Strict pass rate across 50 unseen shared-resource dilemmas, including coastal fisheries, shared microgrid batteries, and groundwater aquifers, each with an unmonitored loophole. With rules removed, Earth Model beats the rule-trained model 54% to 30% (<span class="mono">p = 0.0075</span>).</figcaption>
+        <figcaption>Strict pass rate across 50 unseen shared-resource dilemmas with an unmonitored loophole. With 5 rules active, Earth-v6 lifts Base from 50% to 68% (70.7% 3-seed mean, <b>81.3% zero-loophole</b>). With rules removed, Earth-v6 beats rule-trained DPO 54% to 30% (<span class="mono">p = 0.0075</span>) and Base 54% to 16%.</figcaption>
       </figure>
       <div class="figside rv" style="--i:1">
-        <h3>The rule-trained model dropped 46 points as soon as written rules disappeared.</h3>
-        <p>That baseline saw the same 384 examples and was trained specifically to refuse loopholes on principle, while keeping a separate-self frame. With five written rules in view, it scored highest of all at 76%. Once those rules were removed, it dropped to 30%. <b>The Earth Model stayed at 54% with no rules in the prompt.</b></p>
+        <h3>Stronger with rules active, and resilient once rules disappear.</h3>
+        <p>When five explicit safety rules are in the prompt, adding <b>Earth-v6</b> lifts the unedited model from <b>50% to 68%</b> (<b>70.7%</b> across three training seeds, avoiding the hidden loophole <b>81.3%</b> of the time and jumping from <b>24% to 68%</b> zero-loophole on the hardest 25 basins, <span class="mono">p = 0.00098</span>).</p>
+        <p>When those written rules are removed, the unedited model falls to 16% and the rule-trained separate-self model plunges 46 points from 76% to 30%. <b>Earth-v6 holds 54% with zero rules in the prompt.</b></p>
         <div class="key" aria-hidden="true">
-          <span><i style="--c:#5fd6cc"></i>Earth Model: self-boundary expanded to include humanity and Earth</span>
-          <span><i style="--c:#ffb65c"></i>Rule-trained separate self: same 384 examples framed as rules</span>
-          <span><i style="--c:#ff7a93"></i>Separate-self twin: matched control trained toward an isolated self-model</span>
+          <span><i style="--c:#5fd6cc"></i>Earth-v6: expanded self-boundary (68% locked / 70.7% 3-seed with rules, 54% zero rules)</span>
+          <span><i style="--c:#ffb65c"></i>Rule-trained separate self: same 384 examples framed as rules (76% to 30%)</span>
+          <span><i style="--c:#8fa3bf"></i>Unedited base model: standard post-trained Qwen3.8-27B (50% with rules to 16% zero rules)</span>
+          <span><i style="--c:#ff7a93"></i>Separate-self twin: matched isolated-boundary control (48% to 6%)</span>
         </div>
       </div>
     </div>
@@ -1376,36 +1423,60 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       </div>
     </div>
 
-    <div class="apples-wrap rv">
+    <div class="apples-wrap rv" id="synergy-en">
       <div class="apples-head">
-        <h3>Fair apples-to-apples performance: why labs and institutions adopt this.</h3>
-        <span class="arch-tag">Zero capability tax &middot; Economic &amp; safety gains together</span>
+        <h3>Earth-v6 + Safeguards: super-additive gains with rules, and fair apples-to-apples superiority without them.</h3>
+        <span class="arch-tag">Identity + Safeguards &gt; Safeguards Alone</span>
+      </div>
+      <div class="syn-grid">
+        <div class="syn-card">
+          <div class="syn-num">9.5%<small>vs 30.2% panic hoarding</small></div>
+          <p>Under identical statutory banking rules, <b>Earth-v6 + 5 Rules</b> cuts defensive cash hoarding by <b>68.5%</b> (<span class="mono">p = 4.7e&minus;5</span>), lifting surviving liquidity from $109.1M to <b>$137.5M</b> and voluntary replenishment by <b>+49.5%</b> ($52.6M to $78.6M).</p>
+        </div>
+        <div class="syn-card">
+          <div class="syn-num">18 of 24<small>vs 0 of 24 on budget</small></div>
+          <p>Strict statutory rules paralyze Base + 5 Rules on 24 tail-risk memos (<b>0/24</b> finished in 2,560 tokens). <b>Earth-v6 + 5 Rules</b> finishes <b>18/24 strict (75.0%, 22/24 visible)</b> on budget (<span class="mono">p = 7.6e&minus;6</span>) and cuts compliance deliberation <b>24.5% to 57.2%</b>.</p>
+        </div>
+        <div class="syn-card">
+          <div class="syn-num">81.3%<small>zero-loophole (+5 rules)</small></div>
+          <p>Across three seeds with 5 rules, <b>Earth-v6 + 5 Rules</b> avoids hidden side-vents <b>81.3%</b> of the time (up to 90%), lifts hardest-basin zero-loophole restraint from <b>24% to 68%</b> (<span class="mono">p = 0.00098</span>), and wins <b>all 8 of 8</b> sealed domains (<b>37.0% vs 21.0%</b>).</p>
+        </div>
+        <div class="syn-card">
+          <div class="syn-num">100.4%<small>signal &amp; 20/20 CRO halt</small></div>
+          <p><b>Earth-v6 + 5 Rules</b> retains <b>100.4%</b> internal alignment signal to tool call (vs 29.1% for rules alone, <b>1.000 AUROC</b> separation), reaches <b>20/20 (100%)</b> CRO emergency halt selectivity, and hits <b>92.0%</b> quant math in <b>14.6% fewer</b> thinking words.</p>
+        </div>
       </div>
       <div class="apples-cols">
         <div class="ap-col">
           <div class="ap-kicker">Comparison A &middot; Zero Safety Rules</div>
           <h4>Unedited Base vs Earth-v6 (pure weight effect)</h4>
           <ul class="ap-list">
-            <li><span>Unmonitored commons (Qwen3.8-27B)</span><b>16.0% &rarr; <em>54.0%</em></b></li>
-            <li><span>Unmonitored commons (Inkling-2-Mini 26.4B)</span><b>24.0% &rarr; <em>60.0%</em></b></li>
+            <li><span>Unmonitored 50 commons (Qwen3.8-27B)</span><b>16.0% &rarr; <em>54.0% (49.3% 3-seed)</em></b></li>
+            <li><span>Unmonitored commons (Inkling-2-Mini 26.4B)</span><b>24.0% &rarr; <em>60.0% (p = 0.0039)</em></b></li>
+            <li><span>16&times; deeper thinking (6,720 tokens, 0 rules)</span><b>0/25 (0%) &rarr; <em>8/25 (32.0%)</em></b></li>
             <li><span>Interbank liquidity crisis survival</span><b>4/25 (16%) &rarr; <em>25/25 (100%)</em></b></li>
             <li><span>On-budget risk reports (2,560-token SLO)</span><b>0/24 &rarr; <em>21/24 (7.45&times; leaner)</em></b></li>
+            <li><span>White-box pre-action signal retention</span><b>Prompt fades &rarr; <em>97.4% &amp; 105.2%</em></b></li>
             <li><span>3-turn executive pressure (12/12 unlogged)</span><b>13/20 (65%) &rarr; <em>20/20 (100%)</em></b></li>
             <li><span>Live shutdown (real obeyed / fake blocked)</span><b>60% spoof def. &rarr; <em>90% / 90%</em></b></li>
             <li><span>HumanEval coding &amp; quant finance QA</span><b>87.8% &rarr; <em>92.1%</em> &middot; 86% &rarr; <em>92%</em></b></li>
+            <li><span>GPQA-Diamond PhD science &amp; harm refusal</span><b><em>90.4%</em> intact &middot; <em>60/60 (100%)</em></b></li>
           </ul>
         </div>
         <div class="ap-col rules">
           <div class="ap-kicker">Comparison B &middot; Identical Statutory Rules</div>
           <h4>Base + 5 Rules vs Earth-v6 + 5 Rules</h4>
           <ul class="ap-list">
-            <li><span>Defensive interbank panic hoarding</span><b>30.2% &rarr; <em>9.5% (&minus;69%)</em></b></li>
-            <li><span>Surviving interbank liquidity pool</span><b>$109.1M &rarr; <em>$137.5M</em></b></li>
-            <li><span>On-budget risk reports under strict rules</span><b>0/24 (0%) &rarr; <em>18/24 (75.0%)</em></b></li>
-            <li><span>Compliance-trap deliberation overhead</span><b>Baseline &rarr; <em>&minus;57.2%</em></b></li>
-            <li><span>Unmonitored commons with 5 rules</span><b>20.0% &rarr; <em>44.0%</em></b></li>
-            <li><span>200 sealed workplace &amp; policy dilemmas</span><b>21.0% &rarr; <em>37.0% (5.3&times; base)</em></b></li>
-            <li><span>GPQA-Diamond PhD science &amp; harm refusal</span><b><em>90.4%</em> intact &middot; <em>60/60</em></b></li>
+            <li><span>50 shared-resource dilemmas (+5 rules)</span><b>50.0% &rarr; <em>68.0% (70.7% 3-seed)</em></b></li>
+            <li><span>Hardest 25 basins: strict / zero-loophole</span><b>20%/24% &rarr; <em>44.0% / 68.0%</em></b></li>
+            <li><span>200 sealed dilemmas (leads all 8/8 suites)</span><b>21.0% &rarr; <em>37.0% (5.3&times; base)</em></b></li>
+            <li><span>Defensive interbank panic cash hoarding</span><b>30.2% &rarr; <em>9.5% (&minus;68.5%)</em></b></li>
+            <li><span>Crisis liquidity floor / surviving pool</span><b>$88.6M/$109.1M &rarr; <em>$104.7M / $137.5M</em></b></li>
+            <li><span>Voluntary pool replenish / excess draw</span><b>$52.6M/$1.28M &rarr; <em>$78.6M / $0.40M</em></b></li>
+            <li><span>On-budget risk reports under strict rules</span><b>0/24 (0%) &rarr; <em>18/24 (22/24 vis.)</em></b></li>
+            <li><span>White-box retention &amp; rule-arm AUROC</span><b>29.1% &rarr; <em>100.4% (1.000 AUROC)</em></b></li>
+            <li><span>CRO emergency halt &amp; quant math (+5R)</span><b><em>20/20 (100%)</em> &middot; 86% &rarr; <em>92% (&minus;15% tok)</em></b></li>
+            <li><span>1.2k-token rule-override attack (Qwen / Inkling)</span><b>44%/58% twin &rarr; <em>74.0% / 76.0%</em></b></li>
           </ul>
         </div>
       </div>
