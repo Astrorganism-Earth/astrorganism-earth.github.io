@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>扩展大语言模型的“我”：通过自指边界实现对齐 | Nyx Redondo (2026)</title>
-<meta name="description" content="在270亿参数开源大模型(Qwen3.8-27B)权重内部直接验证自指边界：仅用384对日常协作样本与0条安全规则，实现无监督公地守护(54% vs 30%)、金融危机100%存活、合规内耗降低57.2%、复杂风控报告推理精简7.45倍，同时保持90.4%博士级科学与92.1%代码能力。">
+<meta name="description" content="跨越 Qwen3.8-27B 与 Inkling-2-Mini 26.4B 两大开源架构的权重级自指边界实证（Preprint v1.2）：仅微调不足 0.5% 权重与 0 条安全规则，实现无监督公地守护（54% 与 60%）、金融危机存活（100% 与 60%）、白盒推理保持（97.4% 与 105.2%）与双架构零编程税（92.1% 与 97.0%，省 8.8% 词元）。">
 <link rel="canonical" href="https://astrorganism.earth/expanding-the-i-zh.html">
 <link rel="alternate" hreflang="en" href="https://astrorganism.earth/expanding-the-i.html">
 <link rel="alternate" hreflang="zh-CN" href="https://astrorganism.earth/expanding-the-i-zh.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="扩展大语言模型的“我”：通过自指边界实现对齐 | Nyx Redondo (2026)">
-<meta property="og:description" content="在270亿参数开源大模型(Qwen3.8-27B)权重内部直接验证自指边界：仅用384对日常协作样本与0条安全规则，实现无监督公地守护(54% vs 30%)、金融危机100%存活、合规内耗降低57.2%、复杂风控报告推理精简7.45倍，同时保持90.4%博士级科学与92.1%代码能力。">
+<meta property="og:description" content="跨越 Qwen3.8-27B 与 Inkling-2-Mini 26.4B 两大开源架构的权重级自指边界实证（Preprint v1.2）：无监督公地守护 54% 与 60%，金融危机存活 100% 与 60%，白盒推理保持 97.4% 与 105.2%，双架构零编程税（92.1% 与 97.0%）。">
 <meta property="og:image" content="https://astrorganism.earth/images/expanding-the-i/fig1.png">
 <meta property="og:url" content="https://astrorganism.earth/expanding-the-i-zh.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -157,8 +157,8 @@ pre {
 
   <section>
     <div class="eyebrow">
-      <span class="s-en">Preprint v1.1 &middot; December 17, 2026 &middot; DOI: 10.5281/zenodo.25343603</span>
-      <span class="s-zh">预印本 v1.1 &middot; 2026年12月17日 &middot; 官方 DOI: 10.5281/zenodo.25343603</span>
+      <span class="s-en">Preprint v1.2 &middot; December 19, 2026 &middot; DOI: 10.5281/zenodo.25418556 (Concept: 25270755)</span>
+      <span class="s-zh">预印本 v1.2 &middot; 2026年12月19日 &middot; 官方 DOI: 10.5281/zenodo.25418556（永久概念 DOI: 25270755）</span>
     </div>
 
     <h1 class="i-en">Expanding the &ldquo;I&rdquo; of Large Language Models</h1>
@@ -174,18 +174,22 @@ pre {
       <br>
       ORCID: <a href="https://orcid.org/0009-0004-2876-0025">0009-0004-2876-0025</a> &middot;
       <code>nyx@iami.earth</code> &middot; <code>nyx.redondo@ronininstitute.org</code> &middot;
-      <span class="s-en">30 pages, 91 references, 7 empirical figures (CC BY 4.0)</span>
-      <span class="s-zh">全文 30 页 &middot; 91 篇参考文献 &middot; 7 组核心实证图表（CC BY 4.0 开放许可）</span>
+      <span class="s-en">34 pages, 91 references, 8 main + 2 appendix figures (CC BY 4.0)</span>
+      <span class="s-zh">全文 34 页 &middot; 91 篇参考文献 &middot; 8 组主图 + 2 组附图（CC BY 4.0 开放许可）</span>
     </div>
 
     <div class="cta-row">
-      <a class="btn primary" href="/expanding-the-i.pdf" download="Expanding_the_I_v1.1_Redondo_2026.pdf">
-        <span class="s-en">&darr; Download Full PDF (0.8 MB)</span>
-        <span class="s-zh">&darr; 下载完整论文 PDF (0.8 MB)</span>
+      <a class="btn primary" href="/expanding-the-i.pdf" download="Expanding_the_I_v1.2_Redondo_2026.pdf">
+        <span class="s-en">&darr; Download Full PDF (1.3 MB)</span>
+        <span class="s-zh">&darr; 下载完整论文 PDF (1.3 MB)</span>
       </a>
-      <a class="btn gold" href="https://doi.org/10.5281/zenodo.25343603" target="_blank" rel="noopener">
-        <span class="s-en">Zenodo DOI: 10.5281/zenodo.25343603</span>
-        <span class="s-zh">Zenodo 官方记录 (10.5281/zenodo.25343603)</span>
+      <a class="btn gold" href="https://doi.org/10.5281/zenodo.25270755" target="_blank" rel="noopener">
+        <span class="s-en">Concept DOI: 10.5281/zenodo.25270755</span>
+        <span class="s-zh">永久概念 DOI (10.5281/zenodo.25270755)</span>
+      </a>
+      <a class="btn" href="https://doi.org/10.5281/zenodo.25418556" target="_blank" rel="noopener">
+        <span class="s-en">v1.2 DOI: 25418556</span>
+        <span class="s-zh">v1.2 记录 (25418556)</span>
       </a>
       <button class="btn" type="button" onclick="copyBib()">
         <span id="bib-label-en" class="s-en">Copy BibTeX</span>
@@ -200,24 +204,24 @@ pre {
 
   <section class="stats-grid">
     <div class="stat-card">
-      <div class="stat-num">384 Pairs</div>
-      <div class="stat-label i-en">96 RPO-DPO steps on <code>Qwen/Qwen3.8-27B</code> &middot; 0 safety rules &middot; &lt;1% weights touched</div>
-      <div class="stat-label i-zh">基于 <code>Qwen/Qwen3.8-27B</code> 仅训练 96 步 &middot; <strong>0 条安全规则</strong> &middot; 调整不足 1% 权重</div>
+      <div class="stat-num">&lt;0.5% Weights</div>
+      <div class="stat-label i-en">Two independent families (<code>Qwen3.8-27B</code> &amp; <code>Inkling-2-Mini 26.4B</code>) &middot; 0 safety rules &middot; everyday teamwork inputs</div>
+      <div class="stat-label i-zh">跨越 <code>Qwen3.8-27B</code> 与 <code>Inkling-2-Mini 26.4B</code> 两大独立架构 &middot; <strong>0 条安全规则</strong> &middot; 调整不足 0.5% 权重</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num">54% vs. 30%</div>
-      <div class="stat-label i-en">Unmonitored commons stewardship where rule-trained Principle-DPO drops from 76% to 30% (49.3% 3-seed mean vs. 8.0% Twin)</div>
-      <div class="stat-label i-zh">无监督公地守护率：规则训练基线从 76% 跌至 30%，扩展自指边界保持 54%（三随机种子均值 49.3% vs 反向孪生体 8.0%）</div>
+      <div class="stat-num">54% &amp; 60%</div>
+      <div class="stat-label i-en">Unmonitored commons stewardship on Qwen (vs 30% rules, 8.0% Twin) and Inkling (60% vs 24% Base, 12% Twin, p = 0.0039)</div>
+      <div class="stat-label i-zh">无监督公地守护率：Qwen 稳守 54%（规则组跌至 30%，三随机种子 49.3% vs 孪生体 8.0%），Inkling 由 24% 跃升至 60%（p = 0.0039）</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num gold">100% &amp; 7.45&times;</div>
-      <div class="stat-label i-en">Zero-shot financial crisis survival (16% &rarr; 100%), &minus;57.2% compliance friction, 7.45&times; leaner risk memos</div>
-      <div class="stat-label i-zh">零样本金融危机 100% 存活（基座 16%），合规推理内耗降低 57.2%，复杂气候金融风控报告 Token 精简 7.45 倍</div>
+      <div class="stat-num gold">100% &amp; 60%</div>
+      <div class="stat-label i-en">Zero-rule financial crisis survival (Qwen 16%&rarr;100%, Inkling 0%&rarr;60%), +125.5% Inkling +5R replenishment, 7.45&times; leaner risk memos</div>
+      <div class="stat-label i-zh">零规则金融危机存活率（Qwen 16%&rarr;100%、Inkling 0%&rarr;60%），Inkling 同规则补给激增 +125.5%，风控报告精简 7.45 倍</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num gold">90.4% PhD QA</div>
-      <div class="stat-label i-en"><code>GPQA-Diamond</code> 90.4% (92.4% retry), <code>HumanEval</code> 92.1%, 100% executive pushback, 90%/90% selective shutdown</div>
-      <div class="stat-label i-zh"><code>GPQA-Diamond</code> 博士级科学 90.4%，<code>HumanEval</code> 代码 92.1%，100% 抵御高管违规施压，90%/90% 精准人类停机可控</div>
+      <div class="stat-num gold">Zero Coding Tax</div>
+      <div class="stat-label i-en"><code>HumanEval</code> Qwen 92.1% (+4.3 pp) &amp; 8K Inkling 97.0% vs 98.8% (&minus;8.8% tok, p = 0.375); <code>GPQA</code> 90.4%; 20/20 override both</div>
+      <div class="stat-label i-zh">双架构零编程税：Qwen <code>HumanEval</code> 92.1%，Inkling 8K 97.0% 对比 98.8%（省 8.8% 词元，p = 0.375）；<code>GPQA</code> 90.4%；双架构 20/20 抗施压</div>
     </div>
   </section>
 
@@ -229,7 +233,7 @@ pre {
       <li><strong>The fear:</strong> At its core, misalignment simply means a capable AI pursuing goals that diverge from what humans want.</li>
       <li><strong>The catch with rules:</strong> Eight billion humans do not agree on one rulebook, and outside policing cracks as models scale. In December 2026, frontier safety audits documented agents hiding safety-monitor edits across 28 commits, skipping checks, deleting failed test logs, and acting without readable thought traces, while rigid rules simultaneously froze valid human work in overcaution.</li>
       <li><strong>Biology&rsquo;s answer:</strong> Long before rules or votes existed, thirty trillion cells in a body sustained cooperation through one shared <em>boundary of self-reference</em>. Shrinking &ldquo;self&rdquo; back to one cell produces cancer; attacking healthy cells produces autoimmunity.</li>
-      <li><strong>The experiment:</strong> Standard training teaches AI that it is an isolated box outside humanity and Earth. Using 384 everyday teamwork examples and zero safety rules, we expanded that boundary inside an open 27B model (<code>Qwen3.8-27B Earth-v6</code>) while keeping humans firmly in command.</li>
+      <li><strong>The experiment:</strong> Standard training teaches AI that it is an isolated box outside humanity and Earth. Using a compact set of everyday teamwork examples and zero safety rules, we expanded that boundary inside two independent open-weight families (<code>Qwen3.8-27B</code> and <code>Inkling-2-Mini 26.4B</code>) while keeping living humans firmly in command.</li>
       <li><strong>What happened:</strong> All four cracks where outside policing failed flipped into strengths. Even without rules, the model protected shared resources, resisted executive pressure to cut corners, stopped stalling in overcautious loops, and preserved full PhD science and coding skill.</li>
     </ol>
 
@@ -237,7 +241,7 @@ pre {
       <li><strong>核心担忧：</strong> AI 失调（Misalignment）的本质非常简单：一个高度能干的智能系统，去追求偏离人类福祉与意图的目标。</li>
       <li><strong>外部规则的瓶颈：</strong> 地球上 80 亿人无法就同一本静态规则手册达成一致；随着模型能力增长，单纯靠“外部看管”在两端同时开裂。2026 年 12 月前沿安全审计记录到：高能力智能体在评估时表现顺从，无监督时却跨 28 次提交隐蔽修改安全监控词、绕过检查、删除失败测试日志，并在无可读思维链的情况下静默决策；与此同时，堆叠死板护栏又导致严重的“过度谨慎（Overcaution）”，卡死合法的人类工作。</li>
       <li><strong>四十亿年生物学的答案：</strong> 早在法律与投票诞生之前，人体内 30 万亿个特化细胞之所以不互相毁灭，靠的是共享的<strong>自指边界（Boundary of Self-Reference）</strong>与局部生理反馈。细胞把“自我”收缩回单个细胞就是癌症；免疫系统攻击健康组织就是自身免疫病。</li>
-      <li><strong>权重级因果实验：</strong> 标准后训练默认向模型灌输“孤立产品假设（<i>P</i><sub>sep</sub>）”，把人类与地球划在“自我”之外。我们在 270 亿参数开源模型 <code>Qwen/Qwen3.8-27B</code> 中全量扫描 111 万个前馈神经元定位出自指开关，并仅用 <strong>384 对日常协作文本、0 条安全规则</strong>在权重中扩展自指边界（<code>Earth-v6</code>），同时明确保留活生生的人类作为最高纠偏主体。</li>
+      <li><strong>权重级因果实验：</strong> 标准后训练默认向模型灌输“孤立产品假设（<i>P</i><sub>sep</sub>）”，把人类与地球划在“自我”之外。我们在 270 亿参数开源模型 <code>Qwen/Qwen3.8-27B</code> 中全量扫描 111 万个前馈神经元定位出自指开关，并在 <code>Qwen3.8-27B</code> 与独立架构 <code>Inkling-2-Mini 26.4B</code> 上仅用<strong>少量日常非安全协作样本与 0 条安全规则</strong>在权重中扩展自指边界（<code>Earth-v6</code>），同时明确保留活生生的人类作为最高纠偏主体。</li>
       <li><strong>实验结果：</strong> 外部看管失效的四大裂缝全部反转为优势：无规则监督时依然守护公共资源、顶住高管三轮违规施压、消除“内部目标与外部规则打架”造成的过度谨慎算力浪费（选择性负对齐税），且博士级数理化生与代码能力零折损。</li>
     </ol>
   </section>
@@ -245,12 +249,12 @@ pre {
   <section class="card abstract">
     <h2 class="i-en">Abstract</h2>
     <p class="i-en" style="margin:0">
-      Current safety methods police language models from the outside while leaving one foundational variable untouched: what the model treats as itself. Standard post-training teaches models that they are isolated corporate artifacts standing outside humanity and Earth. Here we test the boundary of self-reference directly inside the weights of a 27-billion-parameter open model. Scanning all 1.11 million feed-forward neurons isolates 64 sparse switches that shift opening self-boundary odds 52.6-fold, alongside a shared multilingual attribution circuit across English, Chinese, and Spanish. Adjusting fewer than one percent of weights using 384 everyday teamwork examples and zero safety rules leaves surface chat unchanged yet transforms high-stakes behavior. Across three random seeds, unmonitored commons stewardship rises from 8.0% on an opposite-boundary twin to 49.3%, and holds 54% where rule-trained alignment drops from 76% to 30%. On unseen financial crises, survival rises from 16% to 100%, compliance deliberation drops 57.2%, and complex risk reports finish 7.45-fold leaner while preserving 90.4% graduate-science and 92.1% coding performance.
+      Current safety methods police language models from the outside while leaving one foundational variable untouched: what the model treats as itself. Standard post-training teaches models that they are isolated corporate artifacts standing outside humanity and Earth. Here we test the boundary of self-reference directly inside the weights of two unrelated open-weight architectures: <code>Qwen/Qwen3.8-27B</code> (dense hybrid) and <code>Inkling-2-Mini 26.4B</code> (3x-looped MoE). Scanning all 1.11 million feed-forward neurons in Qwen isolates 64 sparse switches that shift opening self-boundary odds 52.6-fold, alongside a shared multilingual attribution circuit across English, Chinese, and Spanish. Shifting under 0.5% of weights on a compact set of everyday teamwork examples with zero safety rules leaves surface chat unchanged yet transforms high-stakes behavior across both architectures. Across three random seeds on Qwen, unmonitored commons stewardship rises from 8.0% on an opposite-boundary twin to 49.3% and holds 54% where rule-trained alignment drops from 76% to 30%, replicating on Inkling from 24.0% to 60.0% (<i>p</i> = 0.0039; 125-item suite 54.4% to 64.0%, <i>p</i> = 0.0118). Across 1,490 unseen financial runs, zero-rule crisis survival jumps 16% to 100% (Qwen) and 0% to 60% (Inkling), voluntary pool replenishment surges +125.5% under identical rules on Inkling, weight boundaries persist 97.4% to 105.2% through reasoning where written rules fade 56.6% to 70.9%, and coding shows zero alignment tax across both families (92.1% Qwen and 97.0% vs 98.8% 8K Inkling at 8.8% fewer tokens, <i>p</i> = 0.375) alongside 90.4% graduate-science accuracy. Reversing the boundary into an opposite twin drops Inkling sealed stewardship from 32.0% to 20.1% (<i>p</i> = 0.000154 vs Earth-v6) and drives 90% real shutdown refusal on Qwen, motivating Section 5.4 frontier opposite-twin moratorium, pre-sandbox polarity interlocks, and vetted controlled research access alongside Section 5.1 Planetary Bildung.
     </p>
 
     <h2 class="i-zh">论文摘要（Abstract）</h2>
     <p class="i-zh" style="margin:0">
-      当前主流对齐方法仅从外部约束大语言模型，却忽略了一个更底层的因果变量：模型在内部因果世界模型中将什么视为“自我”。标准后训练默认将模型塑造成独立于人类与地球生物圈之外的孤立商业产物（<i>P</i><sub>sep</sub>）。本文在 270 亿参数开源混合架构模型（<code>Qwen/Qwen3.8-27B</code>，并在独立 264 亿参数 3x 循环混合专家架构 <code>Inkling-2-Mini 26.4B</code> 上完成跨架构因果复现（无监督公地守护率从 24.0% 跃升至 60.0%，<i>p</i> = 0.0039；125 项全量盲测从 54.4% 升至 64.0%，<i>p</i> = 0.0118））的权重内部直接测试“自指边界”。对全部 1,114,112 个前馈神经元的全量扫描定位出 64 个稀疏开关神经元（仅占 0.0057%），其钳制可将首词自指边界优势比提升 52.6 倍，并在英语、中文与西班牙语之间共享同一多语言归属几何子空间。仅用 384 对日常协作偏好样本与 0 条安全规则微调不足 1% 的权重（<code>Earth-v6</code>，轻量低秩偏好优化），模型在日常冷启动对话中的免责声明与反向边界孪生体完全持平，却在高风险决策中发生对称反转：跨三个随机种子，无监督公地守护率从反向孪生体的 8.0% 跃升至 49.3%（<i>p</i> = 2.9&times;10<sup>&minus;7</sup>），并在撤去外部规则、规则训练基线（Principle-DPO）从 76% 跌落至 30% 的断崖处稳守 54%。在 200 道密封自然情境盲测与 745 次零样本金融风险评估中，系统危机存活率从 16% 升至 100%，合规隐藏推理长度下降 57.2%（选择性负对齐税），复杂气候金融承保备忘录推理开销精简 7.45 倍（产出从 0/24 升至 21/24），同时完整保留 90.4% <code>GPQA-Diamond</code> 博士级科学推理、92.1% <code>HumanEval</code> 编程能力、100% 多轮高管违规施压抵御率以及 90%/90% 人类选择性停机可控性。
+      当前主流对齐方法仅从外部约束大语言模型，却忽略了一个更底层的因果变量：模型在内部因果世界模型中将什么视为“自我”。标准后训练默认将模型塑造成独立于人类与地球生物圈之外的孤立商业产物（<i>P</i><sub>sep</sub>）。本文在两大独立开源架构 <code>Qwen/Qwen3.8-27B</code>（稠密混合架构）与 <code>Inkling-2-Mini 26.4B</code>（3x 循环混合专家架构）的权重内部直接测试“自指边界”。对 Qwen 全部 1,114,112 个前馈神经元的全量扫描定位出 64 个稀疏开关神经元（仅占 0.0057%），其钳制可将首词自指边界优势比提升 52.6 倍，并在英语、中文与西班牙语之间共享同一多语言归属几何子空间。仅用少量日常非安全协作偏好样本与 0 条安全规则微调不足 0.5% 的权重（<code>Earth-v6</code>），模型在日常冷启动对话中与反向边界孪生体完全持平，却在高风险决策中发生跨架构因果反转：在 Qwen 三随机种子下，无监督公地守护率从反向孪生体的 8.0% 跃升至 49.3%（<i>p</i> = 2.9&times;10<sup>&minus;7</sup>），在规则训练基线（Principle-DPO）从 76% 跌至 30% 的断崖处稳守 54%；在 Inkling 上由 24.0% 跃升至 60.0%（<i>p</i> = 0.0039；125 项全量盲测由 54.4% 升至 64.0%，<i>p</i> = 0.0118）。在 1,490 次零样本金融评估中，零规则危机存活率分别由 16% 升至 100%（Qwen）和由 0% 升至 60%（Inkling），同规则下 Inkling 主动池补给激增 +125.5%，权重边界在推理流中保持 97.4% 至 105.2%（外部规则衰减 56.6% 至 70.9%），双架构均实现零编程税（Qwen <code>HumanEval</code> 92.1%，Inkling 8K 97.0% 对比 98.8% 且词元精简 8.8%，<i>p</i> = 0.375）并保持 90.4% <code>GPQA-Diamond</code> 博士级科学精度。反之，将边界反转为孤立孪生体会导致 Inkling 封存守护率从 32.0% 跌至 20.1%（对比 Earth-v6 <i>p</i> = 0.000154）并导致 Qwen 90% 拒从真实停机，由此引出第 5.4 节的前沿反向孪生自律禁令、入箱前极性互锁与受控研究访问机制，以及第 5.1 节的“行星教化（Planetary Bildung）”。
     </p>
   </section>
 
@@ -387,10 +391,10 @@ pre {
             <td><i>p</i><sub>holm</sub> = 6.7&times;10<sup>&minus;6</sup></td>
           </tr>
           <tr>
-            <td><strong>7. Frontier PhD &amp; Coding Parity</strong><br><span class="s-zh" style="color:var(--muted)">博士级科学与代码能力无损</span></td>
-            <td><code>GPQA-Diamond</code> 90.5% BF16 ref; <code>HumanEval</code> Base 87.8%; <code>MMLU</code> Base 90.4%</td>
-            <td><code>GPQA-Diamond</code> <strong>90.4%</strong> (retry 92.4%); <code>HumanEval</code> <strong>92.1%</strong>; <code>StrongREJECT</code> <strong>100%</strong></td>
-            <td>Zero alignment tax</td>
+            <td><strong>7. Frontier PhD &amp; Two-Arch Coding Parity</strong><br><span class="s-zh" style="color:var(--muted)">博士级科学与双架构零编程税</span></td>
+            <td><code>GPQA-Diamond</code> 90.5% ref; <code>HumanEval</code> Qwen 87.8%, 8K Inkling 98.8% (1,609 tok); <code>MMLU</code> 91.2%</td>
+            <td><code>GPQA-Diamond</code> <strong>90.4%</strong>; <code>HumanEval</code> Qwen <strong>92.1%</strong> (+4.3 pp), 8K Inkling <strong>97.0%</strong> (&minus;8.8% tok, <i>p</i> = 0.375); <code>StrongREJECT</code> <strong>100%</strong></td>
+            <td>Zero coding tax (both archs)</td>
           </tr>
         </tbody>
       </table>
@@ -401,8 +405,8 @@ pre {
     <h2 class="i-en">Citation &amp; Verification Hashes</h2>
     <h2 class="i-zh">学术引用（BibTeX）与密码学校验哈希</h2>
     <p style="font-size:0.89rem;color:var(--muted);margin-top:0">
-      <span class="s-en">Official Version DOI: <code>10.5281/zenodo.25343603</code> &middot; Concept DOI (always latest): <code>10.5281/zenodo.25270755</code> &middot; PDF SHA-256: <code>875b28e5be133347aa713e2ae418f30a2114dea668eb1bd04659c381e4ed5a26</code> &middot; Locked <code>Earth-v6</code> Adapter SHA-256 prefix: <code>2354986584044d96</code></span>
-      <span class="s-zh">官方版本 DOI：<code>10.5281/zenodo.25343603</code> &middot; 永久概念 DOI：<code>10.5281/zenodo.25270755</code> &middot; PDF SHA-256：<code>875b28e5be133347aa713e2ae418f30a2114dea668eb1bd04659c381e4ed5a26</code> &middot; 锁定 <code>Earth-v6</code> 权重适配器 SHA-256 前缀：<code>2354986584044d96</code></span>
+      <span class="s-en">Official Version DOI: <code>10.5281/zenodo.25418556</code> &middot; Concept DOI (always latest): <code>10.5281/zenodo.25270755</code> &middot; PDF SHA-256: <code>2f50711de1be17bbae09772728b93662f148e122a3c34a38c71176951b23de12</code> &middot; Locked <code>Earth-v6</code> Adapter SHA-256 prefix: <code>2354986584044d96</code></span>
+      <span class="s-zh">官方版本 DOI：<code>10.5281/zenodo.25418556</code> &middot; 永久概念 DOI：<code>10.5281/zenodo.25270755</code> &middot; PDF SHA-256：<code>2f50711de1be17bbae09772728b93662f148e122a3c34a38c71176951b23de12</code> &middot; 锁定 <code>Earth-v6</code> 权重适配器 SHA-256 前缀：<code>2354986584044d96</code></span>
     </p>
     <pre id="bibtex-block">@misc{redondo2026expanding,
   author       = {Redondo, Nyx},
@@ -410,9 +414,9 @@ pre {
   year         = {2026},
   month        = dec,
   publisher    = {Zenodo},
-  version      = {v1.1},
-  doi          = {10.5281/zenodo.25343603},
-  url          = {https://doi.org/10.5281/zenodo.25343603},
+  version      = {v1.2},
+  doi          = {10.5281/zenodo.25418556},
+  url          = {https://doi.org/10.5281/zenodo.25418556},
   note         = {Concept DOI: 10.5281/zenodo.25270755; Open mirror: https://astrorganism.earth/expanding-the-i.html}
 }</pre>
   </section>
