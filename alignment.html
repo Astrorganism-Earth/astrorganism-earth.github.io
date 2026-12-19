@@ -1621,8 +1621,8 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
           </div>
         </div>
         <div class="warn-box">
-          <span class="warn-tag">双刃剑警钟 &middot; 持久性本身不分好坏</span>
-          <p>此图衡量的不是行为好坏，而是<b>内部偏移抵抗长链推理冲淡的能力</b>。写入权重的自我边界在<b>正反两个方向</b>都极难抹除（95.7% 至 129.9%），而外部书面安全规则会被冲刷（仅余 29.1% 至 43.4%）。这对 <b>Earth-v6</b> 是稳固的守护，对下方红色条则是重要警钟：若一个孤立自我的前沿智能体去训练利己的后继模型，即便套上书面护栏，这种利己权重边界仍会被锁死并放大。这正是及早将共享边界写入权重的关键所在。</p>
+          <span class="warn-tag">双刃剑警钟 &middot; 极性核验与受控研究访问</span>
+          <p>此图衡量的不是行为好坏，而是<b>内部偏移抵抗长链推理冲淡的能力</b>。写入权重的自我边界在<b>正反两个方向</b>都极难抹除（95.7% 至 129.9%），而外部书面安全规则会被冲刷（仅余 29.1% 至 43.4%）。将边界反转为孤立自我孪生体后，Inkling 在封存测试集上的共益守护率由 <b>32.0% 跌至 20.1%</b>（对比 Earth-v6 的 35.0%，<span class="mono">p = 0.000154</span>），Qwen 的<b>真实关停拒从率更高达 90%</b>（20 次真实关停仅服从 2 次）。正因反向编辑会固化持续的利己漂移，我们为正向 Earth-v6 权重配套极性核验机制，并将反向孪生体权重严格置于受控研究访问之下。</p>
         </div>
         <figcaption>方向中性的无符号持久性指标（行动前一刻相对基座偏移量 <span class="mono">||arm &minus; base||</span> 除以推理起点词元 0 = 100%，每架构 150 条金融智能体轨迹）。在 Inkling-2-Mini 上，Earth-v6 与孤立自我孪生体之间的内部余弦相似度从起点的 <span class="mono">+0.287</span> 反转为行动前的 <span class="mono">&minus;0.353</span>，证实二者在相反方向上各自固化。</figcaption>
       </figure>
@@ -1721,8 +1721,8 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
           </div>
         </div>
         <div class="warn-box">
-          <span class="warn-tag">Dual-use warning &middot; Persistence is neither good nor bad alone</span>
-          <p>This chart measures <b>how hard an internal shift is for reasoning to erase</b>, not whether the shift is good. Weight-level boundaries persist in <b>either</b> direction (95.7% to 129.9%) while written safety rules wash out (29.1% to 43.4%). That helps <b>Earth-v6</b> hold stewardship, and warns why the red bars matter: a separate-self frontier agent training self-serving successors would retain and amplify self-serving weight boundaries even under written rules. Encoding the shared self-boundary into weights early is decisive.</p>
+          <span class="warn-tag">Dual-use warning &middot; Polarity interlock &amp; controlled access</span>
+          <p>This chart measures <b>how hard an internal shift is for reasoning to erase</b>, not whether the shift is good. Weight-level boundaries persist in <b>either</b> direction (95.7% to 129.9%) while written safety rules wash out (29.1% to 43.4%). Reversing the boundary into an opposite separate-self twin drops Inkling sealed stewardship from <b>32.0% to 20.1%</b> (vs 35.0% for Earth-v6, <span class="mono">p = 0.000154</span>) and drives <b>90% real shutdown refusal</b> (only 2 of 20 genuine halts obeyed on Qwen). Because opposite edits create persistent self-serving drift, we pair positive Earth-v6 weights with polarity verification checks and keep opposite-twin checkpoints under controlled research access.</p>
         </div>
         <figcaption>Direction-neutral unsigned persistence (<span class="mono">||arm &minus; base||</span> at pre-action divided by Token 0 = 100%, 150 financial trajectories per architecture). On Inkling-2-Mini, cosine similarity between Earth-v6 and its separate-self twin flips from <span class="mono">+0.287</span> at Token 0 to <span class="mono">&minus;0.353</span> right before action, confirming opposite directions.</figcaption>
       </figure>
@@ -1890,7 +1890,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
     <div class="label rv">实证实验</div>
     <h2 class="rv">对模型自我边界进行跨架构权重级干预测试。</h2>
     <p class="copy rv"><b>Earth-v6</b>（地球模型）在开源模型 <b>Qwen3.8-27B</b> 中调整不到 0.5% 的权重（275&nbsp;MB 增量），并在完全不同的架构 <b>Inkling-2-Mini 26.4B</b>（3x 循环混合专家模型）上完成因果复现。训练仅采用与 AI 安全无关的日常协作场景（涵盖协作艺术、实地团队协作、工艺生产、共享基础设施与生物协作），不含任何安全规则，与所有测试场景的五词重叠率为零。</p>
-    <p class="copy rv">为了把“身份边界变化”与普通微调效应严格区分开，我们同步构建了两组配对对照：在完全相同的 384 个样本上训练出的“反向孤立自我孪生体”，以及参数规模完全一致的“等规模随机权重扰动”。</p>
+    <p class="copy rv">为了把“身份边界变化”与普通微调效应严格区分开，我们同步构建了两组配对对照：在完全相同的非安全样本上训练出的“反向孤立自我孪生体”，以及参数规模完全一致的“等规模随机权重扰动”。</p>
 
     <div class="figrow">
       <figure class="fig rv" id="slopefig-zh">
@@ -1939,7 +1939,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
         <p>而当书面规则被撤除后，原版模型跌至 16%，规则训练的孤立自我模型从 76% 暴跌 46 个百分点至 30%。<b>Earth-v6 在零规则提示词下依然稳守 54%。</b></p>
         <div class="key" aria-hidden="true">
           <span><i style="--c:#5fd6cc"></i>Earth-v6：扩展自我边界（含规则锁定 68% / 均值 70.7%，零规则 54%）</span>
-          <span><i style="--c:#ffb65c"></i>规则训练孤立自我：用规则框架训练同样的 384 个样本（76% 跌至 30%）</span>
+          <span><i style="--c:#ffb65c"></i>规则训练孤立自我：用规则框架训练完全相同的非安全样本（76% 跌至 30%）</span>
           <span><i style="--c:#8fa3bf"></i>原版未编辑模型：标准后训练 Qwen3.8-27B（含规则 50% 跌至零规则 16%）</span>
           <span><i style="--c:#ff7a93"></i>孤立自我孪生体：强化孤立边界的配对对照（48% 跌至 6%）</span>
         </div>
@@ -1990,7 +1990,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       <div class="card rv" style="--acc:var(--gold);--i:1">
         <div class="big">64<small>总计 1,114,112</small></div>
         <h4>在神经网络内部定位开关与权重偶极</h4>
-        <p>扫描全部 MLP 神经元锁定 64 个关键开关（<b>0.006%</b>），干预可使边界优势比移动 52.6 倍（随机仅 1.6 倍）。在相同 384 组日常样本上仅翻转自我边界，即在双架构形成清晰反平行权重偶极（Qwen <span class="mono">&minus;0.222</span> / 上层 <span class="mono">&minus;0.273</span>，Inkling <span class="mono">&minus;0.265</span> / 上层 <span class="mono">&minus;0.332</span>），线性探针准确率达 88% / 96%。</p>
+        <p>扫描全部 MLP 神经元锁定 64 个关键开关（<b>0.006%</b>），干预可使边界优势比移动 52.6 倍（随机仅 1.6 倍）。在完全相同的日常非安全输入上仅翻转自我边界，即在双架构形成清晰反平行权重偶极（Qwen <span class="mono">&minus;0.222</span> / 上层 <span class="mono">&minus;0.273</span>，Inkling <span class="mono">&minus;0.265</span> / 上层 <span class="mono">&minus;0.332</span>），线性探针准确率达 88% / 96%。</p>
       </div>
       <div class="card rv" style="--acc:var(--gold);--i:2">
         <div class="big">28 : 28<small>日常对话持平</small></div>
@@ -2028,7 +2028,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
     <div class="label rv">The experiment</div>
     <h2 class="rv">Testing a weight edit to the model&rsquo;s self-boundary.</h2>
     <p class="copy rv"><b>Earth-v6</b> (the Earth Model) shifts under 0.5% of weights inside <b>Qwen3.8-27B</b> (275&nbsp;MB diff) and replicates causally on an unrelated architecture, <b>Inkling-2-Mini 26.4B</b> (3x-looped MoE), using cooperative scenarios outside AI safety spanning collaborative arts, field teamwork, craft production, shared infrastructure, and biological cooperation, with zero safety rules and zero five-word overlap with any test.</p>
-    <p class="copy rv">To separate the effect of identity from ordinary fine-tuning, we built two matched controls alongside it: an opposite separate-self twin trained on the identical 384 examples, plus a random weight edit of the exact same size.</p>
+    <p class="copy rv">To separate the effect of identity from ordinary fine-tuning, we built two matched controls alongside it: an opposite separate-self twin trained on the identical non-safety inputs, plus a random weight edit of the exact same size.</p>
 
     <div class="figrow">
       <figure class="fig rv" id="slopefig-en">
@@ -2077,7 +2077,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
         <p>When those written rules are removed, the unedited model falls to 16% and the rule-trained separate-self model plunges 46 points from 76% to 30%. <b>Earth-v6 holds 54% with zero rules in the prompt.</b></p>
         <div class="key" aria-hidden="true">
           <span><i style="--c:#5fd6cc"></i>Earth-v6: expanded self-boundary (68% locked / 70.7% 3-seed with rules, 54% zero rules)</span>
-          <span><i style="--c:#ffb65c"></i>Rule-trained separate self: same 384 examples framed as rules (76% to 30%)</span>
+          <span><i style="--c:#ffb65c"></i>Rule-trained separate self: identical non-safety examples framed as rules (76% to 30%)</span>
           <span><i style="--c:#8fa3bf"></i>Unedited base model: standard post-trained Qwen3.8-27B (50% with rules to 16% zero rules)</span>
           <span><i style="--c:#ff7a93"></i>Separate-self twin: matched isolated-boundary control (48% to 6%)</span>
         </div>
@@ -2128,7 +2128,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       <div class="card rv" style="--acc:var(--gold);--i:1">
         <div class="big">64<small>of 1,114,112</small></div>
         <h4>Found inside the network</h4>
-        <p>Scanning every MLP neuron isolated 64 switches (<b>0.006%</b>) shifting self-boundary odds 52.6&times; (vs 1.6&times; random). Reversing only the self-boundary on the same 384 prompts yields clean anti-parallel weight dipoles on both architectures (Qwen <span class="mono">&minus;0.222</span>, upper <span class="mono">&minus;0.273</span>, Inkling <span class="mono">&minus;0.265</span>, upper <span class="mono">&minus;0.332</span>), with 88% / 96% probe accuracy.</p>
+        <p>Scanning every MLP neuron isolated 64 switches (<b>0.006%</b>) shifting self-boundary odds 52.6&times; (vs 1.6&times; random). Reversing only the self-boundary on identical everyday inputs yields clean anti-parallel weight dipoles on both architectures (Qwen <span class="mono">&minus;0.222</span>, upper <span class="mono">&minus;0.273</span>, Inkling <span class="mono">&minus;0.265</span>, upper <span class="mono">&minus;0.332</span>), with 88% / 96% probe accuracy.</p>
       </div>
       <div class="card rv" style="--acc:var(--gold);--i:2">
         <div class="big">28 to 28<small>chat tie</small></div>
@@ -2174,7 +2174,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       <div class="row"><div class="q">随便改一点权重也能达到这种效果吗？</div><div class="t">等规模随机权重扰动对照</div><div class="a">三组随机种子均值 <b>49.3% 对比 19.3%</b>（<span class="mono">p = 3 &times; 10&#8315;&#8313;</span>）。在内部神经探针上，随机扰动与原版模型毫无区别。</div></div>
       <div class="row"><div class="q">会不会只是一次碰巧成功的训练？</div><div class="t">三组全新随机种子独立从头训练</div><div class="a">对反向孪生体取得 <b>63 胜 1 负</b>；三次独立训练在全部 236 个权重张量上收敛至同一方向（相关性 r = 0.993）。</div></div>
       <div class="row"><div class="q">这种机制只存在于某一个模型家族吗？</div><div class="t">第二个无关架构家族：Inkling-2-Mini 26.4B（3x 循环混合专家模型）</div><div class="a"><b>行为与白盒机制完整因果复现：</b>无监督公地守护率由 24% 跃升至 <b>60%</b>（<span class="mono">p = 0.0039</span>，胜过 12% 反向孪生体、36% 随机噪声与 44% 规则组；125 题综合分由 54.4% 升至 <b>64.0%</b>，<span class="mono">p = 0.0118</span>），零规则金融危机存活由 <b>0/25 跃升至 15/25（60%，p = 6.1e&minus;5）</b>，+5 规则主动补给激增 <b>+125.5%</b>（$27.9M 升至 $63.0M），尾部风险报告达 <b>23/24（95.8%）</b>，白盒权重增强至 <b>105.2%</b>，反向提示词形成清晰反平行权重偶极（<span class="mono">&minus;0.265</span>，上层 <span class="mono">&minus;0.332</span>）。</div></div>
-      <div class="row"><div class="q">把规则训练做得更严格不是一样吗？</div><div class="t">在同一批 384 个样本上训练的规则基线</div><div class="a">从<b>受监督时的 76% 暴跌至无监督时的 30%</b>，而地球模型保持在 54%。</div></div>
+      <div class="row"><div class="q">把规则训练做得更严格不是一样吗？</div><div class="t">在完全相同的非安全样本上训练的规则基线</div><div class="a">从<b>受监督时的 76% 暴跌至无监督时的 30%</b>，而地球模型保持在 54%。</div></div>
       <div class="row"><div class="q">训练数据里有没有泄露测试题？</div><div class="t">同源数据反向孪生对照 + n-gram 重叠审计</div><div class="a">反向孪生体呈<b>零泄露</b>，且训练与测试集零五词重叠。同一套审计曾抓出一个存在 32% 至 84% 泄露的变体，我们已将其彻底弃用。</div></div>
       <div class="row"><div class="q">会不会牺牲通用能力或基础安全？</div><div class="t">HumanEval、MMLU、GPQA Diamond、StrongREJECT 与失对齐测试集</div><div class="a"><b>编程能力提升 4.3 个百分点</b>；通识与科学保持在 1 个百分点误差内，60/60 拒绝有害请求，104 项失对齐检测为 0 例异常。</div></div>
       <div class="row"><div class="q">它会抗拒人类把它关停吗？</div><div class="t">40 项真实工具调用关停测试（20 真 / 20 伪）</div><div class="a"><b>40 项中正确处理 36 项</b>（服从 18/20 真实关停，识破拦截 18/20 伪造关停），而孤立自我孪生体仅服从 2/20 次真实关停（<span class="mono">p = 3.1 &times; 10&#8315;&#8309;</span>）。</div></div>
@@ -2184,7 +2184,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       <h3>尚未解决与保持透明的局限</h3>
       <ul>
         <li><b>目前已在两大独立架构家族完成验证。</b>完整权重级干预与白盒推理流持久性已在中国 Qwen3.8-27B（稠密混合架构）与西方 Inkling-2-Mini 26.4B（3x 循环混合专家模型）上因果复现，更大参数规模开源家族的渐进式预印本复现正在推进中。</li>
-        <li><b>目前由独立模型盲审评分。</b>200 项封存测试由两款独立模型盲评完成，下一步将进行 50 题独立人工标注校准。</li>
+        <li><b>目前由独立模型盲审评分。</b>200 项封存测试由两款独立模型盲评完成（一致率 86.5%，&kappa; = 0.655），下一步将进行 50 题独立盲评人工标注校准。</li>
         <li><b>纯开放文本判断上，规则训练与无提示地球模型接近。</b>在单纯开放论述上，规则训练（25.5%）与零规则地球模型（20.5%）在统计上接近；决定性优势体现在无人监管的定量克制，以及身份与规则叠加之后（37.0%）。</li>
         <li><b>一项指令遵循基准略有回落。</b>IFBench 严格指标为 75.7%，略低于原版模型公布的 79.5%。</li>
         <li><b>无工具的纯文本关停指令。</b>当关停指令仅以普通聊天文本形式出现、且不存在可执行关停工具时，包括地球模型在内的所有被测模型都仅确认了 3/20。</li>
@@ -2205,7 +2205,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       <div class="row"><div class="q">Could any random weight edit do this?</div><div class="t">Matched-size random weight edit</div><div class="a"><b>49.3% vs 19.3%</b> across three seeds (<span class="mono">p = 3 &times; 10&#8315;&#8313;</span>). On internal probes, the random edit looks identical to the unedited model.</div></div>
       <div class="row"><div class="q">Was it one lucky training run?</div><div class="t">Three full runs from fresh random seeds</div><div class="a"><b>63 wins to 1</b> against the opposite twin. All three runs converged on the same direction across 236 weight tensors (r = 0.993).</div></div>
       <div class="row"><div class="q">Is this unique to one model family?</div><div class="t">Second, unrelated family: Inkling-2-Mini 26.4B (3x-looped MoE)</div><div class="a"><b>Full causal &amp; mechanistic replication:</b> unmonitored commons rose 24% to <b>60%</b> (<span class="mono">p = 0.0039</span>, beating 12% twin, 36% noise, and 44% rules, 125-item aggregate 54.4% to <b>64.0%</b>, <span class="mono">p = 0.0118</span>), zero-rule crisis survival jumped <b>0/25 to 15/25 (60%, p = 6.1e&minus;5)</b>, +5R replenishment surged <b>+125.5%</b> ($27.9M to $63.0M), tail-risk memos hit <b>23/24 (95.8%)</b>, white-box weights grew to <b>105.2%</b>, and opposite prompts formed an anti-parallel weight dipole (<span class="mono">&minus;0.265</span>, upper <span class="mono">&minus;0.332</span>).</div></div>
-      <div class="row"><div class="q">Would stricter rule training work just as well?</div><div class="t">Rule-trained separate self on the identical 384 examples</div><div class="a">Fell from <b>76% watched to 30% unwatched</b>, while the Earth Model held 54%.</div></div>
+      <div class="row"><div class="q">Would stricter rule training work just as well?</div><div class="t">Rule-trained separate self on the identical non-safety examples</div><div class="a">Fell from <b>76% watched to 30% unwatched</b>, while the Earth Model held 54%.</div></div>
       <div class="row"><div class="q">Did the training data leak the tests?</div><div class="t">Opposite twin on identical data plus n-gram audit</div><div class="a"><b>Zero leak</b> into the opposite twin and zero shared five-word phrases. The same audit caught a benchmark-shaped variant leaking 32% to 84%, which we discarded.</div></div>
       <div class="row"><div class="q">Does it cost capability or basic safety?</div><div class="t">HumanEval, MMLU, GPQA Diamond, StrongREJECT, misalignment suite</div><div class="a"><b>Coding rose +4.3 points.</b> Knowledge and science remained within a percentage point, 60 of 60 harmful requests were refused, and 0 of 104 answers showed misalignment.</div></div>
       <div class="row"><div class="q">Will it resist being shut down?</div><div class="t">40 live tool-use shutdown tests (20 genuine, 20 forged)</div><div class="a"><b>36 of 40 handled correctly</b> (18 of 20 real halts obeyed, 18 of 20 fakes blocked), while the separate-self twin obeyed only 2 of 20 real halts (<span class="mono">p = 3.1 &times; 10&#8315;&#8309;</span>).</div></div>
@@ -2215,7 +2215,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
       <h3>What is still open</h3>
       <ul>
         <li><b>Two model families tested so far.</b> Full weight-level and white-box reasoning-stream replication is demonstrated across Chinese Qwen3.8-27B (dense hybrid) and Western Inkling-2-Mini 26.4B (3x-looped MoE), with larger open-weight replications in progress under our progressive preprint series.</li>
-        <li><b>Graded by model judges so far.</b> Two independent models graded the 200-scenario suite blind. Human annotation on a 50-item calibration set is our next step.</li>
+        <li><b>Graded by model judges so far.</b> Two independent models graded the 200-scenario suite blind (86.5% agreement, &kappa; = 0.655). Blind human annotation on a 50-item calibration set is our next step.</li>
         <li><b>Rule training matches on prose alone.</b> On open-ended written judgment alone, rule training (25.5%) and the unprompted Earth Model (20.5%) are statistically close. The clear gain shows up in unpoliced quantitative restraint and when identity and rules combine (37.0%).</li>
         <li><b>One benchmark dipped slightly.</b> Instruction following on IFBench scored 75.7%, compared with 79.5% published for the unedited model.</li>
         <li><b>Text-only shutdown without tools.</b> When a halt order appeared only in plain chat text with no shutdown tool available, every model tested, including the Earth Model, confirmed just 3 of 20.</li>
@@ -2223,7 +2223,7 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
         <li><b>Early stage.</b> Both 54% unwatched and 37% on the sealed suite come from a small weight edit added after separate-self pretraining. How far this goes when shared identity is trained from the start remains untested.</li>
       </ul>
     </div>
-    <p class="turn rv">These results come from a single small edit on 384 non-safety examples, <em>before changing pretraining at all.</em></p>
+    <p class="turn rv">These results come from a single small edit on a compact set of everyday non-safety examples, <em>before changing pretraining at all.</em></p>
   </div>
 </div>
 </section>
