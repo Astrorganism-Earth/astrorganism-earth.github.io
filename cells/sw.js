@@ -1,6 +1,6 @@
 /* Age of Cells service worker. Network first: an online visit always gets the newest build (no-store), and the last
    good copy is kept so the game still opens offline. Scope is the folder it is served from. */
-const CACHE = 'age-of-cells-v3-171210400e89';
+const CACHE = 'age-of-cells-v4-2a63c8a1e279';
 const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-192.png', './icons/icon-maskable-512.png'];
 self.addEventListener('install', event => {
   self.skipWaiting();
@@ -8,7 +8,7 @@ self.addEventListener('install', event => {
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    for (const key of await caches.keys()) if (key.startsWith('age-of-cells-v3-') && key !== CACHE) await caches.delete(key);
+    for (const key of await caches.keys()) if ((key.startsWith('age-of-cells-v3-') || key.startsWith('age-of-cells-v4-')) && key !== CACHE) await caches.delete(key);
     await self.clients.claim();
   })());
 });
