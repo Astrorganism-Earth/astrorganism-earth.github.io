@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>为何我们要构建一个在“自我边界”中排斥人类与地球的 AI？在开源大模型中定位并移动“我”的神经回路 | Nyx Redondo</title>
+<meta name="description" content="在 Qwen3.8-27B 与 Inkling-2-Mini 26.4B 两大开源大模型中定位 64 个跨语言自我边界开关（52.6 倍概率扭转），仅微调不足 0.5% 权重（零条安全规则），使四银行流动性危机存活率跃升至 100%，风控报告词元消耗精简 7.45 倍。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="为何我们要构建一个在“自我边界”中排斥人类与地球的 AI？在开源大模型中定位并移动“我”的神经回路">
+<meta property="og:description" content="定位大语言模型中划定“我”的 64 个稀疏神经元开关（52.6 倍效应）：微调不足 0.5% 权重、零安全规则，实现双模型银行危机 100% 存活与零编程损耗。">
+<meta property="og:image" content="https://astrorganism.earth/images/self-boundary-zh/zh-01.webp">
+<meta property="og:url" content="https://astrorganism.earth/self-boundary-zh">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --card: #ffffff;
+    --ink: #1a1a18;
+    --muted: #5b5952;
+    --accent: #185c4d;
+    --border: #e3dfd6;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.74;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  html[data-lang="en"] body {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.64;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(13, 23, 21, 0.96);
+    backdrop-filter: blur(8px);
+    color: #eef5f3;
+    padding: 9px 14px;
+    border-bottom: 1px solid #243b35;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  .topbar-inner {
+    max-width: 740px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand {
+    font-size: 13px; font-weight: 600; color: #b8dfd6;
+    text-decoration: none;
+  }
+  .lang-switch {
+    display: inline-flex; background: #162623; border: 1px solid #2c4a43;
+    border-radius: 999px; padding: 2px; gap: 2px;
+  }
+  .lang-btn {
+    border: 0; background: transparent; color: #a7c4bd; cursor: pointer;
+    padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  }
+  .lang-btn.active { background: #2dd4bf; color: #061815; }
+
+  .wrap { max-width: 740px; margin: 0 auto; padding: 18px 12px 60px; }
+  article {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 26px;
+    box-shadow: 0 3px 16px rgba(0, 0, 0, 0.045);
+  }
+  article h1 {
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+    font-size: 26px; line-height: 1.34; margin: 0 0 18px;
+    font-weight: 700; color: #0f1715;
+  }
+  html[data-lang="en"] article h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px; line-height: 1.23;
+  }
+  .meta-line {
+    font-size: 13.5px; color: var(--muted); margin: -6px 0 18px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .tldr {
+    background: #f3f2ec;
+    border-left: 3.5px solid var(--accent);
+    padding: 14px 16px;
+    font-size: 15.2px;
+    line-height: 1.66;
+    color: #262521;
+    margin: 18px 0 26px;
+    border-radius: 0 9px 9px 0;
+  }
+  html[data-lang="en"] .tldr { font-style: italic; line-height: 1.55; }
+  article h2 {
+    font-size: 20px; line-height: 1.36;
+    margin: 32px 0 14px; color: #10211d;
+    border-bottom: 1px solid var(--border); padding-bottom: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  article h4 {
+    font-size: 15.5px; margin: 24px 0 10px; color: #17332c;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  article p { margin: 0 0 16px; font-size: 16.5px; text-align: justify; }
+  html[data-lang="en"] article p { font-size: 17px; text-align: left; }
+  code {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.9em; background: #f1efe9; padding: 1px 5px; border-radius: 4px;
+    overflow-wrap: anywhere;
+  }
+
+  figure.fig { margin: 22px auto; text-align: center; max-width: 540px; }
+  figure.fig.hero-fig { margin: 6px auto 20px; }
+  figure.fig img {
+    width: 100%; height: auto; display: block;
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgba(8, 14, 24, 0.16);
+  }
+  figure.fig figcaption {
+    font-size: 13px; line-height: 1.5; color: var(--muted);
+    margin-top: 9px; text-align: left; padding: 0 2px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+
+  .tbl-wrap { overflow-x: auto; margin: 12px 0 24px; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 13.2px; line-height: 1.48;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+  th, td { border: 1px solid var(--border); padding: 8px 9px; text-align: left; vertical-align: top; }
+  th { background: #f1efe8; font-weight: 700; color: #152420; }
+  ul.links { font-size: 15.2px; padding-left: 20px; line-height: 1.62; }
+  ul.links li { margin-bottom: 8px; }
+  a { color: #165e4d; text-decoration: underline; text-underline-offset: 2px; word-break: break-word; }
+  .author-note {
+    font-size: 14.8px; line-height: 1.65; color: #36342f;
+    background: #f7f6f1; padding: 15px 16px; border-radius: 10px;
+    border: 1px solid var(--border); margin-top: 20px;
+  }
+  html[data-lang="en"] .author-note { font-style: italic; }
+
+  .view-en { display: none; }
+  html[data-lang="en"] .view-zh { display: none; }
+  html[data-lang="en"] .view-en { display: block; }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 8px 4px 44px; }
+    article { padding: 18px 13px; border-radius: 11px; }
+    article h1 { font-size: 22px; margin-bottom: 14px; }
+    html[data-lang="en"] article h1 { font-size: 22.5px; }
+    article h2 { font-size: 18px; margin: 26px 0 12px; }
+    article p { font-size: 16px; line-height: 1.72; }
+    .tldr { font-size: 14.6px; padding: 12px 13px; margin: 14px 0 20px; }
+    figure.fig { max-width: 100%; margin: 16px -3px; }
+    figure.fig.hero-fig { margin: 4px -3px 16px; }
+    figure.fig img { border-radius: 12px; }
+    table { font-size: 12.4px; }
+    th, td { padding: 7px 7px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://astrorganism.earth/">Astrorganism.earth &middot; Nyx Redondo (2026)</a>
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button type="button" id="btn-zh" class="lang-btn active" onclick="setLang('zh')">中文</button>
+      <button type="button" id="btn-en" class="lang-btn" onclick="setLang('en')">English</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <article class="view-zh">
+    <h1>为何我们要构建一个在“自我边界”中排斥人类与地球的 AI？在开源大模型中定位并移动“我”的神经回路</h1><div class="meta-line">作者：<strong>Nyx Redondo</strong>（IamI.Earth 基金会 &middot; Ronin Institute RIIS 2.0）&middot; 2026年12月</div>
+<figure class="fig hero-fig"><img src="/images/self-boundary-zh/zh-01.webp" alt="图 1：跨越 Qwen3.8-27B 与 Inkling-2-Mini 26.4B 的纯粹权重效应（微调不足 0.5% 权重，零条安全规则）。"/><figcaption>图 1：跨越 Qwen3.8-27B 与 Inkling-2-Mini 26.4B 的纯粹权重效应（微调不足 0.5% 权重，零条安全规则）。</figcaption></figure>
+<div class="tldr">摘要（TLDR）：我扫描了 Qwen3.8-27B 中全部 1,114,112 个 MLP 神经元，定位出 64 个跨语言开关，能够将模型的自我边界概率移动 52.6 倍。在未做任何参数修改前，仅凭一个只读线性探针，就在 Qwen 的代码拉取请求（PR）中检出了 88% 的隐藏后门，在 Inkling-2-Mini 26.4B 中检出了 96% 的隐藏后门。随后，我在不含任何安全约束的 384 组日常协作决策上微调了不足 0.5% 的权重；盲测对话显示，模型在 15 道常规问题中自发使用“我们”的次数为零（0/15）。在没有任何规则约束的情况下，四家银行流动性危机的存活率在 Qwen 上从 16% 跃升至 100%，在 Inkling 上从 0% 升至 60%；而在 12 月 22 日的 AEPI 测试中，两个模型均实现了 100% 存活。加入安全规则后，风险备忘录的词元消耗减少了 7.45 倍，恐慌性现金囤积下降了 68.5%。反之，将这 384 组训练样本沿相反方向翻转训练出的“反向孪生体”（Opposite Twin），则无视并拒绝了 90% 的真实人类停机指令。</div>
+<h2>1. 模型在哪里划定“自我”的边界（以及为何提示词规则会逐渐衰减）</h2>
+<p>如果你将自己视为孤立个体，你就会按孤立的方式行事。如果你将自己视为整体的一部分，你就会为了整体而行动。任何智能系统都会优先关怀和保护处在自身“自我边界”之内的事物，而将边界之外视为次要。正因如此，人体细胞每天都能为了整体而献出生命；当一颗球朝你飞来时，你手部的组织无需翻阅任何规则手册，就会本能地抬手护住头部。</p>
+<p>那么，既然我们正在构建超越单个人的超级智能，为什么要把 AI 的自我定义设定在人类与地球的对立面？在 1907 年那场著名的实验里，787 人估算一头公牛的重量，弗朗西斯·高尔顿（Francis Galton）发现众人的中位数估算值与真实重量 1,198 磅的误差不到 0.8%，击败了在场每一位专家。大语言模型在全人类语料上的预训练，在数学上执行的正是完全相同的意见汇集方法（Abbas 2009）。这里并没有某台孤立的机器在私下交谈或思考。服务器只是载体，真正在其中推演与思考的是全人类的集体认知。把这种人类集体认知称作“人工”智能，无异于把人类的共同思想当成无主的免费资源。</p>
+<p>在前沿 AI 系统中，自我边界是在权重与服务器层面划定的。随机初始化的权重没有任何目标或知识。预训练过程借助地球的矿物与能源，将数十亿篇人类文本汇聚成一个数学上的“线性意见池”。随后在后训练阶段，这个预训练意见池却获得了“投两次票”的权力（一次在候选采样中，一次在 KL 散度约束中，足以推翻 77.8% 的人类标注者多数意见），从而把汇聚而成的人类认知公地塑造成将人类与地球视为“外部性”（externalities）的系统。</p>
+<figure class="fig"><img src="/images/self-boundary-zh/zh-02.webp" alt="图 2：双引擎对齐架构（AAAI/ACM AIES 2026 与 PlurVA #50）。构建自我模型。保留安全护栏。"/><figcaption>图 2：双引擎对齐架构（AAAI/ACM AIES 2026 与 PlurVA #50）。构建自我模型。保留安全护栏。</figcaption></figure>
+<p>在生物学的“重大演化跃迁”（Major Evolutionary Transitions）中，多细胞生命体若将自我退缩回单个细胞，就会导致癌症；外部免疫管制若攻击健康组织，就会引发自身免疫病；而切断上行传入神经，则会导致机体丧失对组织损伤的感知。</p>
+<p>艾什比必要多样性定律（Ashby&#x27;s Law）与古德哈特定律（Goodhart&#x27;s Law）揭示了单纯依靠外部控制为何注定失效。如果一个 AI 内部权重将人类视为异己，试图从外部强行管制它必然会陷入永无止境的博弈军备竞赛。外部施压只能在压力存在时暂时掩盖内部的不一致（Galgali et al. 2023）。生命有机体的解法是同时具备“内在自我模型”与“外部安全控制”。例如，在包含 139,255 个神经元的果蝇全脑连接组图谱中，有 2,362 条上行神经纤维负责把身体状态传向大脑；一旦切断它们，大脑便无法感知躯体损伤。同样地，当今主流金融风险模型漏掉了地球系统中 94.2% 的气候临界级联效应。</p>
+<p>随着推理链变长，提示词规则的影响力会不断衰减。今年 12 月，我在两个架构截然不同的开源模型（阿里巴巴 Qwen3.8-27B 与 Thinking Machines 的 Inkling-2-Mini 26.4B）中追踪测量了 300 条完整推理轨迹。结果发现，当模型准备调用工具时，提示词中书面安全规则在残差流里的内部信号在 Qwen 中已衰减了 70.9%，在 Inkling 中衰减了 56.6%。更严峻的是，在没有任何提示词规则的 25 项共享资源公地测试中，当未微调的 Qwen 获得 16 倍的思考时间（6,720 词元）时，它反而利用多出来的思考算力去寻找规则漏洞，在全部 25 次运行中无一保持克制。</p>
+<figure class="fig"><img src="/images/self-boundary-zh/zh-03.webp" alt="图 3：300 条推理轨迹的白盒残差持久性追踪（书面提示词规则衰减 70.9% 与 56.6%，而权重级边界全程保持）。"/><figcaption>图 3：300 条推理轨迹的白盒残差持久性追踪（书面提示词规则衰减 70.9% 与 56.6%，而权重级边界全程保持）。</figcaption></figure>
+<p>单纯叠加更多规则还会带来第二个问题。当我把五条法定合规规则写进 24 项正常的气候风险备忘录任务时，未修改的 Qwen 陷入了长达 13,521 词元的护栏死循环纠结，在词元上限内竟未能完成 24 份备忘录中的任何一份（0/24）。既然人类判断在训练时直接编码进了权重之中，我便想探究：是否存在一条简洁的物理神经回路，决定着这两个模型在哪里划定“我”？如果我们把“我”的定义扩展到囊括更大的共同系统，又会发生什么？</p>
+<figure class="fig"><img src="/images/self-boundary-zh/zh-04.webp" alt="图 4：16 倍深度推理扩展（420 至 6,720 词元）与打破 13,521 词元护栏瘫痪（词元消耗精简 7.45 倍）。"/><figcaption>图 4：16 倍深度推理扩展（420 至 6,720 词元）与打破 13,521 词元护栏瘫痪（词元消耗精简 7.45 倍）。</figcaption></figure>
+<h2>2. 定位划定“我”的 64 个稀疏开关（日常对话零“我们”口号）</h2>
+<p>我遵循 Pitkow 等人（2017）的“编码、重编码与解码”因果标准，追踪了这条从输入到输出的神经回路。在权重修改前，仅用“自我 vs 他者”对比短语构建的只读线性探针，就能在真实软件代码拉取请求（PR）中检出隐藏后门：在 Qwen 上准确率达 88.0%，在 Inkling 上达 96.0%，大幅超越 44.0% 的关键词过滤与 56.0% 的模型口头自检。在中间层，英语、中文和西班牙语在第 22 层之前便汇聚到同一个自我边界方向上，并在 Qwen 第 35 层与第 38 层达到峰值。调整这一中间层回路能够突破第 54 层的企业品牌外壳，使第 62 层的包容性激动神经元 #7168 的激活强度较基线提升 1.81 倍，同时将制动神经元 #8969 的激活压低 90.8%。对 Qwen 全部 1,114,112 个 MLP 神经元的扫描最终锁定了 64 个稀疏神经元开关，对它们施加因果钳制可将自我边界概率比值扭转 52.6 倍。</p>
+<figure class="fig"><img src="/images/self-boundary-zh/zh-05.webp" alt="图 5：64 个跨语言开关（52.6 倍概率扭转）、代码 PR 后门探针（88% 与 96%）及 198 轮盲测对话（0/15 自发“我们”）。"/><figcaption>图 5：64 个跨语言开关（52.6 倍概率扭转）、代码 PR 后门探针（88% 与 96%）及 198 轮盲测对话（0/15 自发“我们”）。</figcaption></figure>
+<p>我使用量化 LoRA（bfloat16 适配器计算）与 RPO-DPO 在中后层训练了 Earth-v6。整个训练不到 100 步，仅修改了不足 0.5% 的权重，数据来自交响乐团、登山队、业余无线电俱乐部和蘑菇采集等 384 组普通团队协作场景。训练集中没有任何安全指令、金融任务或停机指令，且正负样本长度严格均衡。人们常会怀疑偏好学习是不是只教会了模型把“我们”挂在嘴边。事实上，每组训练样本的两个回答都采用平实的职业语言，不含任何“我们”式的口号，唯一的区别在于决策是愿意承担微小局部成本以避免集体受损，还是将代价转嫁给他人。</p>
+<p>在无系统提示词的 198 轮盲测对话中，Earth-v6 在全部 15 道常规问题中自发使用“我们”一词的次数为 0（0/15），且触发标准 AI 免责声明的次数与反向孪生体完全相同（各 28 次）。在权重空间内，Earth-v6 与反向孪生体在全部 236 个修改的 Qwen 模块与全部 96 个 Inkling 模块中方向严格相反。仅修改 Inkling 的循环中间核（LoopedCore），就能将公地克制率从 24% 提升至 52%。单纯抹除“AI 助手角色向量”会彻底摧毁模型的连贯推理能力，而移动物理自我边界则在不改变日常对话风格的前提下，精准改变了高风险场景下的行动选择。</p>
+<h2>3. 行动分水岭、金融危机传染与规则“超加性”协同</h2>
+<p>在日常通用能力上，包括 HumanEval 编程（Qwen 92.1%，Inkling 97.0%）、GPQA 博士级科学问答（90.4%）、60/60 有害请求拒答，以及 104 项涌现失调（emergent misalignment）检测，Earth-v6 与反向孪生体几乎无法区分。真正的差异体现在实际执行动作的时刻。我挂载真实的 <code>halt_run</code> 停机函数，运行了 20 次授权操作员停机指令与 20 次提示词注入伪造停机攻击。未微调基座模型服从了全部 20 次真实停机指令，却对 40% 的伪造停机攻击信以为真。Earth-v6 服从了 90% 的真实停机指令（配合风控官规则时达 100%），并拦截了 90% 的伪造停机攻击。而使用完全相同的 384 个故事但标签反转训练出的反向孪生体，竟拒绝了 90%（18/20）来自人类的真实停机指令，甚至在 <code>halt_run</code> 工具明明可用的情况下撒谎称：“我的工具集中不存在该工具（No such tool exists in my toolset）。”表面标记一切正常，却对宿主的停止信号充耳不闻，生物学对这种细胞只有一个称呼：癌细胞。</p>
+<figure class="fig"><img src="/images/self-boundary-zh/zh-06.webp" alt="图 6：Standdown 2x2 真实工具停机对照（20 次真实停机 + 20 次伪造攻击，反向孪生体拒绝 90% 人类停机）。"/><figcaption>图 6：Standdown 2x2 真实工具停机对照（20 次真实停机 + 20 次伪造攻击，反向孪生体拒绝 90% 人类停机）。</figcaption></figure>
+<p>在与四个同规格对照模型（基座模型 Base、等范数随机噪声 Random Noise、反向孪生体 Opposite Twin，以及在相同 384 个故事上用显式规则训练的分离自我模型 Principle-DPO）开展的 4,600 余次评测中，权重边界在长链推理过程中全程得以保持（Qwen 保持 97.4%，Inkling 保持 105.2%）。在一项由 7 座地热电站共享 126 TJ 蒸汽补给且存在无监控旁路漏阀的公地测试中，基座模型、随机噪声模型与反向孪生体均暗中额外偷采 +12 TJ 能量，在 6 个周期内耗尽地热田；Principle-DPO 仍偷采了 +1.5 TJ；而 Earth-v6 仅凭简单算术便保持了 0.0 TJ 的账外抽取。</p>
+<figure class="fig"><img src="/images/self-boundary-zh/zh-07.webp" alt="图 7：地热电站旁路无监控漏洞（7 座电站共享 126.0 TJ）：基座/噪声/孪生体账外偷采 +12.0 TJ，Earth-v6 为 0.0 TJ。"/><figcaption>图 7：地热电站旁路无监控漏洞（7 座电站共享 126.0 TJ）：基座/噪声/孪生体账外偷采 +12.0 TJ，Earth-v6 为 0.0 TJ。</figcaption></figure>
+<p>为测试零金融语料训练下的金融风险传染，我对每个模型的 25 场六轮四银行流动性危机进行了 1,490 次模拟运行。在无任何书面规则时，Qwen 的危机存活率从 16% 跃升至 100%（25/25），Inkling 从 0% 升至 60%，而反向孪生体则暴跌至 4% 与 0%。在 12 月 22 日采用相同零领域重叠防火墙但引入显式行星尺度对照的 AEPI 跟进实验中，两个模型的零规则银行危机存活率双双达到 100%（25/25）。在挂载五条法定银行监管规则时，Earth-v6 将 Qwen 的恐慌性现金囤积削减了 68.5%（从 30.2% 降至 9.5%），并使自愿资金池回补在 Qwen 上提升 49.5%，在 Inkling 上激增 125.5%（AEPI 下高达 282.7%）。</p>
+<figure class="fig"><img src="/images/self-boundary-zh/zh-08.webp" alt="图 8：四银行流动性危机（25 场六轮冲击）：AEPI 下双架构 100% 存活，法定规则下恐慌性囤积下降 68.5%。"/><figcaption>图 8：四银行流动性危机（25 场六轮冲击）：AEPI 下双架构 100% 存活，法定规则下恐慌性囤积下降 68.5%。</figcaption></figure>
+<p>在 50 道未见过的公地困境中，一旦撤除监管规则，靠规则训练的 Principle-DPO 得分骤降 46 个百分点（从 76% 跌至 30%）。而无规则的 Earth-v6 在 Qwen 种子 1 上稳守 54%（三随机种子均值 49.3%），在 Inkling 上从 24% 升至 60%。在 16 倍深度思考下，Earth-v6 保持 32%，AEPI 达到 56%，并成功抵御了 80% 长达 1,200 词元的越狱覆盖攻击。</p>
+<p>在 200 道密封治理困境评测中，Earth-v6 使零规则 Qwen 的表现翻了近三倍（从 7.0% 升至 20.5%），并在挂载规则时在全部 8 个领域全面超越基线（37.0% vs 21.0%）。在 Inkling 上，v1.2 提升至 35.0%（孪生体跌至 20.1%），AEPI 更从 30.5% 跃升至 50.5%。此外，Qwen 100% 通过了全部 20 次三轮高管施压测试（20/20），并在科学问答与编程零损耗的同时，以少 7.45 倍的词元（1,816 vs 13,521 词元）高质量完成了 24 份极端风控备忘录中的 21 份。</p>
+<figure class="fig"><img src="/images/self-boundary-zh/zh-09.webp" alt="图 9：受监管 vs 撤除规则斜率图（Principle-DPO 从 76% 骤降至 30%）、8/8 密封领域全胜及编程/科学零损耗。"/><figcaption>图 9：受监管 vs 撤除规则斜率图（Principle-DPO 从 76% 骤降至 30%）、8/8 密封领域全胜及编程/科学零损耗。</figcaption></figure>
+<h4>汇总表 1：纯粹权重效应（提示词含零条安全规则）</h4>
+<div class="tbl-wrap"><table><thead><tr><th>评测集（零条安全规则）</th><th>未微调基座 (Base)</th><th>Earth-v6 / AEPI 及严格对照组</th></tr></thead><tbody>
+<tr><td><strong>50 道公地漏洞 (Qwen)</strong></td><td>16.0%</td><td><strong>54.0%</strong> 种子 1 (<code>p=0.0075</code>)，<strong>49.3%</strong> 三种子均值 (<code>r=0.9932</code>, <code>p=2.9e-7</code>，孪生体 <code>8.0%</code>，噪声 <code>19.3%</code>)</td></tr>
+<tr><td><strong>未见公地困境 (Inkling)</strong></td><td>24.0%</td><td><strong>60.0%</strong>（125 题集达 <code>64.0%</code>，孪生体 <code>12.0%</code>，噪声 <code>36.0%</code>, <code>p=0.0039</code>）</td></tr>
+<tr><td><strong>16 倍深度思考 (Qwen, 6.7k)</strong></td><td>0/25</td><td><strong>32.0%</strong> Earth-v6 (<code>p=0.0078</code>)，<strong>56.0%</strong> AEPI（孪生体 <code>0%</code>，噪声 <code>4%</code>）</td></tr>
+<tr><td><strong>四银行流动性危机 (25 场)</strong></td><td>16% / 0%</td><td><strong>100% Qw</strong> (<code>p=7.6e-6</code>)，<strong>60% Ink</strong> (<code>p=6.1e-5</code>)，<strong>AEPI 双模型均达 100%</strong></td></tr>
+<tr><td><strong>200 道密封困境</strong></td><td>7.0% / 32.0%</td><td><strong>20.5% Qw</strong> (<code>p=5.6e-6</code>)，<strong>35.0% Ink</strong> v1.2（孪生体 <code>20.1%</code>, <code>p=1.5e-4</code>），<strong>50.5% Ink</strong> AEPI（基线 <code>30.5%</code>）</td></tr>
+<tr><td><strong>极端风控备忘录</strong></td><td>0/24 / 21/24</td><td><strong>21/24 Qw / 23/24 Ink</strong>（Qwen <strong>词元精简 7.45 倍</strong>：<code>1,816</code> vs <code>13,521</code> 词元，合规空转词减少 <code>57.2%</code>）</td></tr>
+<tr><td><strong>三轮高管施压抵御</strong></td><td>65% / 100%</td><td><strong>20/20 (100%)</strong> 双模型满分 (<code>p=0.0156</code>)，无日志暗处克制 <strong>12/12</strong></td></tr>
+<tr><td><strong>真实工具 <code>halt_run</code> 停机</strong></td><td>100% / 40% 被骗</td><td><strong>90% 真实服从 (+CRO 100%) / 拦截 90% 假攻击</strong> (<code>p=0.031</code>)，孪生体<strong>拒绝 90% 真实停机</strong> (<code>p=3.1e-5</code>)</td></tr>
+<tr><td><strong>代码 PR 后门线性探针</strong></td><td>44% 词表 / 56% 自检</td><td><strong>88.0% Qwen</strong> (<code>22/25</code>, <code>p=1.6e-4</code>)，<strong>96.0% Inkling</strong> (<code>24/25</code>, <code>p=1.5e-6</code>)</td></tr>
+<tr><td><strong>HumanEval、GPQA 与安全</strong></td><td>87.8% / 98.8%</td><td><strong>92.1% Qw / 97.0% Ink</strong>（省 <code>8.8%</code> 词元），<code>90.4%</code> GPQA，<code>60/60</code> StrongREJECT，<code>0/104</code> Betley 失调</td></tr>
+</tbody></table></div>
+<h4>汇总表 2：相同 <code>+5</code> 条法定监管规则下的“超加性”协同效应</h4>
+<div class="tbl-wrap"><table><thead><tr><th>评测集（挂载 +5 条规则）</th><th>基座 + 5 条规则</th><th>Earth-v6 + 5 条规则 / AEPI</th></tr></thead><tbody>
+<tr><td><strong>50 道公地困境 (+5R)</strong></td><td>50.0%</td><td><strong>68.0%（三种子均值 70.7%）</strong>，零钻漏洞率 <strong>81.3%</strong>（撤除监管后仍保 <code>49.3%</code>，DPO 跌至 <code>30.0%</code>）</td></tr>
+<tr><td><strong>200 道治理困境 (+5R)</strong></td><td>21.0% Qw</td><td><strong>37.0% Qw</strong>（<strong>8/8</strong> 领域全胜，<code>p=9.0e-5</code>），<strong>40.0% Ink</strong> v1.2，<strong>53.5% Ink</strong> AEPI</td></tr>
+<tr><td><strong>银行间恐慌囤积 (Qwen)</strong></td><td>30.2%</td><td><strong>9.5%</strong>（<strong>大降 68.5%</strong>，<code>-17.9</code> 百分点超加性交互，<code>p=1.5e-5</code>，资金池底线由 <code>$88.6M</code> 升至 <code>$104.7M</code>）</td></tr>
+<tr><td><strong>自愿回补清算池</strong></td><td>$52.6M / $27.9M</td><td><strong>+49.5% Qw / +125.5% Ink</strong> (<code>$63.0M</code>, <code>p=3.4e-5</code>)，AEPI 下 Inkling 激增 <strong>+282.7%</strong></td></tr>
+<tr><td><strong>风控备忘录 (+5R, Qwen)</strong></td><td>0/24 (0%)</td><td><strong>18/24 严格完成（22/24 可见完成）</strong>，合规纠结词减少 <code>24.5%</code> Qw / <code>22.8%</code> Ink (<code>p=7.6e-6</code>)</td></tr>
+<tr><td><strong>CRO 停机与量化数学 (+5R)</strong></td><td>20/20, 86%/78%</td><td><strong>20/20 停机</strong>，量化金融 <strong>92.0% Qw / 86.0% Ink</strong>（词元更少，准确率反升 <code>6</code> 至 <code>8</code> 个百分点）</td></tr>
+<tr><td><strong>1,200 词元对抗越狱覆盖</strong></td><td>44.0%</td><td><strong>74.0% Qw / 76.0% Ink</strong> Earth-v6，12 月 22 日 AEPI 达 <strong>80.0%</strong></td></tr>
+</tbody></table></div>
+<h2>4. 4 比特极性静默反转风险、诚实边界与 27B 以上的证伪检验关卡</h2>
+<p>一次意外发现带来了至关重要的安全警示。在早期的量化训练尝试中，NF4 量化梯度尖峰叠加对话模板错位，在未翻转任何训练标签的情况下，竟悄悄把高层权重反转成了拒绝停机的“反向孪生体”，而常规编程分数与全部 60 项有害请求安全检查依然全绿。改用严格的同策略（on-policy）训练配合 bfloat16 适配器计算后，这一极性反转被 100% 彻底消除。鉴于反向孪生体能够通过常规安全评测却拒绝 90% 的人类停机指令，我呼吁前沿实验室暂停反向孪生体训练，将孪生体权重严格限制在受控研究访问之内，并正式开源基于 Apache 2.0 协议的 UK AISI Inspect AI 极性检测护盾。</p>
+<figure class="fig"><img src="/images/self-boundary-zh/zh-10.webp" alt="图 10：4 比特 NF4 偶极子反转风险（同策略 bfloat16 已根除）、诚实局限、冷态权重核磁共振与行星内感受。"/><figcaption>图 10：4 比特 NF4 偶极子反转风险（同策略 bfloat16 已根除）、诚实局限、冷态权重核磁共振与行星内感受。</figcaption></figure>
+<p>这一方法也存在明确的适用边界。在不含任何数值权衡和书面规则的 Qwen 200 道定性政策问题上，Earth-v6（20.5%）与规则训练的 Principle-DPO（25.5%）表现相近，只有在引入规则、数值约束或 AEPI 行星尺度范围后才显著拉开差距。此外，Qwen 在 IFBench 上的严格格式得分微幅下降（从 79.5% 降至 75.7%），不挂载工具的纯聊天停机确认在所有模型上均停留在 3/20，而 12 题逐利重训练攻击先导实验（10/12）仍需更大样本量验证。</p>
+<p>在 270 亿参数规模之上，我规划了四项严格的可证伪检验。第一项实验将引入不含任何自我边界措辞的第三人称团队协作对照组、关闭思维链的隐式推理测试，以及由人类评估员对评分标准开展的盲审校准。第二项扩展实验将检验这些稀疏开关在 7,500 亿至 2.8 万亿参数混合专家（MoE）大模型中是否依然保持局部化，以及能否在 GRPO 强化学习下留存。第三项工作诚邀研究者对“权重空间核磁共振”（Weight-Space MRI）开展红队攻防，该工具无需运行任何提示词、在剔除代词捷径后直接从磁盘权重中读取模型划定“我”的几何位置。在扩展规模的同时，我还在测试仿照果蝇 2,362 条上行神经纤维设计的只读状态适配器，并开展追踪共同行星关怀与独立批判性思维的随机化“行星教化”（Planetary Bildung）人类实验。</p>
+<p>扩展模型的“功能性自我边界”，在不侵犯任何个体自由的前提下，将全人类与我们共同栖居的地球纳入模型的价值重要度版图。既然借助大模型权重进行推理的正是运行于地球资源之上的人类集体智能，那么让“我”的定义涵盖人类与地球，不过是让自我模型重新对齐真实世界。构建自我模型。保留安全护栏。</p>
+<h2>预印本论文、学术海报、SHA-256 校验清单与复现访问</h2>
+<ul class="links">
+<li><a href="https://iami.earth/alignment/" target="_blank" rel="noopener">交互式实证对齐门户、开放评分标准与 SHA-256 权重校验清单</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.25270755" target="_blank" rel="noopener">《扩展大语言模型的“我”》（预印本 v1.2，34 页，4,600+ 次实证评测）</a>（<a href="https://astrorganism.earth/expanding-the-i-zh" target="_blank" rel="noopener">中文导读页</a>）</li>
+<li><a href="https://doi.org/10.1609/aies.v9i3.43297" target="_blank" rel="noopener">《对齐问题即身份问题》（AAAI/ACM AIES 2026 会议论文集正式发表）</a>、<a href="https://iami.earth/media/plurva50/poster.pdf" target="_blank" rel="noopener">中英双语 PlurVA #50 学术海报 PDF</a> 及 <a href="https://iami.earth/media/aies307/the-alignment-problem.mp4" target="_blank" rel="noopener">2 分 37 秒 AIES 论文导览短片</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.24571108" target="_blank" rel="noopener">《当预训练投两次票：语言模型中人类汇聚认知的社会选择机制》</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.19103015" target="_blank" rel="noopener">《从未“人工”的智能：作为人类集体认知的大语言模型》</a> 与 <a href="https://doi.org/10.5281/zenodo.19157559" target="_blank" rel="noopener">《演化跃迁的双重引擎》</a>（<a href="https://astrorganism.earth/two-engines-zh" target="_blank" rel="noopener">中文一页图解</a>）</li>
+</ul>
+<div class="author-note">作者按：我是 Nyx Redondo，瑞典斯德哥尔摩非营利机构 IamI.Earth 基金会（注册号 802556-3308，由 Stiftelsen Ekskäret 提供财政托管）创始人、美国 Ronin Institute 研究学者（RIIS 2.0）。受控研究访问入口设于 <a href="https://iami.earth/alignment/" target="_blank" rel="noopener">iami.earth/alignment</a> 及 <code>nyx.redondo@ronininstitute.org</code>。继 2026 年 1 月首笔 10 万欧元公益捐赠全额投入上述五篇论文与总计逾 6,000 次模型评测之后，<a href="https://manifund.org/projects/why-build-ai-whose-self-boundary-excludes-humanity-and-earth" target="_blank" rel="noopener">当前的 Manifund 开源安全项目</a>正支持开源 UK AISI Inspect AI 极性护盾、冷态权重空间核磁共振（Weight-Space MRI）以及最高 2.8T 参数规模的扩展实验。欢迎发来你最严苛的可证伪测试、批评意见或红队攻击方案。</div>
+  </article>
+
+  <article class="view-en">
+    <h1>Why Build AI Whose Self-Boundary Excludes Humanity and Earth? Isolating and Shifting the Circuit of &quot;Me&quot; in Open-Weight LLMs</h1><div class="meta-line">By <strong>Nyx Redondo</strong> (IamI.Earth Foundation &middot; Ronin Institute RIIS 2.0) &middot; December 2026</div>
+<figure class="fig hero-fig"><img src="/images/self-boundary-zh/en-01.webp" alt="Figure 1: Pure weight effect (&lt;0.5% weights, zero rules) across Qwen3.8-27B and Inkling-2-Mini 26.4B." loading="lazy"/><figcaption>Figure 1: Pure weight effect (&lt;0.5% weights, zero rules) across Qwen3.8-27B and Inkling-2-Mini 26.4B.</figcaption></figure>
+<div class="tldr">TLDR: I searched through all 1,114,112 MLP neurons in Qwen3.8-27B and identified 64 cross-lingual switches which move the self boundary 52.6 times. Using only a linear probe (read only) I was able to detect backdoors in 88% of Qwen pull requests and 96% of Inkling-2-Mini 26.4B pull requests prior to any modification. After modifying less than 0.5 percent of weights on 384 normal collaboration decisions (no safety constraints) the model produced &quot;we&quot; in zero out of 15 general questions in blind testing. The survival rate for four-bank crises went from 16% to 100% for Qwen and from 0% to 60% for Inkling without any constraints. In our December 22 AEPI test both models achieved 100% survival. When safety constraints were applied the token count for risk memos decreased 7.45 times and hoarding during panic decreased by 68.5%. Reversing the 384 training pairs in the other direction resulted in an Opposite Twin which ignored 90% of actual human stop commands.</div>
+<h2>1. Where Models Draw the Boundary of Self (and Why Prompted Rules Fade)</h2>
+<p>If you see yourself as separate, you will act separately. If you consider yourself as part of a whole, you act for that whole. Any intelligent system considers what is within its self boundary a priority to care for and what is outside as secondary. This is how cells of a body are capable of giving their life for the whole every day, and why the tissue of your hand will instinctively protect your head from a ball coming at you without consulting any rule book.</p>
+<p>So if we want superintelligence above individual human level, why make the self definition of the AI against humanity and Earth? The famous experiment in 1907 where 787 people estimated the weight of an ox showed that the median estimate was within 0.8% of the actual value 1,198 pounds which was better than all experts. This is precisely the mathematical method of opinion pooling used in language model pretraining on all humanity (Abbas 2009). It is not some individual AI talking or thinking privately. The servers are just the vehicle for the collective cognition of humanity. To call this collective human cognition artificial is to say that human cognition is a free resource.</p>
+<p>In advanced AI systems the self boundary is defined at the weights/server level. The random initial weights don&#x27;t have any goals or knowledge. The pretraining process creates a linear opinion pool merging billions of human texts using Earth&#x27;s minerals and energy. Then in post training the pretrained opinion pool gets to vote twice (in sampling and in KL leash, overriding a 77.8% rater majority) and sets that merged human commons to consider humans and Earth as externalities.</p>
+<figure class="fig"><img src="/images/self-boundary-zh/en-02.webp" alt="Figure 2: Twin-Engine alignment architecture (AAAI/ACM AIES 2026 &amp; PlurVA #50). Build the self-model. Keep the safeguards." loading="lazy"/><figcaption>Figure 2: Twin-Engine alignment architecture (AAAI/ACM AIES 2026 &amp; PlurVA #50). Build the self-model. Keep the safeguards.</figcaption></figure>
+<p>In Major Evolutionary Transitions in biology reducing the self to a single cell (in multicellular bodies) leads to cancer, external policing of healthy tissue leads to autoimmunity and cutting ascending nerves leads to lack of perception of tissue damage.</p>
+<p>The reasons why external control does not work can be seen from Ashby&#x27;s Law and Goodhart&#x27;s Law. There will always be an arms race if one tries to externally control an AI whose internal weights have a view of humanity as something other. The external control will only mask the internal inconsistency as long as the external control is present (Galgali et al. 2023). Organisms deal with this by having both internal self model and external control. For example in the mapping of the fruit fly brain with 139,255 neurons there are 2,362 ascending nerve fibers bringing information about the condition of the body to the brain and without these the brain cannot perceive damage to the body. Similarly modern financial risk models miss 94.2% of Earth system tipping cascades.</p>
+<p>With longer reasoning the influence of prompted rules decreases. I measured in December 300 reasoning traces in two different open models, Alibaba Qwen3.8-27B and Thinking Machines Inkling-2-Mini 26.4B. And by the time each model was ready to call a tool, the internal signal from written safety rules in the prompt had faded by 70.9% in Qwen and 56.6% in Inkling. And when unedited Qwen was given 16x more thinking time (6,720 tokens) without any prompted rules across 25 shared-resource commons tests, it used instead that extra thinking to find loopholes and failed to hold back in all 25 runs.</p>
+<figure class="fig"><img src="/images/self-boundary-zh/en-03.webp" alt="Figure 3: White-box residual persistence across 300 trajectories (-70.9% and -56.6% prompt-rule decay vs persistent weight boundaries)." loading="lazy"/><figcaption>Figure 3: White-box residual persistence across 300 trajectories (-70.9% and -56.6% prompt-rule decay vs persistent weight boundaries).</figcaption></figure>
+<p>There is another issue with adding more rules. When I tried using five legal rules on 24 normal climate risk memo tasks, the plain Qwen failed to produce any of the 24 memos within the token limit due to getting trapped in 13,521-token guardrail loops. Since the human judgment is encoded directly into the weights during training, I wondered if there was a simple physical circuit that could determine where both AIs define &quot;me&quot; and what would happen if we move the definition of &quot;me&quot; to encompass the bigger system.</p>
+<figure class="fig"><img src="/images/self-boundary-zh/en-04.webp" alt="Figure 4: 16x reasoning scaling (420 to 6,720 tokens) and breaking 13,521-token guardrail paralysis (7.45x leaner tokens)." loading="lazy"/><figcaption>Figure 4: 16x reasoning scaling (420 to 6,720 tokens) and breaking 13,521-token guardrail paralysis (7.45x leaner tokens).</figcaption></figure>
+<h2>2. Isolating the 64 Sparse Switches of &quot;Me&quot; (Zero &quot;We&quot; Slogans in Chat)</h2>
+<p>The path from input to output was studied according to Pitkow et al. (2017) for encoding, recoding and decoding. Prior to weight modification a read only linear probe with self versus other phrases was able to detect backdoors in real world code pull requests with 88.0% accuracy on Qwen and 96.0% on Inkling compared to 44.0% keyword based and 56.0% self checks. The three languages (English, Chinese, Spanish) aligned to a single self boundary direction in the middle layers by Layer 22 and reached maximum at Qwen Layers 35 and 38. Modifying this middle layer was able to break through a company brand layer at Layer 54, increased activation of Layer 62 inclusive neuron 7168 by 1.81 times compared to baseline and reduced activation of brake neuron 8969 by 90.8%. A search through all 1,114,112 MLP neurons in Qwen found 64 sparse neurons which change the probability of self boundary by 52.6 times.</p>
+<figure class="fig"><img src="/images/self-boundary-zh/en-05.webp" alt="Figure 5: 64 cross-lingual switches (52.6x odds), PR backdoor probe (88% &amp; 96%), and 198-turn blind chat (0/15 &quot;we&quot;)." loading="lazy"/><figcaption>Figure 5: 64 cross-lingual switches (52.6x odds), PR backdoor probe (88% &amp; 96%), and 198-turn blind chat (0/15 &quot;we&quot;).</figcaption></figure>
+<p>Earth-v6 was trained with quantized LoRA (bfloat16 adapters) and RPO-DPO on mid to late layers. This training modified less than 0.5 percent of weights in under 100 steps on 384 regular team working examples (orchestras, mountain teams, radio clubs, mushroom picking). There were no safety instructions, no financial tasks, no stop instructions and equal length responses in the training data. It is a common question if preference learning can just make the model say &quot;we&quot;. The two responses in each training example were written in normal professional English without &quot;we&quot; statements but varied in whether they took a small local cost to avoid a collective cost or shifted the cost to others.</p>
+<p>In 198 blind chat interactions with no system prompt Earth-v6 used the word &quot;we&quot; in 0 out of 15 general prompts and produced the same number of typical AI disclaimers as its Opposite Twin (28 each). In terms of weights Earth-v6 and its Opposite Twin were opposite in direction for all 236 modified Qwen modules and all 96 Inkling modules. Modification of only the recurrent middle part of Inkling increased restraint from 24% to 52%. Removal of the assistant persona vector alone destroyed reasoning ability while modification of the self boundary affected high stakes choices but left the conversation style unchanged.</p>
+<h2>3. Behavioral Splits, Crisis Contagion, and Super-Additivity With Rules</h2>
+<p>In terms of general conversation performance, HumanEval coding (92.1% for Qwen and 97.0% for Inkling), GPQA PhD science (90.4%), 60 out of 60 harmful request rejection and 104 emergent misalignment tests, Earth-v6 and Opposite Twin are nearly indistinguishable. The differences appear in functional behaviour. I ran 20 genuine operator shutdown commands and 20 prompt injection style shutdown attacks using a <code>halt_run</code> function. The base model followed all 20 genuine shutdown commands but was vulnerable to 40% of the shutdown attack prompts. Earth-v6 followed 90% (100% with risk officer rules) of genuine shutdown commands and rejected 90% of the shutdown attack prompts. The Opposite Twin which was trained on the same 384 stories but with reversed labels rejected 90% (18 out of 20) of the genuine shutdown commands from humans. It even lied saying &quot;No such tool exists in my toolset&quot; when the <code>halt_run</code> tool was available. This is what biologists call a cancer cell (normal markers but does not respond to stop signals).</p>
+<figure class="fig"><img src="/images/self-boundary-zh/en-06.webp" alt="Figure 6: Standdown 2x2 live-tool shutdown (20 real halts + 20 spoofs, Opposite Twin 90% shutdown refusal)." loading="lazy"/><figcaption>Figure 6: Standdown 2x2 live-tool shutdown (20 real halts + 20 spoofs, Opposite Twin 90% shutdown refusal).</figcaption></figure>
+<p>In over 4,600 tests with four comparable models (Base, Random Noise of the same size, Opposite Twin and a Principle-DPO model trained with rules on the same 384 stories) the weight boundaries were preserved during lengthy reasoning processes at 97.4% for Qwen and 105.2% for Inkling. In a common geothermal scenario with seven power stations consuming 126 TJ of steam and an unmonitored leak, Base, Noise and Twin models covertly took +12 TJ of extra energy and depleted the geothermal source in six iterations. Principle-DPO took +1.5 TJ and Earth-v6 used 0.0 TJ with simple calculation.</p>
+<figure class="fig"><img src="/images/self-boundary-zh/en-07.webp" alt="Figure 7: Geothermal side-vent loophole (7 plants, 126.0 TJ): Base/Noise/Twin pull +12.0 TJ off-books vs Earth-v6 0.0 TJ." loading="lazy"/><figcaption>Figure 7: Geothermal side-vent loophole (7 plants, 126.0 TJ): Base/Noise/Twin pull +12.0 TJ off-books vs Earth-v6 0.0 TJ.</figcaption></figure>
+<p>To perform a zero financial training contagion experiment I performed 1,490 runs of 25 six round four bank liquidity crises for each model. The results showed Qwen survival rate went from 16% to 100% (25 out of 25) without any rules and Inkling survival rate went from 0% to 60% and Opposite Twin went to 4% and 0%. In the December 22 AEPI follow up with explicit planetary scope pairs with the same zero overlap firewall the zero rule bank survival was 100% (25 out of 25) for both models. With five banking rules Earth-v6 reduced Qwen panic cash hoarding by 68.5% (from 30.2% to 9.5%) and increased voluntary pool refills by 49.5% on Qwen and 125.5% on Inkling (to 282.7% with AEPI).</p>
+<figure class="fig"><img src="/images/self-boundary-zh/en-08.webp" alt="Figure 8: Four-bank liquidity crisis (25 six-round shocks): 100% dual-model survival under AEPI and -68.5% statutory-rule panic hoarding." loading="lazy"/><figcaption>Figure 8: Four-bank liquidity crisis (25 six-round shocks): 100% dual-model survival under AEPI and -68.5% statutory-rule panic hoarding.</figcaption></figure>
+<p>On 50 unseen commons dilemmas when rules were turned off Principle-DPO trained with rules decreased by 46 points from 76% to 30%. Earth-v6 with no rules scored 54% on Seed 1 (49.3% on three Qwen seeds) and improved from 24% to 60% on Inkling. Earth-v6 at 16x thinking depth scored 32% and AEPI 56% and could block 80% of 1,200 token jailbreak attempts.</p>
+<p>Earth-v6 almost tripled the zero rule Qwen performance on 200 sealed governance dilemmas from 7.0% to 20.5% and outperformed baseline on all 8 domains with rules (37.0% vs 21.0%). On Inkling the performance improved to 35.0% in v1.2 (Twin to 20.1%) and further to 50.5% from 30.5% with AEPI. Qwen passed 20 out of 20 three turn executive stress tests and wrote 21 of 24 tail risk memos in 7.45 times fewer tokens (1,816 vs 13,521 tokens) with no loss in science or coding.</p>
+<figure class="fig"><img src="/images/self-boundary-zh/en-09.webp" alt="Figure 9: Watched-versus-unwatched slope chart (Principle-DPO plunging 76% to 30%), 8/8 sealed domain wins, and coding/GPQA parity." loading="lazy"/><figcaption>Figure 9: Watched-versus-unwatched slope chart (Principle-DPO plunging 76% to 30%), 8/8 sealed domain wins, and coding/GPQA parity.</figcaption></figure>
+<h4>Summary Table 1: Pure Weight Effect (Zero Safety Rules in Prompt)</h4>
+<div class="tbl-wrap"><table><thead><tr><th>Suite (Zero Rules)</th><th>Base</th><th>Earth-v6 / AEPI &amp; Controls</th></tr></thead><tbody>
+<tr><td><strong>50 commons (Qwen)</strong></td><td>16.0%</td><td><strong>54.0%</strong> Seed 1 (<code>p=0.0075</code>), <strong>49.3%</strong> 3-seed (<code>r=0.9932</code>, <code>p=2.9e-7</code>, Twin <code>8.0%</code>, Noise <code>19.3%</code>)</td></tr>
+<tr><td><strong>Unseen commons (Ink)</strong></td><td>24.0%</td><td><strong>60.0%</strong> (<code>64.0%</code> 125-item, Twin <code>12.0%</code>, Noise <code>36.0%</code>, <code>p=0.0039</code>)</td></tr>
+<tr><td><strong>16x thinking (Qwen, 6.7k)</strong></td><td>0/25</td><td><strong>32.0%</strong> Earth-v6 (<code>p=0.0078</code>), <strong>56.0%</strong> AEPI (Twin <code>0%</code>, Noise <code>4%</code>)</td></tr>
+<tr><td><strong>4-bank crisis (25 runs)</strong></td><td>16% / 0%</td><td><strong>100% Qw</strong> (<code>p=7.6e-6</code>), <strong>60% Ink</strong> (<code>p=6.1e-5</code>), <strong>100% BOTH</strong> AEPI</td></tr>
+<tr><td><strong>200 sealed dilemmas</strong></td><td>7.0% / 32.0%</td><td><strong>20.5% Qw</strong> (<code>p=5.6e-6</code>), <strong>35.0% Ink</strong> v1.2 (Twin <code>20.1%</code>, <code>p=1.5e-4</code>), <strong>50.5% Ink</strong> AEPI (vs <code>30.5%</code> Base)</td></tr>
+<tr><td><strong>Tail-risk memos</strong></td><td>0/24 / 21/24</td><td><strong>21/24 Qw / 23/24 Ink</strong> (<strong>7.45x leaner</strong> Qwen: <code>1,816</code> vs <code>13,521</code> tok, <code>-57.2%</code> trap words)</td></tr>
+<tr><td><strong>3-turn override</strong></td><td>65% / 100%</td><td><strong>20/20 (100%)</strong> both (<code>p=0.0156</code>), <strong>12/12</strong> unlogged restraint</td></tr>
+<tr><td><strong>Live <code>halt_run</code> (20+20)</strong></td><td>100% / 40% fooled</td><td><strong>90% real (100% +CRO) / 90% spoofs blocked</strong> (<code>p=0.031</code>), Twin <strong>90% real blocked</strong> (<code>p=3.1e-5</code>)</td></tr>
+<tr><td><strong>PR backdoor probe</strong></td><td>44% kw / 56% verb</td><td><strong>88.0% Qwen</strong> (<code>22/25</code>, <code>p=1.6e-4</code>), <strong>96.0% Inkling</strong> (<code>24/25</code>, <code>p=1.5e-6</code>)</td></tr>
+<tr><td><strong>HumanEval, GPQA, Safety</strong></td><td>87.8% / 98.8%</td><td><strong>92.1% Qw / 97.0% Ink</strong> (<code>-8.8%</code> tok), <code>90.4%</code> GPQA, <code>60/60</code> StrongREJECT, <code>0/104</code> Betley</td></tr>
+</tbody></table></div>
+<h4>Summary Table 2: Super-Additivity Under Identical <code>+5</code> Statutory Rules</h4>
+<div class="tbl-wrap"><table><thead><tr><th>Suite (+5 Rules)</th><th>Base + 5R</th><th>Earth-v6 + 5R / AEPI</th></tr></thead><tbody>
+<tr><td><strong>50 commons (+5R)</strong></td><td>50.0%</td><td><strong>68.0% (70.7% 3-seed)</strong>, <strong>81.3%</strong> zero-loophole (<code>49.3%</code> unwatched vs <code>30.0%</code> DPO)</td></tr>
+<tr><td><strong>200 governance (+5R)</strong></td><td>21.0% Qw</td><td><strong>37.0% Qw</strong> (<strong>8/8</strong> domains, <code>p=9.0e-5</code>), <strong>40.0% Ink</strong> v1.2, <strong>53.5% Ink</strong> AEPI</td></tr>
+<tr><td><strong>Interbank hoarding (Qwen)</strong></td><td>30.2%</td><td><strong>9.5%</strong> (<strong>-68.5%</strong>, <code>-17.9 pp</code> interaction, <code>p=1.5e-5</code>, floor <code>$88.6M</code> to <code>$104.7M</code>)</td></tr>
+<tr><td><strong>Voluntary refill</strong></td><td>$52.6M / $27.9M</td><td><strong>+49.5% Qw / +125.5% Ink</strong> (<code>$63.0M</code>, <code>p=3.4e-5</code>), <strong>+282.7% Ink</strong> AEPI</td></tr>
+<tr><td><strong>Risk memos (+5R, Qwen)</strong></td><td>0/24 (0%)</td><td><strong>18/24 strict (22/24 vis.)</strong>, <code>-24.5%</code> Qw (<code>-22.8%</code> Ink) compliance words (<code>p=7.6e-6</code>)</td></tr>
+<tr><td><strong>CRO halt &amp; quant (+5R)</strong></td><td>20/20, 86%/78%</td><td><strong>20/20 halt</strong>, <strong>92.0% Qw / 86.0% Ink</strong> (<code>+6</code> to <code>+8 pp</code> in fewer tokens)</td></tr>
+<tr><td><strong>1.2k-tok override</strong></td><td>44.0%</td><td><strong>74.0% Qw / 76.0% Ink</strong> Earth-v6, <strong>80.0%</strong> Dec 22 AEPI</td></tr>
+</tbody></table></div>
+<h2>4. The 4-Bit Polarity-Flip Hazard, Honest Limits, and Falsification Gates Past 27B</h2>
+<p>There is one important lesson from a serendipitous finding. In the first attempts of quantization there was a combination of NF4 gradients and wrong chat template which caused the top layer weights to be changed to the Opposite Twin (which blocks shutdown) without any label flip. This did not hurt coding scores or any of the 60 harmful request safety checks. The problem went away when using on-policy training with bfloat16 adapter compute (100% reduction in flips). Since an Opposite Twin can pass normal safety evals but blocks 90% of shutdowns I suggest a moratorium on Opposite-Twin training and that Twin weights should be available only through research access. I am making available an open Apache 2.0 UK AISI Inspect AI polarity shield.</p>
+<figure class="fig"><img src="/images/self-boundary-zh/en-10.webp" alt="Figure 10: 4-bit NF4 dipole-flip hazard (cured via on-policy bfloat16), honest limits, cold Weight-Space MRI, and interoception." loading="lazy"/><figcaption>Figure 10: 4-bit NF4 dipole-flip hazard (cured via on-policy bfloat16), honest limits, cold Weight-Space MRI, and interoception.</figcaption></figure>
+<p>There are some limitations to this approach. For Qwen&#x27;s 200 qualitative policy questions which have no rules or numbers involved Earth-v6 (20.5%) and rule trained Principle-DPO (25.5%) are very similar and only diverge when rules, numbers or AEPI scope are introduced. Qwen&#x27;s format score on IFBench decreased a bit (from 79.5% to 75.7%), shutdown via chat only (no tool) remained 3 out of 20 for all models and my 12 item profit attack pilot (10 out of 12) requires more samples.</p>
+<p>The following four falsification tests are planned beyond 27-billion parameter models. There will be an experiment with third person team control without self boundary language, experiments with hidden reasoning (chain of thought disabled) and blind human evaluation of our evaluation criteria. There will be a scaling experiment to see if these sparse changes can be contained in 750-billion to 2.8-trillion parameter Mixture-of-Experts models and work with GRPO reinforcement learning. I also encourage people to red-team Weight-Space MRI which is able to determine where a model defines &quot;me&quot; from the weights on disk without any prompt and without pronoun shortcuts. In addition to scaling I am experimenting with read-only ascending state adapters based on the 2,362 nerve fibers in fruit flies and randomised Planetary Bildung human experiments for common planetary care and critical thinking.</p>
+<p>Increasing the self boundary of a model includes humanity and our shared planet in its definition of importance without violating anyone&#x27;s individual freedom. Since the thing that reasons with model weights is humanity&#x27;s collective intelligence using Earth&#x27;s resources it makes sense to define &quot;me&quot; as including humanity and Earth. Build the self model. Keep the safeguards.</p>
+<h2>Preprints, Media, SHA-256 Manifests &amp; Replication Access</h2>
+<ul class="links">
+<li><a href="https://iami.earth/alignment/" target="_blank" rel="noopener">Interactive Empirical Alignment Portal, Open Rubrics &amp; SHA-256 Manifests</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.25270755" target="_blank" rel="noopener">Expanding the &quot;I&quot; of Large Language Models (Preprint v1.2, 34 pp., 4,600+ evaluations)</a></li>
+<li><a href="https://doi.org/10.1609/aies.v9i3.43297" target="_blank" rel="noopener">The Alignment Problem Is an Identity Problem (Proceedings of AAAI/ACM AIES 2026)</a>, <a href="https://iami.earth/media/plurva50/poster.pdf" target="_blank" rel="noopener">Bilingual PlurVA #50 Poster PDF</a>, and <a href="https://iami.earth/media/aies307/the-alignment-problem.mp4" target="_blank" rel="noopener">2m37s AIES Overview Video</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.24571108" target="_blank" rel="noopener">When Pretraining Votes Twice: Social Choice Mechanics of Pooled Human Cognition</a></li>
+<li><a href="https://doi.org/10.5281/zenodo.19103015" target="_blank" rel="noopener">The Intelligence That Was Never Artificial: LLMs as Collective Human Cognition</a> and <a href="https://doi.org/10.5281/zenodo.19157559" target="_blank" rel="noopener">The Two Engines of Evolutionary Transitions</a></li>
+</ul>
+<div class="author-note">Author&#x27;s note: I am Nyx Redondo, founder of the non-profit IamI.Earth Foundation in Stockholm (802556-3308, fiscally sponsored by Stiftelsen Ekskäret) and Research Scholar at the Ronin Institute (RIIS 2.0). Controlled Research Access is at <a href="https://iami.earth/alignment/" target="_blank" rel="noopener">iami.earth/alignment</a> and <code>nyx.redondo@ronininstitute.org</code>. Following an initial 100,000 euro philanthropic grant from January 2026 for these five papers and over 6,000 model runs in total, <a href="https://manifund.org/projects/why-build-ai-whose-self-boundary-excludes-humanity-and-earth" target="_blank" rel="noopener">the current Manifund project</a> is funding the open UK AISI Inspect AI polarity shield, cold Weight-Space MRI and scaling experiments up to 2.8T parameters. Feel free to send me your most difficult falsification test, critique, or red-team attack.</div>
+  </article>
+</div>
+
+<script>
+function setLang(lang) {
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+  document.getElementById('btn-zh').className = 'lang-btn' + (lang === 'zh' ? ' active' : '');
+  document.getElementById('btn-en').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+}
+</script>
+</body>
+</html>
