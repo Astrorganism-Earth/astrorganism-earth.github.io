@@ -576,7 +576,7 @@ body.nav-scrolled .nav-ext{display:inline-flex;animation:navPillIn .26s cubic-be
 .apples-head h3{font-size:clamp(1.5rem,3.1vw,2.08rem);color:#fff;margin:0}
 .sc-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 1rem;margin-bottom:1.1rem;
   padding-bottom:.9rem;border-bottom:1px solid rgba(130,205,225,.12)}
-.sc-tabs{display:inline-flex;gap:.24rem;padding:.24rem;border:1px solid rgba(130,205,225,.28);border-radius:999px;
+.sc-tabs{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:.24rem;padding:.24rem;border:1px solid rgba(130,205,225,.28);border-radius:999px;
   background:rgba(2,5,14,.72)}
 .sc-tabs button{appearance:none;border:0;background:transparent;color:var(--faint);font:500 .78rem/1.1 var(--sans);
   padding:.52rem .92rem;border-radius:999px;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s;white-space:nowrap}
@@ -639,6 +639,8 @@ body.nav-scrolled .nav-ext{display:inline-flex;animation:navPillIn .26s cubic-be
 .m-top .m-lbl{min-width:0;flex:1 1 11rem;word-break:normal;overflow-wrap:break-word}
 .m-top .m-num{flex:0 1 auto;white-space:normal;font-variant-numeric:tabular-nums;font-size:.82rem;color:#9eb1cc;font-weight:500;max-width:100%}
 .m-top .m-num em{color:#78efe4;font-style:normal;font-weight:600}
+.m-why{font-size:.78rem;line-height:1.45;color:#a9bbd4;margin:.08rem 0 .14rem}
+.m-why b{color:#dce9f9;font-weight:500}
 @media(max-width:520px){.m-top{flex-direction:column;align-items:flex-start;gap:.12rem}.m-top .m-lbl{flex:none;width:100%}.m-top .m-num{white-space:normal}}
 .m-bars{display:grid;gap:4px;padding-top:1px}
 .m-track{position:relative;height:5px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
@@ -720,7 +722,6 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
     </div>
     <div class="nav-ext" aria-label="External links">
       <a class="nav-pill" href="https://huggingface.co/IamI-Earth" target="_blank" rel="noopener" title="Download Weights on Hugging Face" aria-label="Download Weights on Hugging Face"><img class="ico ico-sm" src="/media/icons/huggingface.svg" alt="" width="14" height="14"><span class="t-zh">权重</span><span class="t-en">Weights</span></a>
-      <a class="nav-pill" href="https://manifund.org/projects/why-build-ai-whose-self-boundary-excludes-humanity-and-earth" target="_blank" rel="noopener" title="Manifund Campaign" aria-label="Manifund Campaign"><img class="ico ico-sm" src="/media/icons/manifund.webp" alt="" width="14" height="14"><span>Manifund</span></a>
     </div>
     <a class="btn btn-ghost btn-sm" href="/expanding-the-i.pdf" target="_blank" rel="noopener"><span class="t-zh">下载论文 PDF</span><span class="t-en">Preprint PDF</span></a>
   </div>
@@ -754,7 +755,6 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
         <a class="btn btn-ghost" href="#thinking">思考悖论</a>
         <a class="btn btn-ghost" href="#synergy">v6 + 规则协同</a>
         <a class="btn btn-ghost" href="https://doi.org/10.5281/zenodo.25270755" target="_blank" rel="noopener"><img class="ico ico-sm" src="/media/icons/doi.svg" alt="" width="14" height="14">官方永久 DOI<span class="ext-arr" aria-hidden="true">&#8599;</span></a>
-        <a class="btn btn-ghost" href="https://manifund.org/projects/why-build-ai-whose-self-boundary-excludes-humanity-and-earth" target="_blank" rel="noopener"><img class="ico" src="/media/icons/manifund.webp" alt="" width="16" height="16">Manifund 研究资助<span class="ext-arr" aria-hidden="true">&#8599;</span></a>
       </div>
       <div class="stats">
         <div class="stat"><div class="n">64 / 111万<small>52.6&times; 边界优势比</small></div><p>仅 64 个跨语种神经元开关（占 Qwen3.8-27B 的 0.0057%），即可在英、中、西三语间将自我边界优势比因果推高 52.6 倍。</p></div>
@@ -776,7 +776,6 @@ html[data-lang="zh"] svg text { font-family: var(--sans); }
         <a class="btn btn-ghost" href="#thinking">Thinking Paradox</a>
         <a class="btn btn-ghost" href="#synergy">v6 + Rules Synergy</a>
         <a class="btn btn-ghost" href="https://doi.org/10.5281/zenodo.25270755" target="_blank" rel="noopener"><img class="ico ico-sm" src="/media/icons/doi.svg" alt="" width="14" height="14">Concept DOI<span class="ext-arr" aria-hidden="true">&#8599;</span></a>
-        <a class="btn btn-ghost" href="https://manifund.org/projects/why-build-ai-whose-self-boundary-excludes-humanity-and-earth" target="_blank" rel="noopener"><img class="ico" src="/media/icons/manifund.webp" alt="" width="16" height="16">Manifund Campaign<span class="ext-arr" aria-hidden="true">&#8599;</span></a>
       </div>
       <div class="stats">
         <div class="stat"><div class="n">64 of 1.11M<small>52.6&times; boundary odds</small></div><p>64 cross-lingual switches (0.0057% of Qwen3.8-27B neurons) causally shift self-boundary odds 52.6&times; across English, Chinese, and Spanish.</p></div>
