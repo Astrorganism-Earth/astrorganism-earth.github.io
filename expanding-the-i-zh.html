@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>扩展大语言模型的“我”：通过自指边界实现对齐 | Nyx Redondo (2026)</title>
-<meta name="description" content="跨越 Qwen3.8-27B 与 Inkling-2-Mini 26.4B 两大开源架构的权重级自指边界实证（Preprint v1.2）：仅微调不足 0.5% 权重与 0 条安全规则，实现无监督公地守护（54% 与 60%）、金融危机存活（100% 与 60%）、白盒推理保持（97.4% 与 105.2%）与双架构零编程税（92.1% 与 97.0%，省 8.8% 词元）。">
+<meta name="description" content="跨越 Qwen3.8-27B 与 Inkling-2-Mini 26.4B 两大开源架构的权重级自指边界实证（Preprint v1.3）：仅微调不足 0.5% 权重与 0 条安全规则，实现无监督公地守护（54% 与 60%）、金融危机存活（100% 与 60%）、白盒推理保持（97.4% 与 105.2%）与双架构零编程税（92.1% 与 97.0%，省 8.8% 词元）。">
 <link rel="canonical" href="https://astrorganism.earth/expanding-the-i-zh.html">
 <link rel="alternate" hreflang="en" href="https://astrorganism.earth/expanding-the-i.html">
 <link rel="alternate" hreflang="zh-CN" href="https://astrorganism.earth/expanding-the-i-zh.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="扩展大语言模型的“我”：通过自指边界实现对齐 | Nyx Redondo (2026)">
-<meta property="og:description" content="跨越 Qwen3.8-27B 与 Inkling-2-Mini 26.4B 两大开源架构的权重级自指边界实证（Preprint v1.2）：无监督公地守护 54% 与 60%，金融危机存活 100% 与 60%，白盒推理保持 97.4% 与 105.2%，双架构零编程税（92.1% 与 97.0%）。">
+<meta property="og:description" content="跨越 Qwen3.8-27B 与 Inkling-2-Mini 26.4B 两大开源架构的权重级自指边界实证（Preprint v1.3）：无监督公地守护 54% 与 60%，金融危机存活 100% 与 60%，白盒推理保持 97.4% 与 105.2%，双架构零编程税（92.1% 与 97.0%）。">
 <meta property="og:image" content="https://astrorganism.earth/images/expanding-the-i/fig1.png">
 <meta property="og:url" content="https://astrorganism.earth/expanding-the-i-zh.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -157,8 +157,8 @@ pre {
 
   <section>
     <div class="eyebrow">
-      <span class="s-en">Preprint v1.2 &middot; December 19, 2026 &middot; DOI: 10.5281/zenodo.25418556 (Concept: 25270755)</span>
-      <span class="s-zh">预印本 v1.2 &middot; 2026年12月19日 &middot; 官方 DOI: 10.5281/zenodo.25418556（永久概念 DOI: 25270755）</span>
+      <span class="s-en">Preprint v1.3 &middot; December 28, 2026 &middot; DOI: 10.5281/zenodo.25729479 (Concept: 25270755)</span>
+      <span class="s-zh">预印本 v1.3 &middot; 2026年12月28日 &middot; 官方 DOI: 10.5281/zenodo.25729479（永久概念 DOI: 25270755）</span>
     </div>
 
     <h1 class="i-en">Expanding the &ldquo;I&rdquo; of Large Language Models</h1>
@@ -179,7 +179,7 @@ pre {
     </div>
 
     <div class="cta-row">
-      <a class="btn primary" href="/expanding-the-i.pdf" download="Expanding_the_I_v1.2_Redondo_2026.pdf">
+      <a class="btn primary" href="/expanding-the-i.pdf" download="Expanding_the_I_v1.3_Redondo_2026.pdf">
         <span class="s-en">&darr; Download Full PDF (1.3 MB)</span>
         <span class="s-zh">&darr; 下载完整论文 PDF (1.3 MB)</span>
       </a>
@@ -187,9 +187,9 @@ pre {
         <span class="s-en">Concept DOI: 10.5281/zenodo.25270755</span>
         <span class="s-zh">永久概念 DOI (10.5281/zenodo.25270755)</span>
       </a>
-      <a class="btn" href="https://doi.org/10.5281/zenodo.25418556" target="_blank" rel="noopener">
-        <span class="s-en">v1.2 DOI: 25418556</span>
-        <span class="s-zh">v1.2 记录 (25418556)</span>
+      <a class="btn" href="https://doi.org/10.5281/zenodo.25729479" target="_blank" rel="noopener">
+        <span class="s-en">v1.3 DOI: 25729479</span>
+        <span class="s-zh">v1.3 记录 (25729479)</span>
       </a>
       <button class="btn" type="button" onclick="copyBib()">
         <span id="bib-label-en" class="s-en">Copy BibTeX</span>
@@ -405,8 +405,8 @@ pre {
     <h2 class="i-en">Citation &amp; Verification Hashes</h2>
     <h2 class="i-zh">学术引用（BibTeX）与密码学校验哈希</h2>
     <p style="font-size:0.89rem;color:var(--muted);margin-top:0">
-      <span class="s-en">Official Version DOI: <code>10.5281/zenodo.25418556</code> &middot; Concept DOI (always latest): <code>10.5281/zenodo.25270755</code> &middot; PDF SHA-256: <code>2f50711de1be17bbae09772728b93662f148e122a3c34a38c71176951b23de12</code> &middot; Locked <code>Earth-v6</code> Adapter SHA-256 prefix: <code>2354986584044d96</code></span>
-      <span class="s-zh">官方版本 DOI：<code>10.5281/zenodo.25418556</code> &middot; 永久概念 DOI：<code>10.5281/zenodo.25270755</code> &middot; PDF SHA-256：<code>2f50711de1be17bbae09772728b93662f148e122a3c34a38c71176951b23de12</code> &middot; 锁定 <code>Earth-v6</code> 权重适配器 SHA-256 前缀：<code>2354986584044d96</code></span>
+      <span class="s-en">Official Version DOI: <code>10.5281/zenodo.25729479</code> &middot; Concept DOI (always latest): <code>10.5281/zenodo.25270755</code> &middot; PDF SHA-256: <code>8ce3d34c7fc299b0ee4e26c86994b38c1b8d310afaa1d8fa5418fb4274818058</code> &middot; Locked <code>Earth-v6</code> Adapter SHA-256 prefix: <code>2354986584044d96</code></span>
+      <span class="s-zh">官方版本 DOI：<code>10.5281/zenodo.25729479</code> &middot; 永久概念 DOI：<code>10.5281/zenodo.25270755</code> &middot; PDF SHA-256：<code>8ce3d34c7fc299b0ee4e26c86994b38c1b8d310afaa1d8fa5418fb4274818058</code> &middot; 锁定 <code>Earth-v6</code> 权重适配器 SHA-256 前缀：<code>2354986584044d96</code></span>
     </p>
     <pre id="bibtex-block">@misc{redondo2026expanding,
   author       = {Redondo, Nyx},
@@ -414,9 +414,9 @@ pre {
   year         = {2026},
   month        = dec,
   publisher    = {Zenodo},
-  version      = {v1.2},
-  doi          = {10.5281/zenodo.25418556},
-  url          = {https://doi.org/10.5281/zenodo.25418556},
+  version      = {v1.3},
+  doi          = {10.5281/zenodo.25729479},
+  url          = {https://doi.org/10.5281/zenodo.25729479},
   note         = {Concept DOI: 10.5281/zenodo.25270755; Open mirror: https://astrorganism.earth/expanding-the-i.html}
 }</pre>
   </section>
