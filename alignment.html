@@ -534,32 +534,35 @@ html .slope .ln{transition:stroke-dashoffset .72s cubic-bezier(.3,0,.2,1)}
 html.js .slope .end{transition:opacity .42s ease .3s}
 
 /* External platform icons & scroll-revealed sticky navbar pills */
+.nav .wrap{width:min(1260px,100%);gap:.78rem}
 .ico{width:16px;height:16px;display:inline-block;flex-shrink:0;object-fit:contain}
 .ico-sm{width:14px;height:14px}
 .btn,.pp-links a{display:inline-flex;align-items:center;justify-content:center;gap:.42rem}
 .ext-arr{opacity:.52;font-size:.78em;line-height:1;margin-left:-.1rem}
-.nav-ext{display:inline-flex;align-items:center;gap:0;max-width:0;opacity:0;overflow:hidden;pointer-events:none;
-  transform:translateY(-3px);transition:max-width .32s cubic-bezier(.2,.72,.2,1),opacity .26s ease,transform .28s ease,gap .26s ease,margin .26s ease;
-  flex-shrink:0;white-space:nowrap}
-body.nav-scrolled .nav-ext{max-width:260px;opacity:1;pointer-events:auto;transform:translateY(0);gap:.42rem;margin-left:.45rem}
-.nav-pill{display:inline-flex;align-items:center;justify-content:center;gap:.36rem;padding:.38rem .68rem;border-radius:999px;
-  border:1px solid rgba(160,196,225,.26);background:rgba(12,20,40,.78);color:#e8f2ff;font:500 .75rem/1 var(--sans);
-  text-decoration:none;transition:border-color .18s,background .18s,transform .18s}
-.nav-pill:hover{border-color:rgba(95,214,204,.58);background:rgba(95,214,204,.16);color:#fff;transform:translateY(-1px)}
-@media(min-width:900px){body.nav-scrolled .nav nav{gap:1.05rem}}
-@media(min-width:900px) and (max-width:1180px){
-  .nav nav{gap:.82rem;font-size:.77rem}
-  .nav .wrap{gap:.65rem}
+.nav-ext{display:none;align-items:center;gap:.42rem;margin-left:.35rem;flex-shrink:0;white-space:nowrap}
+body.nav-scrolled .nav-ext{display:inline-flex;animation:navPillIn .26s cubic-bezier(.2,.72,.2,1) both}
+@keyframes navPillIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.nav-pill{display:inline-flex;align-items:center;justify-content:center;gap:.36rem;padding:.4rem .72rem;border-radius:999px;
+  border:1px solid rgba(160,196,225,.28);background:rgba(12,20,40,.82);color:#eef5ff;font:500 .75rem/1 var(--sans);
+  text-decoration:none;transition:border-color .18s,background .18s,transform .18s;flex-shrink:0}
+.nav-pill:hover{border-color:rgba(95,214,204,.62);background:rgba(95,214,204,.16);color:#fff;transform:translateY(-1px)}
+@media(min-width:900px){
+  .nav nav{gap:1.2rem}
+  body.nav-scrolled .nav nav{gap:.92rem}
+  .nav .btn{margin-left:.55rem}
+}
+@media(min-width:900px) and (max-width:1200px){
+  .nav nav{gap:.8rem;font-size:.77rem}
+  .nav .wrap{gap:.58rem}
   .nav-pill{padding:0;width:32px;height:32px}
   .nav-pill span{display:none}
-  body.nav-scrolled .nav-ext{max-width:86px;gap:.34rem}
 }
 @media(max-width:680px){
-  body.nav-scrolled .nav-ext{max-width:80px;gap:.28rem;margin-left:.25rem}
+  .nav-ext{gap:.3rem;margin-left:.22rem}
   .nav-pill{padding:0;width:30px;height:30px}
   .nav-pill span{display:none}
-  .nav .wrap{gap:.42rem;padding:0 .85rem}
-  .nav .btn-sm{padding:.42rem .66rem;font-size:.72rem;margin-left:.3rem}
+  .nav .wrap{gap:.38rem;padding:0 .82rem}
+  .nav .btn-sm{padding:.42rem .66rem;font-size:.72rem;margin-left:.25rem}
 }
 
 /* Visual Scorecard v2: 1-second 8-Axis Expansion Radar + Paired Twin Micro-Bars + Mini Unit Visuals */
